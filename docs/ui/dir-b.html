@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>USB Guard, direction B: One question</title>
+<style>
+/* ==========================================================================
+   Shared tokens + Breeze-like components for the USB Guard popup mockups.
+   Every colour is a Kirigami.Theme role (Breeze Dark values) so the QML port
+   maps 1:1. Spacing uses Kirigami.Units (smallSpacing 4, largeSpacing 8,
+   gridUnit 18). Nothing here is a private palette.
+   ========================================================================== */
+:root {
+  --k-backgroundColor: #202326;           /* Kirigami.Theme.backgroundColor, Window set */
+  --k-viewBackgroundColor: #141618;       /* backgroundColor, View set */
+  --k-alternateBackgroundColor: #1d1f22;  /* alternateBackgroundColor, View set */
+  --k-buttonBackgroundColor: #292c30;     /* backgroundColor, Button set */
+  --k-textColor: #fcfcfc;                 /* textColor */
+  --k-disabledTextColor: #a1a9b1;         /* ForegroundInactive: secondary text */
+  --k-highlightColor: #3daee9;            /* highlightColor / focusColor / hoverColor */
+  --k-negativeTextColor: #da4453;
+  --k-neutralTextColor: #f67400;
+  --k-positiveTextColor: #27ae60;
+  --k-separator: color-mix(in srgb, var(--k-textColor) 17%, transparent);   /* Kirigami.Separator */
+  --k-hover: color-mix(in srgb, var(--k-textColor) 7%, transparent);
+  --k-smallSpacing: 4px;
+  --k-largeSpacing: 8px;
+  --k-gridUnit: 18px;
+  --k-cornerRadius: 5px;
+  --fs: 13.333px;       /* 10pt default font */
+  --fs-small: 11px;     /* Kirigami.Theme.smallFont (meta only) */
+  --fs-h1: 18px;        /* Kirigami.Heading level 1 */
+  --fs-h2: 16px;        /* Heading level 2 */
+  --fs-h3: 15.3px;      /* Heading level 3 */
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: #0d0e10; /* stand-in for the desktop, not part of the design */
+  color: var(--k-textColor);
+  font-family: "Noto Sans", sans-serif;
+  font-size: var(--fs);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; flex: none; }
+
+/* ---------- presentation sheet (not part of the design) ---------- */
+.sheet { padding: 32px 40px 48px; }
+.sheet-head { max-width: 1340px; margin-bottom: 28px; }
+.sheet-head .kicker { color: var(--k-disabledTextColor); margin: 0 0 4px; }
+.sheet-head h1 { font-size: 26px; font-weight: 600; margin: 0 0 6px; line-height: 1.2; }
+.sheet-head p { margin: 0; max-width: 78ch; color: #d6dade; font-size: 14.5px; line-height: 1.5; }
+.sheet-head nav { margin-top: 12px; }
+.sheet-head nav a { color: var(--k-highlightColor); margin-right: 16px; text-decoration: none; }
+.grid { display: flex; flex-wrap: wrap; gap: 36px 40px; align-items: flex-start; }
+.shot { margin: 0; width: var(--w, 650px); flex: none; }
+.shot figcaption { margin-top: 10px; color: var(--k-disabledTextColor); line-height: 1.5; }
+.shot figcaption b { color: var(--k-textColor); font-weight: 600; }
+.notes { width: 610px; flex: none; color: #d6dade; line-height: 1.55; font-size: 14px; }
+.notes h2 { font-size: 16px; font-weight: 600; margin: 0 0 8px; color: var(--k-textColor); }
+.notes ul { margin: 0 0 16px; padding-left: 18px; }
+.notes li { margin-bottom: 4px; }
+.band { width: 100%; border-top: 1px solid var(--k-separator); padding-top: 20px; margin-top: 4px; }
+.band h2 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+.band p { margin: 0; color: var(--k-disabledTextColor); }
+
+/* ---------- the popup as Plasma draws it ---------- */
+.popup {
+  width: var(--w, 650px);
+  background: var(--k-backgroundColor);
+  border: 1px solid color-mix(in srgb, var(--k-textColor) 13%, transparent);
+  border-radius: 6px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .5);
+  overflow: hidden;
+}
+.trayhead {
+  height: 44px; display: flex; align-items: center; gap: 2px;
+  padding: 0 6px 0 4px;
+  border-bottom: 1px solid var(--k-separator);
+}
+.trayhead .title { font-size: var(--fs-h1); margin-left: 4px; flex: 1; white-space: nowrap; }
+.content {
+  height: var(--h, 500px); overflow: hidden; position: relative;
+  padding: var(--k-largeSpacing);
+}
+
+/* ---------- text roles ---------- */
+.sec { color: var(--k-disabledTextColor); }
+.small { font-size: var(--fs-small); color: var(--k-disabledTextColor); line-height: 1.35; }
+.h1 { font-size: var(--fs-h1); line-height: 1.25; font-weight: 400; margin: 0; }
+.h2 { font-size: var(--fs-h2); line-height: 1.25; font-weight: 600; margin: 0; }
+.strong { font-weight: 600; }
+.tnum { font-variant-numeric: tabular-nums; }
+.ellip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.pos { color: var(--k-positiveTextColor); }
+.neu { color: var(--k-neutralTextColor); }
+.hl { color: var(--k-highlightColor); }
+
+/* PlasmaExtras.ListSectionHeader */
+.lsh {
+  display: flex; align-items: center; gap: var(--k-largeSpacing);
+  font-weight: 600; color: color-mix(in srgb, var(--k-textColor) 80%, var(--k-backgroundColor));
+  padding: 6px var(--k-largeSpacing) 4px; min-height: 30px;
+}
+.lsh::after { content: ""; flex: 1; height: 1px; background: var(--k-separator); }
+.lsh .count { font-weight: 400; color: var(--k-disabledTextColor); margin-left: -4px; }
+
+/* ---------- icons ---------- */
+.i16 { width: 16px; height: 16px; }
+.i22 { width: 22px; height: 22px; }
+.i24 { width: 24px; height: 24px; }
+.i32 { width: 32px; height: 32px; }
+.i48 { width: 48px; height: 48px; }
+.i64 { width: 64px; height: 64px; }
+.emb { position: relative; flex: none; }
+.emb > .e { position: absolute; right: -3px; bottom: -3px; width: 16px; height: 16px; }
+.emb.s > .e { width: 12px; height: 12px; right: -2px; bottom: -2px; }
+.emb.l > .e { width: 22px; height: 22px; right: -4px; bottom: -4px; }
+svg.glyph { flex: none; display: block; }
+
+/* ---------- buttons (QQC2 / PlasmaComponents3, Breeze) ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 32px; padding: 0 12px; border-radius: 4px;
+  background: var(--k-buttonBackgroundColor);
+  border: 1px solid color-mix(in srgb, var(--k-textColor) 22%, var(--k-buttonBackgroundColor));
+  color: var(--k-textColor); font: inherit; white-space: nowrap; flex: none;
+}
+.btn.primary {   /* Button { highlighted: true } */
+  background: color-mix(in srgb, var(--k-highlightColor) 28%, var(--k-buttonBackgroundColor));
+  border-color: var(--k-highlightColor);
+}
+.btn.danger {    /* destructive confirm: negative role on frame, text stays textColor */
+  background: color-mix(in srgb, var(--k-negativeTextColor) 26%, var(--k-buttonBackgroundColor));
+  border-color: var(--k-negativeTextColor);
+}
+.btn.flat { background: transparent; border-color: transparent; }
+.btn.flat.hover, .row.hover { background: var(--k-hover); }
+.btn.link { background: transparent; border-color: transparent; color: var(--k-highlightColor); padding: 0 6px; }
+.btn.disabled, .btn[aria-disabled="true"] { opacity: .45; }
+.btn .i16, .btn .i22 { margin-left: -2px; }
+.btn.icon { width: 32px; padding: 0; }
+.focus { outline: 2px solid var(--k-highlightColor); outline-offset: 2px; }
+.tb { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 4px; flex: none; }
+.tb.hover { background: var(--k-hover); }
+.btnrow { display: flex; flex-wrap: wrap; gap: var(--k-largeSpacing); align-items: center; }
+
+/* checkbox (QQC2.CheckBox, Breeze) */
+.check { display: flex; align-items: flex-start; gap: 8px; }
+.check .box {
+  width: 18px; height: 18px; border-radius: 3px; flex: none; margin-top: 1px;
+  border: 1px solid color-mix(in srgb, var(--k-textColor) 35%, transparent);
+  background: var(--k-viewBackgroundColor);
+}
+
+/* BusyIndicator */
+.spin {
+  width: 16px; height: 16px; border-radius: 50%; flex: none;
+  border: 2px solid color-mix(in srgb, var(--k-textColor) 22%, transparent);
+  border-top-color: var(--k-textColor);
+}
+.spin.l { width: 22px; height: 22px; }
+
+/* Kirigami.InlineMessage */
+.im {
+  display: flex; gap: var(--k-largeSpacing); align-items: flex-start;
+  padding: 8px 10px; border-radius: var(--k-cornerRadius);
+  border: 1px solid var(--c);
+  background: color-mix(in srgb, var(--c) 14%, var(--k-backgroundColor));
+  --c: var(--k-highlightColor);
+}
+.im.positive { --c: var(--k-positiveTextColor); }
+.im.warning { --c: var(--k-neutralTextColor); }
+.im.error { --c: var(--k-negativeTextColor); }
+.im > .body { flex: 1; min-width: 0; }
+.im p { margin: 0; }
+.im .acts { display: flex; gap: 6px; flex: none; align-self: center; }
+
+/* QQC2.Menu */
+.menu {
+  position: absolute; z-index: 5; min-width: 260px; padding: 4px;
+  background: var(--k-backgroundColor);
+  border: 1px solid color-mix(in srgb, var(--k-textColor) 20%, transparent);
+  border-radius: 5px; box-shadow: 0 6px 18px rgba(0,0,0,.55);
+}
+.menu .mi { display: flex; gap: 8px; align-items: flex-start; padding: 6px 8px; border-radius: 3px; }
+.menu .mi.hover { background: color-mix(in srgb, var(--k-highlightColor) 22%, transparent); }
+.menu .mi .sub { color: var(--k-disabledTextColor); }
+.menu .mi.hover .sub { color: color-mix(in srgb, var(--k-textColor) 80%, var(--k-highlightColor)); } /* 4.46 -> 7+:1 on hover */
+.menu .msep { height: 1px; background: var(--k-separator); margin: 4px 0; }
+
+/* PlasmaCore.ToolTip */
+.tip {
+  position: absolute; z-index: 6; padding: 6px 10px; border-radius: 4px;
+  background: var(--k-backgroundColor);
+  border: 1px solid color-mix(in srgb, var(--k-textColor) 22%, transparent);
+  box-shadow: 0 4px 12px rgba(0,0,0,.5); white-space: nowrap;
+}
+
+/* scroll indicator (QQC2.ScrollBar, Breeze) */
+.scrollbar { position: absolute; right: 2px; width: 6px; border-radius: 3px; background: color-mix(in srgb, var(--k-textColor) 30%, transparent); }
+
+/* small annotation arrows used on the sheet only */
+.anno { color: var(--k-disabledTextColor); font-size: 12.5px; }
+
+svg.ic { flex: none; display: block; fill: none; stroke: currentColor; stroke-width: 1.5px;
+  stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+svg.ic use { vector-effect: non-scaling-stroke; }
+svg.ic.s16 use { stroke-width: 1.35px; }
+svg.ic.s40 use, svg.ic.s48 use { stroke-width: 2px; }
+svg.ic.s64 use { stroke-width: 2.25px; }
+svg.ic.fill use { fill: currentColor; }
+
+/* ---- Direction B: decision page / status page ---- */
+.pg { padding: 12px 16px 0; display: flex; flex-direction: column; height: 100%; }
+.qhead { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+.qhead .ico { position: relative; width: 48px; height: 48px; margin-top: 2px; }
+.qhead .ico .bdg {
+  position: absolute; right: -6px; bottom: -4px; width: 22px; height: 22px; border-radius: 50%;
+  background: currentColor; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--k-backgroundColor);
+}
+.qhead .ico .bdg svg.ic { color: var(--k-backgroundColor); }
+.qhead .ico .bdg svg.ic use { stroke-width: 2.2px; }
+.q { font-size: 20px; line-height: 1.25; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.005em; }
+.lede { color: var(--k-disabledTextColor); margin: 0; }
+.opts { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+.opt {   /* QQC2.Button with a two-line contentItem ("command link") */
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px;
+  padding: 9px 14px; border-radius: var(--k-cornerRadius);
+  background: var(--k-buttonBackgroundColor);
+  border: 1px solid color-mix(in srgb, var(--k-textColor) 36%, var(--k-buttonBackgroundColor)) /* >= 3:1 vs window */;
+}
+.opt .t { font-weight: 600; }
+.opt .d { color: var(--k-disabledTextColor); }
+.opt.primary {
+  background: color-mix(in srgb, var(--k-highlightColor) 20%, var(--k-buttonBackgroundColor));
+  border-color: var(--k-highlightColor);
+}
+.opt.primary .d { color: color-mix(in srgb, var(--k-textColor) 78%, var(--k-highlightColor)); }
+.opt.off { opacity: .45; }
+.opt .key { color: var(--k-disabledTextColor); font-size: var(--fs-small); }
+.opt.primary .key { color: color-mix(in srgb, var(--k-textColor) 75%, var(--k-highlightColor)); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.more { margin-top: 10px; display: flex; align-items: center; gap: 4px; color: var(--k-textColor); }
+.foot {
+  margin: auto -16px 0; padding: 10px 16px 12px; border-top: 1px solid var(--k-separator);
+  display: flex; align-items: center; gap: 10px;
+}
+.foot .txt { flex: 1; min-width: 0; color: var(--k-disabledTextColor); }
+/* status page */
+.status { display: grid; grid-template-columns: 40px minmax(0,1fr); column-gap: 14px; align-items: center; padding: 4px 0 14px; }
+.tbl { display: grid; grid-template-columns: 36px minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, .85fr) 84px; column-gap: 0; align-items: stretch; }
+.tbl > .r > *:not(:last-child) { padding-right: 12px; }
+.tbl > .r { display: contents; }
+.tbl > .r > * { padding: 7px 0; min-height: 40px; display: flex; align-items: center; border-bottom: 1px solid color-mix(in srgb, var(--k-textColor) 8%, transparent); }
+.tbl > .r > :last-child { justify-content: flex-end; }
+.tbl .grp { grid-column: 1 / -1; font-weight: 600; padding: 14px 0 4px; color: color-mix(in srgb, var(--k-textColor) 80%, var(--k-backgroundColor)); display: flex; gap: 8px; }
+.tbl .grp .sec { font-weight: 400; }
+.rule { display: flex; align-items: center; gap: 6px; }
+
+/* extras */
+.opt.busy { grid-template-columns: 22px minmax(0,1fr); column-gap: 12px; }
+.opts.dim .opt:not(.busy), .more.dim { opacity: .45; }
+.trayrow { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
+.tstate { display: flex; flex-direction: column; gap: 10px; width: 300px; }
+.panel { height: 44px; background: var(--k-backgroundColor); border: 1px solid color-mix(in srgb, var(--k-textColor) 13%, transparent); border-radius: 6px;
+  display: flex; align-items: center; gap: 12px; padding: 0 12px; width: 300px; }
+.panel .clock { margin-left: auto; text-align: right; font-size: 12px; line-height: 1.2; }
+.panel .slot { width: 30px; height: 36px; display: grid; place-items: center; position: relative; }
+.panel .slot.mark::after { content: ""; position: absolute; left: 4px; right: 4px; top: -4px; height: 3px; border-radius: 2px; background: var(--k-highlightColor); }
+.zoom { display: flex; gap: 16px; align-items: center; background: var(--k-backgroundColor); border-radius: 6px; padding: 12px 16px; width: 300px;
+  border: 1px solid color-mix(in srgb, var(--k-textColor) 13%, transparent); }
+.zoom svg { flex: none; }
+.tipbox { padding: 6px 10px; border-radius: 4px; background: var(--k-backgroundColor); border: 1px solid color-mix(in srgb, var(--k-textColor) 22%, transparent); width: fit-content; }
+.tipbox .s { color: var(--k-disabledTextColor); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Custom symbolic set, 24px grid, drawn as 1.5px round strokes (fill:none).
+         In the plasmoid these ship as contents/icons/*.svg with class="ColorScheme-Text"
+         and are tinted by Kirigami.Icon { color: Kirigami.Theme.xxxColor }. -->
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.75" y="2.75" width="10.5" height="18.5" rx="2.5"/><path d="M10.5 18h3"/></symbol>
+    <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6.75" y="2.75" width="10.5" height="18.5" rx="5.25"/><path d="M12 6.5v3"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.75" y="6.25" width="18.5" height="11.5" rx="2"/><path d="M6.5 10h.01M9.5 10h.01M12.5 10h.01M15.5 10h.01M18 10h.01M7 12.75h.01M10 12.75h.01M13 12.75h.01M16.5 12.75h.01M8.5 15h7"/></symbol>
+    <symbol id="i-receiver" viewBox="0 0 24 24"><path d="M8.25 9.75V4.25h7.5v5.5"/><rect x="6.75" y="9.75" width="10.5" height="9.5" rx="2"/><path d="M10.5 6.5v1M13.5 6.5v1"/></symbol>
+    <symbol id="i-drive" viewBox="0 0 24 24"><path d="M8.75 8.75V2.75h6.5v6"/><rect x="6.75" y="8.75" width="10.5" height="12.5" rx="2"/><path d="M11 5v1.25M13 5v1.25M10 17.5h4"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6.25"/><circle cx="12" cy="10" r="2.25"/><path d="M12 16.25v3M8 21.25h8"/></symbol>
+    <symbol id="i-bluetooth" viewBox="0 0 24 24"><path d="M7 7.5l10 9-5 4.5V3l5 4.5-10 9"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.75" y="5.25" width="14.5" height="10.5" rx="1.5"/><path d="M2.75 18.75h18.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.75l7.25 3v5.5c0 4.6-3.1 8.3-7.25 10-4.15-1.7-7.25-5.4-7.25-10v-5.5z"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 2.75l7.25 3v5.5c0 4.6-3.1 8.3-7.25 10-4.15-1.7-7.25-5.4-7.25-10v-5.5z"/><path d="M8.75 12l2.25 2.25 4.25-4.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25"/><path d="M6.2 6.2l11.6 11.6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25"/><path d="M12 7.75V12l3 2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.75" y="10.75" width="12.5" height="9.5" rx="2"/><path d="M8.75 10.75V8a3.25 3.25 0 0 1 6.5 0v2.75"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M10.6 4.3a1.6 1.6 0 0 1 2.8 0l7.5 13.4a1.6 1.6 0 0 1-1.4 2.3H4.5a1.6 1.6 0 0 1-1.4-2.3z"/><path d="M12 9.5v4M12 16.75h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M6.5 14.5L12 9l5.5 5.5"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12l-5.5 5.5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6.5L9 12l5.5 5.5"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><path d="M12 6h.01M12 12h.01M12 18h.01" stroke-width="2.6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.75" y="8.75" width="11.5" height="11.5" rx="2"/><path d="M15.25 8.75V5.5a1.75 1.75 0 0 0-1.75-1.75H5.5A1.75 1.75 0 0 0 3.75 5.5v8a1.75 1.75 0 0 0 1.75 1.75h3.25"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.5 5.5L4.75 9.25 8.5 13"/><path d="M4.75 9.25h9.5a5 5 0 0 1 0 10H10"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2.75v4.5M15 2.75v4.5M6.25 7.25h11.5V11a5.75 5.75 0 0 1-11.5 0zM12 16.75v4.5"/></symbol>
+    <symbol id="i-unplug" viewBox="0 0 24 24"><path d="M9 2.75v4.5M15 2.75v4.5M6.25 7.25h11.5V11a5.75 5.75 0 0 1-11.5 0zM12 16.75v4.5M3.5 3.5l17 17"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M16 3.75l3.5 3.5-3.5 3.5M19.5 7.25H6M8 13.25l-3.5 3.5 3.5 3.5M4.5 16.75H18"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.25 7A1.75 1.75 0 0 1 5 5.25h4l2 2h8A1.75 1.75 0 0 1 20.75 9v8.5A1.75 1.75 0 0 1 19 19.25H5a1.75 1.75 0 0 1-1.75-1.75z"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25"/><path d="M3.75 12h16.5M12 3.75c2.4 2.3 3.5 5.1 3.5 8.25s-1.1 5.95-3.5 8.25c-2.4-2.3-3.5-5.1-3.5-8.25S9.6 6.05 12 3.75"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.75 12a8.25 8.25 0 1 0 2.4-5.85"/><path d="M5.75 2.75v3.75h3.75M12 7.75V12l3 2"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4.25"/><path d="M11 12.5l8.25-8.25M16.25 7.25l2.5 2.5M14 9.5l2 2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M12 3.75v8.5M12 12.25a3.25 3.25 0 0 1 6.5 0v2.5a6.5 6.5 0 0 1-13 0v-2.5a3.25 3.25 0 0 1 6.5 0"/></symbol>
+  </defs>
+</svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- Tray icon, 22px grid. Shipped as three SVGs with class ColorScheme-Text / ColorScheme-NeutralText. -->
+  <g id="t-shield"><path d="M11 2.6l6.9 2.8v4.7c0 4.3-2.8 7.6-6.9 9.3-4.1-1.7-6.9-5-6.9-9.3V5.4z"/></g>
+  <g id="t-trident" stroke-width="1.25">
+    <path d="M11 7v8.2M9.7 8.4L11 6.9l1.3 1.5M11 12.9l-2.6-1.6v-1.4M11 11.8l2.6-1.5V9.1" fill="none"/>
+    <circle cx="8.4" cy="9.3" r=".95" fill="currentColor" stroke="none"/>
+    <rect x="12.85" y="7.6" width="1.5" height="1.5" fill="currentColor" stroke="none"/>
+    <circle cx="11" cy="15.4" r="1.15" fill="currentColor" stroke="none"/>
+  </g>
+  <mask id="m-active"><rect width="22" height="22" fill="#fff"/><use href="#t-trident" stroke="#000" style="color:#000"/></mask>
+  <mask id="m-badge"><rect width="22" height="22" fill="#fff"/><circle cx="17" cy="16.6" r="5.2" fill="#000"/></mask>
+  <symbol id="tray-idle" viewBox="0 0 22 22"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><use href="#t-shield"/><use href="#t-trident"/></g></symbol>
+  <symbol id="tray-active" viewBox="0 0 22 22"><g mask="url(#m-active)"><path d="M11 2.6l6.9 2.8v4.7c0 4.3-2.8 7.6-6.9 9.3-4.1-1.7-6.9-5-6.9-9.3V5.4z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></g></symbol>
+  <symbol id="tray-attn" viewBox="0 0 22 22"><g mask="url(#m-badge)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><use href="#t-shield"/><use href="#t-trident"/></g><circle cx="17" cy="16.6" r="3.9" fill="var(--k-neutralTextColor)"/></symbol>
+</defs></svg>
+
+<div class="sheet">
+  <header class="sheet-head">
+    <p class="kicker">USB Guard tray popup, direction B of 4</p>
+    <h1>B. One question</h1>
+    <p>When a device is waiting, the popup is the question and nothing else. It shows one heading in plain words and three answers, each a button that says what happens next. When nothing is waiting, the same popup is a calm status page with a compact device table. It is modelled on a phone’s permission prompt, sized for a desktop tray.</p>
+    <nav><a href="index.html">All directions</a><a href="dir-a.html">A</a><a href="dir-c.html">C</a><a href="dir-d.html">D</a></nav>
+  </header>
+
+  <div class="grid">
+
+  <!-- (a) ATTENTION -->
+  <figure class="shot">
+    <div class="popup"><div class="trayhead" aria-label="Drawn by the Plasma system tray">
+  <span class="tb"><img class="i22" src="file:///usr/share/icons/breeze-dark/actions/22/go-previous.svg" alt=""></span>
+  <span class="title">USB Guard</span>
+  <span class="tb"><img class="i22" src="file:///usr/share/icons/breeze-dark/actions/22/application-menu.svg" alt=""></span>
+  <span class="tb"><img class="i22" src="file:///usr/share/icons/breeze-dark/actions/22/configure.svg" alt=""></span>
+  <span class="tb"><img class="i22" src="file:///usr/share/icons/breeze-dark/actions/22/window-pin.svg" alt=""></span>
+</div>
+      <div class="content"><div class="pg">
+        <div class="qhead">
+          <div class="ico"><svg class="ic s48 " width="48" height="48" aria-hidden="true"><use href="#i-phone"/></svg><span class="bdg neu"><svg class="ic s14 " width="14" height="14" aria-hidden="true"><use href="#i-lock"/></svg></span></div>
+          <div>
+            <p class="q">Allow Nimbus Phone to connect for file transfer?</p>
+            <p class="lede">It’s blocked until you choose. If allowed, this computer can open the phone’s files and photos.</p>
+          </div>
+        </div>
+        <div class="opts">
+          <div class="opt primary focus"><div><div class="t">Always allow file transfer</div><div class="d">Nimbus Phone connects in this mode from now on</div></div><span class="key">Enter</span></div>
+          <div class="opt"><div><div class="t">Allow until unplugged</div><div class="d">Asks again the next time it’s plugged in</div></div></div>
+          <div class="opt"><div><div class="t">Keep blocked</div><div class="d">Nothing is saved, asks again next time</div></div></div>
+        </div>
+        <div class="more"><span class="btn flat" style="padding-left:6px"><svg class="ic s16 " width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg> More choices</span>
+          <span class="sec" style="margin-left:auto">Port 1-3, ID 1a2b:0001</span></div>
+        <div class="foot">
+          <span class="pos"><svg class="ic s22 " width="22" height="22" aria-hidden="true"><use href="#i-shield-check"/></svg></span>
+          <span class="txt">Also connected: Wireless Receiver, 2 built-in devices</span>
+          <span class="btn flat">Show all devices</span>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(a) Attention.</b> The heading is the decision. Each answer is a two-line button: the action, then its consequence. The first one is focused, so Enter means “always allow this mode”. The rarer choices stay under <i>More choices</i>. The footer proves the rest of the system is fine without listing it.</figcaption>
+  </figure>
+
+  <!-- (b) MODE SWITCHED -->
+  <figure class="shot">
+    <div class="popup"><div class="trayhead" aria-label="Drawn by the Plasma system tray">
+  <span class="tb"><img class="i22" src="file:///usr/share/icons/breeze-dark/actions/22/go-previous.svg" alt=""></span>
+  <span class="title">USB Guard</span>
+  <span class="tb"><img class="i22" src="file:///usr/share/icons/breeze-dark/actions/22/application-menu.svg" alt=""></span>
+  <span class="tb"><img class="i22" src="file:///usr/share/icons/breeze-dark/actions/22/configure.svg" alt=""></span>
+  <span class="tb"><img class="i22" src="file:///usr/share/icons/breeze-dark/actions/22/window-pin.svg" alt=""></span>
+</div>
+      <div class="content"><div class="pg">
+        <div class="qhead">
+          <div class="ico"><svg class="ic s48 " width="48" height="48" aria-hidden="true"><use href="#i-phone"/></svg><span class="bdg pos"><svg class="ic s14 " width="14" height="14" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+          <div>
+            <p class="q">Nimbus Phone is connected for USB tethering</p>
+            <p class="lede">You always allow this mode for this phone, so there’s nothing to decide.</p>
+          </div>
+        </div>
+        <div class="im" style="margin-top:18px">
+          <span class="hl"><svg class="ic s22 " width="22" height="22" aria-hidden="true"><use href="#i-swap"/></svg></span>
+          <div class="body"><p class="strong">Mode changed: File transfer → USB tethering</p>
+          <p>The file transfer question was closed. It will be asked again the next time the phone uses that mode.</p></div>
+        </div>
+        <div class="btnrow" style="margin-top:16px">
+          <span class="btn">Block now</span>
+          <span class="btn">Forget this mode</span>
+        </div>
+        <div class="foot">
+          <span class="pos"><svg class="ic s22 " width="22" height="22" aria-hidden="true"><use href="#i-shield-check"/></svg></span>
+          <span class="txt">Also connected: Wireless Receiver, 2 built-in devices</span>
+          <span class="btn flat">Show all devices</span>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(b) Mode switched.</b> The question is replaced in the same place by its answer. The new mode matches a rule, so the heading turns into a statement and the badge turns green. The blue message explains why the old question disappeared. Unplugging would close this page the same way.</figcaption>
+  </figure>
+
+  <!-- (c) SUSPICIOUS -->
+  <figure class="shot">
+    <div class="popup"><div class="trayhead" aria-label="Drawn by the Plasma system tray">
+  <span class="tb"><img class="i22" src="file:///usr/share/icons/breeze-dark/actions/22/go-previous.svg" alt=""></span>
+  <span class="title">USB Guard</span>
+  <span class="tb"><img class="i22" src="file:///usr/share/icons/breeze-dark/actions/22/application-menu.svg" alt=""></span>
+  <span class="tb"><img class="i22" src="file:///usr/share/icons/breeze-dark/actions/22/configure.svg" alt=""></span>
+  <span class="tb"><img class="i22" src="file:///usr/share/icons/breeze-dark/actions/22/window-pin.svg" alt=""></span>
+</div>
+      <div class="content"><div class="pg">
+        <div class="qhead">
+          <div class="ico"><svg class="ic s48 " width="48" height="48" aria-hidden="true"><use href="#i-drive"/></svg><span class="bdg" style="color:var(--k-negativeTextColor)"><svg class="ic s14 " width="14" height="14" aria-hidden="true"><use href="#i-warning"/></svg></span></div>
+          <div>
+            <p class="q">USB Flash Disk says it’s also a keyboard</p>
+            <p class="lede">It reports storage and a keyboard. ID 1234:5678 on port 1-2.</p>
+          </div>
+        </div>
+        <div class="im error" style="margin-top:16px">
+          <span style="color:var(--k-negativeTextColor)"><svg class="ic s22 " width="22" height="22" aria-hidden="true"><use href="#i-warning"/></svg></span>
+          <div class="body"><p>Flash drives don’t type. A device that does can run commands here as if it were you. This is a common attack.</p></div>
+        </div>
+        <div class="opts" style="margin-top:12px">
+          <div class="opt primary focus"><div><div class="t">Keep blocked</div><div class="d">Asks again the next time it’s plugged in</div></div><span class="key">Enter</span></div>
+          <div class="opt"><div><div class="t">Always block this device</div><div class="d">It won’t be asked about again</div></div></div>
+        </div>
+        <div class="check" style="margin:14px 0 8px"><span class="box"></span><span>I know this device and trust it to type</span></div>
+        <div class="pair">
+          <div class="opt off"><div><div class="t">Allow until unplugged</div></div></div>
+          <div class="opt off"><div><div class="t">Always allow</div></div></div>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(c) Suspicious keyboard.</b> The heading states a fact instead of asking a yes/no question. The two safe answers come first. Allowing needs a deliberate checkbox. Until it is ticked, both allow buttons stay disabled and are skipped by Tab.</figcaption>
+  </figure>
+
+  <!-- (d) OVERVIEW -->
+  <figure class="shot">
+    <div class="popup"><div class="trayhead" aria-label="Drawn by the Plasma system tray">
+  <span class="tb"><img class="i22" src="file:///usr/share/icons/breeze-dark/actions/22/go-previous.svg" alt=""></span>
+  <span class="title">USB Guard</span>
+  <span class="tb"><img class="i22" src="file:///usr/share/icons/breeze-dark/actions/22/application-menu.svg" alt=""></span>
+  <span class="tb"><img class="i22" src="file:///usr/share/icons/breeze-dark/actions/22/configure.svg" alt=""></span>
+  <span class="tb"><img class="i22" src="file:///usr/share/icons/breeze-dark/actions/22/window-pin.svg" alt=""></span>
+</div>
+      <div class="content"><div class="pg">
+        <div class="status">
+          <span class="pos"><svg class="ic s40 " width="40" height="40" aria-hidden="true"><use href="#i-shield-check"/></svg></span>
+          <div><p class="q" style="font-size:18px;margin:0">Nothing needs your decision</p>
+          <p class="lede">New devices stay blocked until you choose here.</p></div>
+        </div>
+        <div class="tbl">
+          <div class="grp">Connected <span class="sec">3</span></div>
+          <div class="r"><span><svg class="ic s24 " width="24" height="24" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="ellip">Nimbus Phone</span><span class="sec ellip">USB tethering</span><span class="rule sec">Always allowed</span><span><span class="tb"><svg class="ic s22 " width="22" height="22" aria-hidden="true"><use href="#i-more"/></svg></span></span></div>
+          <div class="r"><span><svg class="ic s24 " width="24" height="24" aria-hidden="true"><use href="#i-receiver"/></svg></span><span class="ellip">Wireless Receiver</span><span class="sec ellip">Mouse and keyboard</span><span class="rule sec">Always allowed</span><span><span class="tb hover focus"><svg class="ic s22 " width="22" height="22" aria-hidden="true"><use href="#i-more"/></svg></span></span></div>
+          <div class="r"><span><svg class="ic s24 " width="24" height="24" aria-hidden="true"><use href="#i-laptop"/></svg></span><span>Built-in devices</span><span class="sec ellip">Camera, Bluetooth</span><span class="rule sec">Always allowed</span><span><span class="tb"><svg class="ic s22 " width="22" height="22" aria-hidden="true"><use href="#i-down"/></svg></span></span></div>
+          <div class="grp">Remembered, not connected <span class="sec">2</span></div>
+          <div class="r"><span><svg class="ic s24 " width="24" height="24" aria-hidden="true"><use href="#i-mouse"/></svg></span><span class="ellip">Gaming Mouse</span><span class="sec ellip">Mouse</span><span class="rule sec">Always allowed</span><span><span class="btn flat">Forget</span></span></div>
+          <div class="r"><span><svg class="ic s24 " width="24" height="24" aria-hidden="true"><use href="#i-drive"/></svg></span><span class="ellip">USB Flash Disk</span><span class="sec ellip">Storage and keyboard</span><span class="rule"><span style="color:var(--k-negativeTextColor)"><svg class="ic s16 " width="16" height="16" aria-hidden="true"><use href="#i-block"/></svg></span>Always blocked</span><span><span class="btn flat">Unblock</span></span></div>
+        </div>
+        <div class="menu" style="right:24px; top:196px; width:300px">
+          <div class="mi hover"><svg class="ic s22 " width="22" height="22" aria-hidden="true"><use href="#i-block"/></svg><div><div>Block now</div><div class="sub">Until it’s plugged in again</div></div></div>
+          <div class="mi"><svg class="ic s22 " width="22" height="22" aria-hidden="true"><use href="#i-x"/></svg><div><div>Forget</div><div class="sub">Removes the rule. It will be asked about next time.</div></div></div>
+          <div class="msep"></div>
+          <div class="mi"><svg class="ic s22 " width="22" height="22" aria-hidden="true"><use href="#i-info"/></svg><div><div>Show details</div><div class="sub">ID 3c4d:0101, port 1-2, rule text</div></div></div>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(d) Overview.</b> The status page answers “am I safe?” in the heading, then shows a compact table: name, what it is, the rule, one action. Connected rows keep their actions in a ⋮ menu, shown open here. Remembered rows show their only action directly.</figcaption>
+  </figure>
+
+  <!-- (e) NARROW -->
+  <figure class="shot" style="--w:400px">
+    <div class="popup" style="--w:400px"><div class="trayhead" aria-label="Drawn by the Plasma system tray">
+  <span class="tb"><img class="i22" src="file:///usr/share/icons/breeze-dark/actions/22/go-previous.svg" alt=""></span>
+  <span class="title">USB Guard</span>
+  <span class="tb"><img class="i22" src="file:///usr/share/icons/breeze-dark/actions/22/application-menu.svg" alt=""></span>
+  <span class="tb"><img class="i22" src="file:///usr/share/icons/breeze-dark/actions/22/configure.svg" alt=""></span>
+  <span class="tb"><img class="i22" src="file:///usr/share/icons/breeze-dark/actions/22/window-pin.svg" alt=""></span>
+</div>
+      <div class="content"><div class="pg" style="padding:8px 8px 0">
+        <div class="qhead" style="grid-template-columns:40px minmax(0,1fr);column-gap:12px">
+          <div class="ico" style="width:40px;height:40px"><svg class="ic s40 " width="40" height="40" aria-hidden="true"><use href="#i-phone"/></svg><span class="bdg neu"><svg class="ic s14 " width="14" height="14" aria-hidden="true"><use href="#i-lock"/></svg></span></div>
+          <div>
+            <p class="q" style="font-size:18px">Allow Nimbus Phone to connect for file transfer?</p>
+            <p class="lede">It’s blocked until you choose. If allowed, this computer can open the phone’s files and photos.</p>
+          </div>
+        </div>
+        <div class="opts" style="margin-top:14px">
+          <div class="opt primary focus"><div><div class="t">Always allow file transfer</div><div class="d">Connects in this mode from now on</div></div></div>
+          <div class="opt"><div><div class="t">Allow until unplugged</div><div class="d">Asks again next time</div></div></div>
+          <div class="opt"><div><div class="t">Keep blocked</div><div class="d">Nothing is saved</div></div></div>
+        </div>
+        <div class="more"><span class="btn flat" style="padding-left:6px"><svg class="ic s16 " width="16" height="16" aria-hidden="true"><use href="#i-down"/></svg> More choices</span></div>
+        <div class="foot" style="margin:auto -8px 0;padding:8px">
+          <span class="pos"><svg class="ic s22 " width="22" height="22" aria-hidden="true"><use href="#i-shield-check"/></svg></span>
+          <span class="txt ellip">3 other devices connected</span>
+          <span class="btn flat">Show all</span>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(e) 400 px wide.</b> The layout is already one column, so nothing reflows except the heading wrapping. The descriptions get shorter and the footer becomes a count.</figcaption>
+  </figure>
+
+  <div class="notes">
+    <h2>What sits behind “More choices”</h2>
+    <p style="margin:0 0 8px">It expands in place, below the three answers, as two more answer buttons:</p>
+    <ul>
+      <li><b>Always block file transfer</b>: stays blocked in this mode, no more questions.</li>
+      <li><b>Always allow every mode of Nimbus Phone</b>: except keyboard and mouse. Asks for your password twice.</li>
+      <li>Then a “Show details” link with the ID, serial, port and the rule text, plus a Copy button.</li>
+    </ul>
+    <h2>Two devices waiting at once</h2>
+    <ul>
+      <li>Only one question is on screen. A “1 of 2” pager with previous and next buttons appears at the right of the heading. Answering one moves on to the next.</li>
+      <li>A mode switch replaces that device’s question in place and never adds a second page for the same phone.</li>
+    </ul>
+  </div>
+
+  <div class="notes" style="width:100%">
+    <p class="sec" style="margin:0">B’s question page is the base of the <a class="hl" href="final.html">final design</a>. The empty, error, busy, success, cancel and failure states and the tray icons are shown there.</p>
+  </div>
+  </div>
+</div>
+</body>
+</html>

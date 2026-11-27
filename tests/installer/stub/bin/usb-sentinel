@@ -1,0 +1,22 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Stub of the usb-sentinel daemon for the installer tests (tests/installer
+# only). It answers --version and --self-check like the real binary and never
+# runs as a daemon.
+case "${1:-}" in
+--version)
+    echo "usb-sentinel 0.0.0-installer-test-stub"
+    ;;
+--self-check)
+    echo "ok    usbguard: stub, not checked"
+    echo "ok    polkit: stub, not checked"
+    echo "ok    session api: stub, not checked"
+    echo "ok    widget: stub, not checked"
+    echo "ok    notifications: stub, not checked"
+    ;;
+*)
+    echo "usb-sentinel stub: only --version and --self-check are implemented" >&2
+    exit 2
+    ;;
+esac

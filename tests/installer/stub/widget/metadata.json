@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "usb-sentinel contributors"
+            }
+        ],
+        "Description": "Installer test stub of the usb-sentinel tray widget",
+        "Id": "io.github.usbsentinel.tray",
+        "License": "GPL-2.0-or-later",
+        "Name": "USB Guard (installer test stub)",
+        "Version": "0.0.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationArea": "true",
+    "X-Plasma-NotificationAreaCategory": "Hardware"
+}

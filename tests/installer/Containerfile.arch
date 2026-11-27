@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Test image for install.sh: Arch Linux with systemd as init, sudo and a
+# non-root user with passwordless sudo. Everything else is the installer's job.
+FROM docker.io/archlinux/archlinux:latest AS base
+RUN pacman -Syu --noconfirm --needed systemd sudo \
+    && pacman -Scc --noconfirm \
+    && useradd -m -u 1000 -s /bin/bash tester \
+    && printf 'tester ALL=(ALL) NOPASSWD: ALL\n' > /etc/sudoers.d/tester \
+    && chmod 0440 /etc/sudoers.d/tester
+STOPSIGNAL SIGRTMIN+3
+CMD ["/usr/lib/systemd/systemd"]
+
+# Lint stage: shellcheck for `run.sh lint` (kept out of the matrix image).
+FROM base AS lint
+RUN pacman -S --noconfirm --needed shellcheck && pacman -Scc --noconfirm

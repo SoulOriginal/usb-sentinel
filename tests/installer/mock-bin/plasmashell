@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Test mock of plasmashell (tests/installer only): records its arguments (and
+# QT_QPA_PLATFORM, when set) in $MOCK_LOG and answers --version like Plasma
+# 6.7.5, which needs a display for it (tests/kded's image, checked by hand):
+# with neither DISPLAY nor WAYLAND_DISPLAY set it aborts before reading its
+# arguments (exit 134, as for SIGABRT, without dumping core here), on Qt's
+# offscreen platform it crashes (139, as for SIGSEGV), and on the minimal
+# platform it answers. MOCK_NO_QPA_MINIMAL=1: a Qt without the minimal
+# platform plugin, where that aborts too.
+set -euo pipefail
+{
+    printf 'plasmashell'
+    [[ -z ${QT_QPA_PLATFORM:-} ]] || printf ' (QT_QPA_PLATFORM=%s)' "$QT_QPA_PLATFORM"
+    printf ' %q' "$@"
+    printf '\n'
+} >>"${MOCK_LOG:-/dev/null}"
+no_platform() {
+    printf 'qt.qpa.plugin: Could not load the Qt platform plugin "%s"\n' "$1" >&2
+    echo "This application failed to start because no Qt platform plugin could be initialized." >&2
+    exit 134
+}
+case ${QT_QPA_PLATFORM:-} in
+"") [[ -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} ]] || no_platform xcb ;;
+minimal) [[ -z ${MOCK_NO_QPA_MINIMAL:-} ]] || no_platform minimal ;;
+offscreen) exit 139 ;;
+esac
+case "${1:-}" in
+--version | -v) echo "plasmashell 6.7.5" ;;
+*)
+    echo "mock plasmashell: only --version is supported" >&2
+    exit 1
+    ;;
+esac

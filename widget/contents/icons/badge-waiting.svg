@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26">
+  <!-- status badge "waiting": ColorScheme-NeutralText disc, glyph "lock" cut out in ColorScheme-Background -->
+  <style type="text/css" id="current-color-scheme">.ColorScheme-Background { color:#eff0f1; } .ColorScheme-NeutralText { color:#f67400; }</style>
+  <circle class="ColorScheme-Background" cx="13" cy="13" r="13" fill="currentColor"/>
+  <circle class="ColorScheme-NeutralText" cx="13" cy="13" r="11" fill="currentColor"/>
+  <g class="ColorScheme-Background" transform="translate(6 6) scale(0.583333)" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5.75" y="10.75" width="12.5" height="9.5" rx="2"/><path d="M8.75 10.75V8a3.25 3.25 0 0 1 6.5 0v2.75"/>
+  </g>
+</svg>

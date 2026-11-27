@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# usb-sentinel-hide-blocked.service: after every start of usbguard.service (at
+# boot, or on a restart), lets udev run its rules again on the USB devices
+# that USBGuard keeps blocked, so that 99-usb-sentinel-hide-blocked.rules
+# keeps them out of desktop device lists. install.sh installs it as
+# /etc/systemd/system/usb-sentinel-hide-blocked.service together with the rule
+# and enables it; --uninstall and --no-hide-blocked remove it again.
+#
+# Why: a device connected while the system boots gets udev's coldplug "add"
+# before USBGuard runs, usually still authorized (the kernel's default,
+# usbcore.authorized_default=1). USBGuard's start-up scan then blocks it by
+# writing authorized=0 itself, which makes no uevent for the device (from
+# Linux 5.9 on, only a device whose configuration declares remote wakeup
+# gets a "change"), so the rule never sees it blocked. The same goes for a
+# device allowed once when USBGuard restarts.
+#
+# When: systemd counts usbguard.service as started before USBGuard's scan
+# (the daemon forks first, or the unit is Type=simple, depending on the
+# release and the distribution). Its IPC server answers only after the scan
+# and the policy for every present device: the thread that serves it starts
+# in Daemon::run() after _dm->scan(), which applies each device's policy
+# before it returns (every release from 0.7.0 to 1.1.4), so
+# once `usbguard list-devices` answers, the blocked devices have
+# authorized=0. The wait is bounded by TimeoutStartSec; nothing is
+# triggered if USBGuard never answers. Login doesn't wait for this unit.
+#
+# What: exactly the trigger install.sh runs after installing the rule, with
+# fixed arguments; the only shell is the wait, which expands nothing and
+# discards USBGuard's output. USBGuard 1.0 and later ignore the synthetic
+# "change" (one log warning per device); 0.7.x applied its policy again on
+# "change" (USBGuard CHANGELOG, 1.0.0). So install.sh installs this unit only
+# when the installed USBGuard is known to be 1.0 or newer (usbguard
+# --version, else its package), the same condition as its own trigger, and
+# removes it when re-run with an older or unknown USBGuard. There is no
+# version check here: before 1.1.3 `usbguard --version` doesn't exist, so the
+# unit couldn't tell 0.7 from 1.0-1.1.2.
+#
+# Sandbox: no capabilities and a read-only file system, but /sys stays
+# writable (no ProtectKernelTunables=: udevadm trigger writes the devices'
+# uevent files), and /dev/shm and the network namespace stay shared (no
+# PrivateDevices=, PrivateNetwork=: USBGuard's IPC uses shared memory and an
+# abstract socket). Every directive exists in systemd 245.
+[Unit]
+Description=usb-sentinel: keep USB devices that USBGuard blocked at start-up out of desktop device lists
+After=usbguard.service
+
+[Service]
+Type=oneshot
+ExecStartPre=/bin/sh -c 'until usbguard list-devices >/dev/null 2>&1; do sleep 1; done'
+ExecStart=udevadm trigger --action=change --subsystem-match=usb --property-match=DEVTYPE=usb_device --attr-match=authorized=0
+TimeoutStartSec=60
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+IPAddressDeny=any
+
+[Install]
+WantedBy=usbguard.service

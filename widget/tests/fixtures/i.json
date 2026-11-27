@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "seq": 42,
+  "usbguard": "up",
+  "prompts": [],
+  "devices": [
+    {
+      "key": "1a2b%00NP7EXAMPLE001",
+      "name": "Nimbus Phone",
+      "vendorId": "1a2b",
+      "serial": "NP7EXAMPLE001",
+      "icon": "phone",
+      "builtin": false,
+      "connected": {
+        "id": 27,
+        "productId": "0001",
+        "port": "1-3",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 15
+        },
+        "modeRef": "1a2b:0001:Ab12Cd34",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true
+      },
+      "modes": [
+        {
+          "ref": "1a2b:0002:Ef56Gh78",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0002",
+          "decision": "always-allowed",
+          "ruleId": 9,
+          "inUse": false,
+          "canSetRule": false
+        },
+        {
+          "ref": "1a2b:0001:Ab12Cd34",
+          "label": "File transfer (MTP/PTP)",
+          "icon": "folder",
+          "productId": "0001",
+          "decision": "always-allowed",
+          "ruleId": 15,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "3c4d%00WR5EXAMPLE001",
+      "name": "Wireless Receiver",
+      "vendorId": "3c4d",
+      "serial": "WR5EXAMPLE001",
+      "icon": "receiver",
+      "builtin": false,
+      "connected": {
+        "id": 12,
+        "productId": "0101",
+        "port": "1-1",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 11
+        },
+        "modeRef": "3c4d:0101:Mn34Op56",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false
+      },
+      "modes": [
+        {
+          "ref": "3c4d:0101:Mn34Op56",
+          "label": "Mouse and keyboard",
+          "icon": "mouse",
+          "productId": "0101",
+          "decision": "always-allowed",
+          "ruleId": 11,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    }
+  ],
+  "activity": [
+    {
+      "at": 1764061240,
+      "key": "1a2b%00NP7EXAMPLE001",
+      "kind": "allowed",
+      "text": "Nimbus Phone allowed for file transfer by you"
+    }
+  ],
+  "results": [
+    {
+      "request": 3,
+      "ok": true,
+      "cancelled": false,
+      "message": "",
+      "at": 1764061240,
+      "undoable": true,
+      "steps": 1,
+      "done": 1
+    }
+  ],
+  "busy": null,
+  "outcomes": [
+    {
+      "key": "1a2b%00NP7EXAMPLE001",
+      "deviceId": 27,
+      "kind": "answered",
+      "how": "always-allowed",
+      "mode": "File transfer (MTP/PTP)",
+      "request": 3,
+      "at": 1764061240
+    }
+  ]
+}

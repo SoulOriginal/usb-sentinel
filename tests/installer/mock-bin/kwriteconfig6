@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Test mock of kwriteconfig6 (tests/installer only): records its arguments in
+# $MOCK_LOG and writes or deletes one key in an INI file under the user's
+# config directory, for the subset install.sh uses:
+#   kwriteconfig6 --file FILE --group GROUP --key KEY (VALUE | --delete)
+set -euo pipefail
+{ printf 'kwriteconfig6'; printf ' %q' "$@"; printf '\n'; } >>"${MOCK_LOG:-/dev/null}"
+
+file="" group="" key="" value="" delete=0
+while (($#)); do
+    case $1 in
+    --file) file=$2; shift 2 ;;
+    --group) group=$2; shift 2 ;;
+    --key) key=$2; shift 2 ;;
+    --delete) delete=1; shift ;;
+    --type) shift 2 ;;
+    -*)
+        echo "mock kwriteconfig6: unsupported option: $1" >&2
+        exit 2
+        ;;
+    *) value=$1; shift ;;
+    esac
+done
+if [[ -z $file || -z $group || -z $key ]]; then
+    echo "mock kwriteconfig6: --file, --group and --key are required" >&2
+    exit 2
+fi
+[[ $file == /* ]] || file="${XDG_CONFIG_HOME:-$HOME/.config}/$file"
+mkdir -p -- "$(dirname -- "$file")"
+touch -- "$file"
+
+out=$(mktemp)
+in_group=0 done_key=0
+while IFS= read -r line || [[ -n $line ]]; do
+    if [[ $line == \[*\] ]]; then
+        if ((in_group && !done_key && !delete)); then
+            printf '%s=%s\n' "$key" "$value" >>"$out"
+            done_key=1
+        fi
+        in_group=0
+        [[ $line == "[$group]" ]] && in_group=1
+    elif ((in_group)) && [[ $line == "$key="* ]]; then
+        if ((!delete)); then
+            printf '%s=%s\n' "$key" "$value" >>"$out"
+        fi
+        done_key=1
+        continue
+    fi
+    printf '%s\n' "$line" >>"$out"
+done <"$file"
+if ((!done_key && !delete)); then
+    if ((!in_group)); then
+        [[ -s $out ]] && printf '\n' >>"$out"
+        printf '[%s]\n' "$group" >>"$out"
+    fi
+    printf '%s=%s\n' "$key" "$value" >>"$out"
+fi
+cat -- "$out" >"$file"
+rm -f -- "$out"

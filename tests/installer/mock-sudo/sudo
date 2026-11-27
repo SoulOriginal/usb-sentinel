@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Test mock of sudo for the --dry-run scenario (tests/installer only): records
+# every call in $MOCK_LOG and refuses, so a dry run that reaches for root
+# privileges shows up in the checks instead of silently succeeding.
+{ printf 'sudo'; printf ' %q' "$@"; printf '\n'; } >>"${MOCK_LOG:-/dev/null}"
+echo "mock sudo: refused (a dry run must not use sudo)" >&2
+exit 1

@@ -1,0 +1,108 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# 99-usb-sentinel-hide-blocked.rules: keeps USB devices that USBGuard blocks
+# out of desktop device lists (KDE Solid: Disks & Devices, Dolphin Places,
+# KIO MTP; GVFS), and only while they are blocked. Installed by usb-sentinel's
+# install.sh into /etc/udev/rules.d/; removed by install.sh --uninstall, or by
+# a run with --no-hide-blocked.
+#
+# Why: hwdb and the media rules give a phone or camera ID_MEDIA_PLAYER,
+# ID_MTP_DEVICE, ID_GPHOTO2 and GPHOTO2_DRIVER from its vendor:product and
+# descriptors, authorized or not, and Solid and GVFS list every device that
+# has them. The block itself is the kernel's (authorized=0, no
+# configuration, no interfaces): the listing is cosmetic, and opening the
+# device fails.
+#
+# How:
+# - A usb_device seen with authorized=0 gets USB_SENTINEL_HIDDEN=1. The
+#   marker stays for the whole connection (IMPORT{db}), so later bind and
+#   change events keep the device hidden after an allow too. Otherwise the
+#   plug-time race (udev's add sees 0, the bind after USBGuard's allow sees
+#   1) would restore the keys on the device before its interfaces appear,
+#   and Solid would list neither.
+# - While hidden, the device's ID_MEDIA_PLAYER, ID_MEDIA_PLAYER_ICON_NAME,
+#   ID_MTP_DEVICE, ID_GPHOTO2 and GPHOTO2_DRIVER are saved as
+#   USB_SENTINEL_<KEY> and cleared. A change event doesn't run the libmtp
+#   and gphoto rules again, so a key it lacks keeps its saved value.
+# - When authorized flips, the kernel adds the interfaces (allow) or
+#   removes them (block). The usb_device itself gets no event, except a
+#   "change" on both from Linux 5.9 on if its configuration declares remote
+#   wakeup (wakeup_sysfs_add/remove), which the sticky marker and the saved
+#   copies already cover. So interface 00 of a hidden device stands in for it: it gets the saved keys
+#   and the device's BUSNUM, DEVNUM, ID_VENDOR*, ID_MODEL*, ID_SERIAL* and
+#   USBMUX_SUPPORTED. Solid lists it (its parent no longer has the keys),
+#   shows its vendor and model, and KIO MTP finds the device by BUSNUM and
+#   DEVNUM. The other interfaces lose the keys, so a phone with MTP and ADB
+#   interfaces gives one entry. A block removes the interfaces, and with
+#   them the entry. Nothing here triggers an event, so nothing can loop.
+#   Every event on an interface gives the same result: since kernel 6.4 the
+#   kernel also sends "change" on an interface (wireless_status), which
+#   leaves the stand-in as it was and the other interfaces without the keys.
+#   install.sh's boot unit (usb-sentinel-hide-blocked.service) sends one
+#   "change" to the blocked devices after each USBGuard start, for devices
+#   that USBGuard blocks itself at start-up without an event (all but those
+#   that declare remote wakeup, on Linux 5.9 and newer).
+#
+# Number 99: after the last rule that sets these keys (69-libmtp), and after
+# 70-uaccess and 73-seat-late, which tag the device for the seat ACL because
+# it has them. The seat ACL must still land on the device node: KIO MTP and
+# kamera open it as the user after an allow, and no usb_device event follows
+# the allow (except the remote-wakeup "change" above, which not every device
+# gets).
+#
+# Only kernel attributes and udev properties are read. There is no RUN and
+# no PROGRAM: no device-supplied string ever reaches a command, and nothing
+# is written to sysfs.
+
+ACTION=="remove", GOTO="usb_sentinel_end"
+SUBSYSTEM!="usb", GOTO="usb_sentinel_end"
+ENV{DEVTYPE}=="usb_interface", GOTO="usb_sentinel_interface"
+ENV{DEVTYPE}!="usb_device", GOTO="usb_sentinel_end"
+
+# --- usb_device -----------------------------------------------------------------
+IMPORT{db}="USB_SENTINEL_HIDDEN"
+ATTR{authorized}=="0", ENV{USB_SENTINEL_HIDDEN}="1"
+ENV{USB_SENTINEL_HIDDEN}!="1", GOTO="usb_sentinel_end"
+
+# Save each key: this event's value, else the one saved before.
+ENV{ID_MEDIA_PLAYER}=="?*", ENV{USB_SENTINEL_ID_MEDIA_PLAYER}="$env{ID_MEDIA_PLAYER}"
+ENV{ID_MEDIA_PLAYER}=="", IMPORT{db}="USB_SENTINEL_ID_MEDIA_PLAYER"
+ENV{ID_MEDIA_PLAYER_ICON_NAME}=="?*", ENV{USB_SENTINEL_ID_MEDIA_PLAYER_ICON_NAME}="$env{ID_MEDIA_PLAYER_ICON_NAME}"
+ENV{ID_MEDIA_PLAYER_ICON_NAME}=="", IMPORT{db}="USB_SENTINEL_ID_MEDIA_PLAYER_ICON_NAME"
+ENV{ID_MTP_DEVICE}=="?*", ENV{USB_SENTINEL_ID_MTP_DEVICE}="$env{ID_MTP_DEVICE}"
+ENV{ID_MTP_DEVICE}=="", IMPORT{db}="USB_SENTINEL_ID_MTP_DEVICE"
+ENV{ID_GPHOTO2}=="?*", ENV{USB_SENTINEL_ID_GPHOTO2}="$env{ID_GPHOTO2}"
+ENV{ID_GPHOTO2}=="", IMPORT{db}="USB_SENTINEL_ID_GPHOTO2"
+ENV{GPHOTO2_DRIVER}=="?*", ENV{USB_SENTINEL_GPHOTO2_DRIVER}="$env{GPHOTO2_DRIVER}"
+ENV{GPHOTO2_DRIVER}=="", IMPORT{db}="USB_SENTINEL_GPHOTO2_DRIVER"
+
+ENV{ID_MEDIA_PLAYER}="", ENV{ID_MEDIA_PLAYER_ICON_NAME}="", ENV{ID_MTP_DEVICE}="", ENV{ID_GPHOTO2}="", ENV{GPHOTO2_DRIVER}=""
+GOTO="usb_sentinel_end"
+
+# --- usb_interface ----------------------------------------------------------------
+LABEL="usb_sentinel_interface"
+IMPORT{parent}="USB_SENTINEL_*"
+ENV{USB_SENTINEL_HIDDEN}!="1", GOTO="usb_sentinel_end"
+ATTR{bInterfaceNumber}=="00", GOTO="usb_sentinel_stand_in"
+
+# Every other interface of a hidden device: no entry of its own.
+ENV{ID_MEDIA_PLAYER}="", ENV{ID_MEDIA_PLAYER_ICON_NAME}="", ENV{ID_MTP_DEVICE}="", ENV{ID_GPHOTO2}="", ENV{GPHOTO2_DRIVER}=""
+GOTO="usb_sentinel_end"
+
+# Interface 00 stands in for its hidden device.
+LABEL="usb_sentinel_stand_in"
+ENV{USB_SENTINEL_ID_MEDIA_PLAYER}=="?*", ENV{ID_MEDIA_PLAYER}="$env{USB_SENTINEL_ID_MEDIA_PLAYER}"
+ENV{USB_SENTINEL_ID_MEDIA_PLAYER_ICON_NAME}=="?*", ENV{ID_MEDIA_PLAYER_ICON_NAME}="$env{USB_SENTINEL_ID_MEDIA_PLAYER_ICON_NAME}"
+ENV{USB_SENTINEL_ID_MTP_DEVICE}=="?*", ENV{ID_MTP_DEVICE}="$env{USB_SENTINEL_ID_MTP_DEVICE}"
+ENV{USB_SENTINEL_ID_GPHOTO2}=="?*", ENV{ID_GPHOTO2}="$env{USB_SENTINEL_ID_GPHOTO2}"
+ENV{USB_SENTINEL_GPHOTO2_DRIVER}=="?*", ENV{GPHOTO2_DRIVER}="$env{USB_SENTINEL_GPHOTO2_DRIVER}"
+ENV{ID_MEDIA_PLAYER}=="", ENV{ID_GPHOTO2}=="", GOTO="usb_sentinel_end"
+IMPORT{parent}="BUSNUM"
+IMPORT{parent}="DEVNUM"
+IMPORT{parent}="ID_VENDOR*"
+IMPORT{parent}="ID_MODEL*"
+IMPORT{parent}="ID_SERIAL*"
+IMPORT{parent}="USBMUX_SUPPORTED"
+ENV{USB_SENTINEL_STAND_IN}="1"
+
+LABEL="usb_sentinel_end"

@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# usb-sentinel as a systemd user service (design section 13). install.sh
+# installs it as /usr/local/lib/systemd/user/usb-sentinel.service and enables
+# it for the invoking user. Each sandboxing directive below was checked in a
+# user unit on its own; README.md, "Service hardening", lists what was kept,
+# what was dropped and why.
+[Unit]
+Description=usb-sentinel: ask before a USB device that USBGuard blocked connects
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=exec
+ExecStart=/usr/local/bin/usb-sentinel
+Restart=on-failure
+# Another instance owning the bus name (3) doesn't go away by restarting.
+# Not 2: a Go panic exits with 2 too, and a crash should restart.
+RestartPreventExitStatus=3
+# The daemon's Go heap stays far below one 2 MB transparent huge page, yet
+# with THP set to "always" (Manjaro's default) the kernel backs it with two
+# or three of them: idle RSS 9.5 to 11.6 MB instead of 7.5 MB. disablethp
+# keeps the heap in 4 KB pages from the start (docs/performance.md). The Go
+# runtime marks this key for removal in a future release and ignores unknown
+# keys silently. To notice: compare the idle RSS from `make perf` (the
+# "RSS:" line of TestIdleCost) or `systemctl --user show usb-sentinel -p
+# MemoryCurrent` with 7.4 MB; 9.5 to 11.6 MB means the key stopped working.
+# The 12 MB test budget does not catch it.
+Environment=GODEBUG=disablethp=1
+
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=64M
+LockPersonality=yes
+ProtectSystem=strict
+# In a user unit ProtectSystem=strict leaves the home directory writable;
+# read-only keeps /run/user readable, so the session bus stays reachable.
+ProtectHome=read-only
+# The device history (devices.json) lives here: systemd creates the
+# directory (~/.local/state/usb-sentinel), keeps it writable under the two
+# above and passes it as $STATE_DIRECTORY, which the daemon writes to.
+StateDirectory=usb-sentinel
+StateDirectoryMode=0700
+PrivateTmp=yes
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=graphical-session.target

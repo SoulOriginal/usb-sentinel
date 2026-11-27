@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Stub user unit for the installer tests (tests/installer only); the real one
+# is packaging/systemd/usb-sentinel.service.
+[Unit]
+Description=usb-sentinel (installer test stub)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/local/bin/usb-sentinel
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

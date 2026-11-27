@@ -1,0 +1,13 @@
+# Fictional devices in the shape `usbguard list-rules` prints (without the number prefix).
+allow id 1d6b:0002 serial "0000:03:00.0" name "xHCI Host Controller" hash "Zm9vYmFyYmF6cXV4MTIzNDU2Nzg5MGFiY2RlZmdoaWo=" parent-hash "YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXoxMjM0NTY=" with-interface 09:00:00 with-connect-type ""
+allow id 1d6b:0003 serial "0000:03:00.0" name "xHCI Host Controller" hash "Qm94eEJveHhCb3h4Qm94eEJveHhCb3h4Qm94eEJveHg=" parent-hash "YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXoxMjM0NTY=" with-interface 09:00:00 with-connect-type ""
+allow id 1a2b:0002 serial "NP7EXAMPLE001" name "Nimbus Phone" hash "Ef56Gh78Ij90Kl12Mn34Op56Qr78St90Uv12Wx34Yz0=" parent-hash "YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXoxMjM0NTY=" with-interface { 02:0d:00 0a:00:01 0a:00:01 } with-connect-type "hotplug"
+block id 1a2b:0004 serial "NP7EXAMPLE001" name "Nimbus Phone" hash "Rm9vQmFyQmF6UXV4MDEyMzQ1Njc4OWFiY2RlZmdoaWo=" parent-hash "YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXoxMjM0NTY=" with-interface { 06:01:01 ff:42:01 } with-connect-type "hotplug"
+allow id 5e6f:0001 serial "KB000EXAMPLE" name "Example Keypad" hash "S2V5cGFkS2V5cGFkS2V5cGFkS2V5cGFkS2V5cGFkMDA=" parent-hash "YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXoxMjM0NTY=" with-interface { 03:01:01 03:00:00 } with-connect-type "hotplug"
+allow id 7a7a:0010 serial "" name "\xd0\x9f\xd1\x80\xd0\xb8\xd0\xb2\xd0\xb5\xd1\x82 \xf0\x9f\x94\x8c" hash "Tm9uQXNjaWlOYW1lSGFzaDAxMjM0NTY3ODlhYmNkZWY=" parent-hash "YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXoxMjM0NTY=" via-port "1-2" with-interface 08:06:50 with-connect-type "hotplug"
+allow id 1a2b:* serial "NP7EXAMPLE001" name "Nimbus Phone" with-interface none-of { 03:*:* }
+block id 9c9c:* serial "CHEAP-CLONE-7"
+reject id 4d4d:0042 name "say \"hi\" \\ there"
+allow with-interface one-of { 08:*:* 06:*:* }
+allow id 2b3c:0007 serial one-of { "A1" "A2" } label "lab"
+allow

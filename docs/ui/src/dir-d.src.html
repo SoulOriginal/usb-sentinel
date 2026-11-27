@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>USB Guard, direction D: Ledger</title>
+<style>
+/*BASE*/
+/* ---- Direction D: activity log + rules table ---- */
+.wrap { margin: -8px; height: calc(100% + 16px); display: flex; flex-direction: column; }
+.tabs { display: flex; align-items: stretch; gap: 4px; padding: 0 8px; border-bottom: 1px solid var(--k-separator); height: 40px; flex: none; }
+.tab { display: flex; align-items: center; gap: 6px; padding: 0 12px; position: relative; color: var(--k-disabledTextColor); }
+.tab.on { color: var(--k-textColor); }
+.tab.on::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: -1px; height: 2px; background: var(--k-highlightColor); border-radius: 1px; }
+.tab .n { color: var(--k-disabledTextColor); }
+.tabs .aside { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--k-disabledTextColor); }
+.body { padding: 8px 12px; flex: 1; overflow: hidden; position: relative; }
+.day { color: color-mix(in srgb, var(--k-textColor) 80%, var(--k-backgroundColor)); font-weight: 600; padding: 10px 0 4px; display: flex; gap: 8px; align-items: center; }
+.day::after { content: ""; flex: 1; height: 1px; background: var(--k-separator); }
+.ev { display: grid; grid-template-columns: 44px 22px minmax(0, 1fr) auto; column-gap: 10px; align-items: start; padding: 7px 6px; border-radius: 4px; }
+.ev .tm { color: var(--k-disabledTextColor); font-variant-numeric: tabular-nums; padding-top: 1px; }
+.ev .out { display: flex; align-items: center; gap: 5px; color: var(--k-disabledTextColor); }
+.ev.hover { background: var(--k-hover); }
+.ev.fresh { background: color-mix(in srgb, var(--k-highlightColor) 10%, var(--k-backgroundColor)); }
+.ev .x { grid-column: 3 / span 2; }
+.pin {
+  border: 1px solid color-mix(in srgb, var(--c) 70%, transparent); border-radius: var(--k-cornerRadius);
+  background: color-mix(in srgb, var(--c) 7%, var(--k-backgroundColor)); padding: 4px 4px 12px; margin-top: 4px;
+  --c: var(--k-neutralTextColor);
+}
+.pin.bad { --c: var(--k-negativeTextColor); }
+.pin .ev { padding-bottom: 0; }
+.pin .what { margin: 8px 0 12px; }
+/* rules table */
+.rt { width: 100%; border-collapse: collapse; }
+.rt th { text-align: left; font-weight: 400; color: var(--k-disabledTextColor); padding: 8px 8px 6px; border-bottom: 1px solid var(--k-separator); white-space: nowrap; }
+.rt td { padding: 6px 8px; border-bottom: 1px solid color-mix(in srgb, var(--k-textColor) 8%, transparent); vertical-align: middle; }
+.rt td.dev { display: flex; align-items: center; gap: 10px; min-height: 48px; }
+.rt td .s { color: var(--k-disabledTextColor); }
+.rt td.act { text-align: right; white-space: nowrap; }
+.rt tr.hover td { background: var(--k-hover); }
+.cdot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--k-positiveTextColor); margin-right: 5px; vertical-align: 1px; }
+</style>
+</head>
+<body>
+<!--ICONS-->
+<div class="sheet">
+  <header class="sheet-head">
+    <p class="kicker">USB Guard tray popup, direction D of 4</p>
+    <h1>D. Ledger</h1>
+    <p>A security log you can act on. Every plug-in, mode switch and decision is one timestamped line. The open question is pinned above the log, and past decisions can be revisited from their own line. The rules are a real table one tab away. It suits someone who wants to know what happened while they were away.</p>
+    <nav><a href="index.html">All directions</a><a href="dir-a.html">A</a><a href="dir-b.html">B</a><a href="dir-c.html">C</a></nav>
+  </header>
+
+  <div class="grid">
+
+  <!-- (a) ATTENTION -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content"><div class="wrap">
+        <div class="tabs"><span class="tab on">Activity</span><span class="tab">Rules <span class="n">5</span></span><span class="aside">3 connected</span></div>
+        <div class="body">
+          <div class="pin">
+            <div class="ev">
+              <span class="tm">12:29</span><span>{{ic phone 22}}</span>
+              <div><div><span class="strong">Nimbus Phone</span> plugged in for file transfer (MTP)</div><div class="out"><span class="neu">{{ic lock 16}}</span>Blocked, waiting for you</div></div>
+              <span class="sec">Port 1-3</span>
+              <div class="x">
+                <p class="what">If allowed, this computer can open the phone’s files and photos.</p>
+                <div class="btnrow">
+                  <span class="btn primary focus">Always allow file transfer</span>
+                  <span class="btn">Allow until unplugged</span>
+                  <span class="btn">Keep blocked</span>
+                  <span class="btn icon" aria-label="More choices">{{ic more 22}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="day">Today</div>
+          <div class="ev"><span class="tm">12:07</span><span>{{ic phone 22}}</span><div><div>Nimbus Phone connected for USB tethering</div><div class="out"><span class="pos">{{ic check 16}}</span>Allowed by your rule</div></div><span></span></div>
+          <div class="ev hover"><span class="tm">09:14</span><span>{{ic receiver 22}}</span><div><div>Wireless Receiver connected</div><div class="out"><span class="pos">{{ic check 16}}</span>Allowed by your rule</div></div><span class="btn flat">Block now</span></div>
+          <div class="day">Yesterday</div>
+          <div class="ev"><span class="tm">18:40</span><span>{{ic mouse 22}}</span><div><div>Gaming Mouse unplugged</div></div><span></span></div>
+          <div class="ev"><span class="tm">18:02</span><span>{{ic mouse 22}}</span><div><div>You always allowed Gaming Mouse</div></div><span></span></div>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(a) Attention.</b> The waiting event is pinned above the log in an orange frame and holds the decision. Below it, history reads top-down like a chat. Hovering a past line shows the one action that still makes sense, here <i>Block now</i> on a connected receiver.</figcaption>
+  </figure>
+
+  <!-- (b) MODE SWITCHED -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content"><div class="wrap">
+        <div class="tabs"><span class="tab on">Activity</span><span class="tab">Rules <span class="n">5</span></span><span class="aside">3 connected</span></div>
+        <div class="body">
+          <div class="day" style="padding-top:4px">Today</div>
+          <div class="ev fresh"><span class="tm">12:31</span><span>{{ic phone 22}}</span>
+            <div><div><span class="strong">Nimbus Phone</span> switched mode: File transfer → USB tethering</div><div class="out"><span class="pos">{{ic check 16}}</span>Allowed by your rule</div></div>
+            <span class="btn flat">Block now</span></div>
+          <div class="ev"><span class="tm">12:29</span><span>{{ic phone 22}}</span>
+            <div><div>Nimbus Phone plugged in for file transfer (MTP)</div><div class="out">{{ic x 16}}Question closed when the phone switched mode</div></div><span></span></div>
+          <div class="ev"><span class="tm">12:07</span><span>{{ic phone 22}}</span><div><div>Nimbus Phone connected for USB tethering</div><div class="out"><span class="pos">{{ic check 16}}</span>Allowed by your rule</div></div><span></span></div>
+          <div class="ev"><span class="tm">09:14</span><span>{{ic receiver 22}}</span><div><div>Wireless Receiver connected</div><div class="out"><span class="pos">{{ic check 16}}</span>Allowed by your rule</div></div><span></span></div>
+          <div class="day">Yesterday</div>
+          <div class="ev"><span class="tm">18:40</span><span>{{ic mouse 22}}</span><div><div>Gaming Mouse unplugged</div></div><span></span></div>
+          <div class="ev"><span class="tm">18:02</span><span>{{ic mouse 22}}</span><div><div>You always allowed Gaming Mouse</div></div><span></span></div>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(b) Mode switched.</b> The pinned question is replaced in its slot by the newest log line, tinted for a few seconds. The old question is not deleted. Its line now says why it closed, so the history stays honest. Nothing stacks and nothing is left waiting.</figcaption>
+  </figure>
+
+  <!-- (c) SUSPICIOUS -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content"><div class="wrap">
+        <div class="tabs"><span class="tab on">Activity</span><span class="tab">Rules <span class="n">5</span></span><span class="aside">4 connected</span></div>
+        <div class="body">
+          <div class="pin bad">
+            <div class="ev">
+              <span class="tm">12:33</span><span style="color:var(--k-negativeTextColor)">{{ic warning 22}}</span>
+              <div><div><span class="strong">USB Flash Disk</span> plugged in as storage and a keyboard</div><div class="out"><span class="neu">{{ic lock 16}}</span>Blocked, waiting for you</div></div>
+              <span class="sec">Port 1-2</span>
+              <div class="x">
+                <p class="what">Flash drives don’t type. One that does can run commands as if it were you, which is a common attack. ID 1234:5678.</p>
+                <div class="btnrow">
+                  <span class="btn primary">Keep blocked</span>
+                  <span class="btn">Always block this device</span>
+                </div>
+                <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--k-separator)">
+                  <div class="sec" style="margin-bottom:8px">Allow anyway? Read the warning above first.</div>
+                  <div class="btnrow"><span class="btn focus">Cancel</span><span class="btn danger disabled">Allow until unplugged (3)</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="day">Today</div>
+          <div class="ev"><span class="tm">12:31</span><span>{{ic phone 22}}</span><div><div>Nimbus Phone switched mode: File transfer → USB tethering</div><div class="out"><span class="pos">{{ic check 16}}</span>Allowed by your rule</div></div><span></span></div>
+          <div class="ev"><span class="tm">09:14</span><span>{{ic receiver 22}}</span><div><div>Wireless Receiver connected</div><div class="out"><span class="pos">{{ic check 16}}</span>Allowed by your rule</div></div><span></span></div>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(c) Suspicious keyboard, after “Allow anyway…”.</b> The red-framed pin offers only safe answers at first. “Allow anyway…” (a link under them) reveals the confirm row shown here. Its allow button counts down from 3 before it can be pressed, the way browsers guard risky installs. Cancel has focus.</figcaption>
+  </figure>
+
+  <!-- (d) OVERVIEW: RULES TAB -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content"><div class="wrap">
+        <div class="tabs"><span class="tab">Activity</span><span class="tab on">Rules <span class="n">5</span></span><span class="aside"><span class="check" style="align-items:center"><span class="box" style="margin:0"></span>Show built-in</span></span></div>
+        <div class="body" style="padding:0 4px">
+          <table class="rt">
+            <thead><tr><th>Device</th><th>Mode</th><th>Rule</th><th></th></tr></thead>
+            <tbody>
+              <tr><td class="dev">{{ic phone 22}}<div><div>Nimbus Phone</div><div class="s"><span class="cdot"></span>Connected</div></div></td><td>USB tethering</td><td>Always allow</td><td class="act"><span class="btn flat">Block now</span><span class="tb" style="display:inline-grid;vertical-align:middle">{{ic more 22}}</span></td></tr>
+              <tr class="hover"><td class="dev">{{ic receiver 22}}<div><div>Wireless Receiver</div><div class="s"><span class="cdot"></span>Connected</div></div></td><td>Mouse and keyboard</td><td>Always allow</td><td class="act"><span class="btn flat">Block now</span><span class="tb hover focus" style="display:inline-grid;vertical-align:middle">{{ic more 22}}</span></td></tr>
+              <tr><td class="dev">{{ic mouse 22}}<div><div>Gaming Mouse</div><div class="s">Not connected</div></div></td><td>Mouse</td><td>Always allow</td><td class="act"><span class="btn flat">Forget</span></td></tr>
+              <tr><td class="dev">{{ic drive 22}}<div><div>USB Flash Disk</div><div class="s">Not connected</div></div></td><td>Storage and keyboard</td><td><span style="display:inline-flex;gap:5px;align-items:center"><span style="color:var(--k-negativeTextColor)">{{ic block 16}}</span>Always block</span></td><td class="act"><span class="btn flat">Unblock</span></td></tr>
+              <tr><td class="dev">{{ic phone 22}}<div><div>Nimbus Phone</div><div class="s">Other modes</div></div></td><td class="sec">File transfer (MTP)</td><td class="sec">Ask each time</td><td class="act"><span class="btn flat">Always allow</span></td></tr>
+            </tbody>
+          </table>
+          <div class="menu" style="right:12px; top:150px; width:290px">
+            <div class="mi hover">{{ic x 22}}<div><div>Forget</div><div class="sub">Removes the rule. It will be asked about next time.</div></div></div>
+            <div class="mi">{{ic history 22}}<div><div>Show its activity</div><div class="sub">Filters the log to this device</div></div></div>
+            <div class="mi">{{ic copy 22}}<div><div>Copy rule text</div></div></div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(d) Overview, Rules tab.</b> One row per rule, sortable columns, and the action that fits each row. Connected rows offer <i>Block now</i>, remembered ones <i>Forget</i> or <i>Unblock</i>. The last row shows that the phone’s undecided file transfer mode is listed too, so it can be set without plugging in. Built-in devices are hidden by a checkbox.</figcaption>
+  </figure>
+
+  <!-- (e) NARROW -->
+  <figure class="shot" style="--w:400px">
+    <div class="popup" style="--w:400px"><!--TRAYHEAD-->
+      <div class="content"><div class="wrap">
+        <div class="tabs"><span class="tab on">Activity</span><span class="tab">Rules <span class="n">5</span></span></div>
+        <div class="body" style="padding:8px">
+          <div class="pin">
+            <div class="ev" style="grid-template-columns:40px minmax(0,1fr)">
+              <span class="tm">12:29</span>
+              <div><div><span class="strong">Nimbus Phone</span> plugged in for file transfer (MTP)</div><div class="out"><span class="neu">{{ic lock 16}}</span>Blocked, waiting for you</div></div>
+              <div style="grid-column:1 / span 2">
+                <p class="what">If allowed, this computer can open the phone’s files and photos.</p>
+                <div class="btnrow">
+                  <span class="btn primary focus" style="flex:1 0 100%">Always allow file transfer</span>
+                  <span class="btn" style="flex:1">Allow until unplugged</span>
+                  <span class="btn" style="flex:1">Keep blocked</span>
+                  <span class="btn icon">{{ic more 22}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="day">Today</div>
+          <div class="ev" style="grid-template-columns:40px minmax(0,1fr)"><span class="tm">12:07</span><div><div>Nimbus Phone connected for USB tethering</div><div class="out"><span class="pos">{{ic check 16}}</span>Allowed by your rule</div></div></div>
+          <div class="ev" style="grid-template-columns:40px minmax(0,1fr)"><span class="tm">09:14</span><div><div>Wireless Receiver connected</div><div class="out"><span class="pos">{{ic check 16}}</span>Allowed by your rule</div></div></div>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(e) 400 px wide.</b> The icon column drops and the time column stays, since that is the point of this direction. In the Rules tab, the Mode column folds under the device name.</figcaption>
+  </figure>
+
+  <div class="notes">
+    <h2>Interaction</h2>
+    <ul>
+      <li>Tabs: Ctrl+Tab, or Left and Right on the tab bar. The log is a ListView with keyboard focus starting on the pinned question.</li>
+      <li>The log is kept by the plasmoid itself, locally, for the last 7 days. USBGuard’s own audit log can feed it if it is readable.</li>
+      <li>Every decision line is a way back: “You always allowed X” offers <i>Forget</i> on hover and on focus.</li>
+    </ul>
+    <h2>Risk</h2>
+    <ul>
+      <li>Needs a history store that USBGuard doesn’t provide by default. That is the most extra code of the four directions.</li>
+      <li>On a calm day the log is noise. The pinned question still leads, but “what’s connected now” is a tab away or a count.</li>
+    </ul>
+  </div>
+
+  </div>
+</div>
+</body>
+</html>

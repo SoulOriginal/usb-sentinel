@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26">
+  <!-- status badge "allowed": ColorScheme-PositiveText disc, glyph "check" cut out in ColorScheme-Background -->
+  <style type="text/css" id="current-color-scheme">.ColorScheme-Background { color:#eff0f1; } .ColorScheme-PositiveText { color:#27ae60; }</style>
+  <circle class="ColorScheme-Background" cx="13" cy="13" r="13" fill="currentColor"/>
+  <circle class="ColorScheme-PositiveText" cx="13" cy="13" r="11" fill="currentColor"/>
+  <g class="ColorScheme-Background" transform="translate(6 6) scale(0.583333)" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12.5l4.5 4.5L19 7.5"/>
+  </g>
+</svg>

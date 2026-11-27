@@ -1,0 +1,26 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Test shim for `go` (tests/installer only, scenario "build"): runs the real go
+# with GOMODCACHE in $USB_SENTINEL_GO_CACHE, a directory run.sh keeps in a
+# podman volume. install.sh gives every Go run a throwaway GOMODCACHE, and where
+# the distro's Go is older than go.mod's, Go downloads its ~70 MB toolchain into
+# it: on every run. With this shim a download is written to the volume, and
+# checks.sh's GOENV file (GOPROXY=file://<volume>/mod/cache/download first) lets
+# every later run, also the first build of a scenario, read it from there, so each
+# family downloads the toolchain once per volume. Go still verifies it against
+# sum.golang.org (GOSUMDB and GOFLAGS=-mod=vendor are untouched). Without the
+# variable the shim changes nothing. checks.sh puts it on PATH only once the
+# distro Go is installed (see run_installer).
+self=$(dirname -- "$0")
+rest=
+IFS=:
+for d in $PATH; do
+    [ "$d" = "$self" ] || rest=${rest:+$rest:}$d
+done
+unset IFS
+PATH=$rest
+[ -z "${USB_SENTINEL_GO_CACHE:-}" ] || GOMODCACHE=$USB_SENTINEL_GO_CACHE/mod
+export PATH GOMODCACHE
+[ -n "${GOMODCACHE:-}" ] || unset GOMODCACHE
+exec go "$@"

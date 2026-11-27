@@ -1,0 +1,22 @@
+{
+    "KPlugin": {
+        "Id": "io.github.usbsentinel.tray",
+        "Name": "USB Guard",
+        "Description": "Ask before a USB device connects, and manage what you decided",
+        "Version": "1.0.0",
+        "License": "GPL-2.0-or-later",
+        "Icon": "drive-removable-media-usb",
+        "Category": "System Information",
+        "Website": "https://github.com/SoulOriginal/usb-sentinel",
+        "BugReportUrl": "https://github.com/SoulOriginal/usb-sentinel/issues",
+        "Authors": [
+            {
+                "Name": "usb-sentinel contributors"
+            }
+        ]
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationArea": "true",
+    "X-Plasma-NotificationAreaCategory": "Hardware"
+}

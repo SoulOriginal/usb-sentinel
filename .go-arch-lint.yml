@@ -1,0 +1,108 @@
+# Layering rules (design section 13). Each task that adds a package adds its
+# component and allowed dependencies here.
+version: 3
+workdir: .
+allow:
+  depOnAnyVendor: false
+  # deepScan treats an adapter handed to a function as a dependency of the
+  # callee. cmd injects the adapters (usbguard, notify, history) into the
+  # runner's ports on purpose: that is the dependency inversion this layout
+  # exists for. The runner must not import them, which the import check
+  # below still enforces.
+  deepScan: false
+# Directories relative to the repository root. Don't exclude them with
+# excludeFiles: those patterns match absolute paths, and a pattern for
+# ".worktrees/" would then exclude every file of a checkout that lives in
+# a worktree.
+exclude:
+  - vendor
+  - tests/installer
+  - .worktrees
+  - .dev
+  - build
+excludeFiles:
+  - "^.*_test\\.go$"
+vendors:
+  godbus:
+    in: github.com/godbus/dbus/v5
+components:
+  rule:
+    in: internal/rule
+  classify:
+    in: internal/classify
+  core:
+    in: internal/core
+  history:
+    in: internal/history
+  covercheck:
+    in: tools/covercheck
+  notify:
+    in: internal/notify
+  testbus:
+    in: internal/testbus
+  polkitcall:
+    in: internal/polkitcall
+  usbguard:
+    in: internal/usbguard
+  systemd:
+    in: internal/systemd
+  probe:
+    in: tools/probe
+  api:
+    in: internal/api
+  qtdtop:
+    in: tools/qtdtop
+  runner:
+    in: internal/runner
+  cmd:
+    in: cmd/usb-sentinel
+# Components without a `deps` entry may import only the standard library:
+# rule imports nothing from this module, covercheck and qtdtop likewise.
+deps:
+  rule:
+    mayDependOn: [rule]
+  classify:
+    mayDependOn: [classify, rule]
+  core:
+    mayDependOn: [core, rule, classify]
+  history:
+    mayDependOn: [history, core]
+  covercheck:
+    mayDependOn: [covercheck]
+  qtdtop:
+    mayDependOn: [qtdtop]
+  notify:
+    mayDependOn: [notify, core]
+    canUse: [godbus]
+  # The hand-built interactive call and the polkit error names, shared by
+  # usbguard and systemd.
+  polkitcall:
+    mayDependOn: [polkitcall, core]
+    canUse: [godbus]
+  # rule: core's events and calls carry rule.Target.
+  usbguard:
+    mayDependOn: [usbguard, core, rule, polkitcall]
+    canUse: [godbus]
+  systemd:
+    mayDependOn: [systemd, core, polkitcall]
+    canUse: [godbus]
+  probe:
+    mayDependOn: [probe, core, usbguard]
+    canUse: [godbus]
+  # rule: SetModeRule's target is a rule.Target.
+  api:
+    mayDependOn: [api, core, rule]
+    canUse: [godbus]
+  # The event loop sees the adapters only through its ports; api for the
+  # Request and Reply types the session API hands it.
+  runner:
+    mayDependOn: [runner, core, api]
+  # The daemon binary: flags, wiring, signal handling, exit codes (design
+  # section 5). It connects the buses and hands the adapters to the runner.
+  cmd:
+    mayDependOn: [cmd, core, history, usbguard, notify, systemd, api, runner]
+    canUse: [godbus]
+  # Test infrastructure; only _test files may import it.
+  testbus:
+    mayDependOn: [testbus]
+    canUse: [godbus]

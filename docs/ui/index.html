@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>USB Guard popup: design directions</title>
+<style>
+  :root { --bg:#0d0e10; --win:#202326; --text:#fcfcfc; --sec:#a1a9b1; --hl:#3daee9; --sep:rgba(252,252,252,.17); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 "Noto Sans", sans-serif; }
+  main { max-width: 1240px; padding: 40px; }
+  h1 { font-size: 26px; font-weight: 600; margin: 0 0 6px; }
+  p.lead { color: #d6dade; max-width: 76ch; margin: 0 0 28px; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  a.card { display: block; text-decoration: none; color: inherit; background: var(--win); border: 1px solid var(--sep); border-radius: 6px; overflow: hidden; }
+  a.card:focus-visible, a.card:hover { outline: 2px solid var(--hl); outline-offset: 2px; }
+  a.card img { display: block; width: 100%; height: 300px; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--sep); }
+  .meta { padding: 14px 16px 16px; }
+  .meta h2 { font-size: 17px; font-weight: 600; margin: 0 0 4px; }
+  .meta p { margin: 0; color: var(--sec); }
+  .rec { grid-column: 1 / -1; border-color: var(--hl); }
+  .rec img { height: 380px; }
+  .tag { color: var(--hl); }
+  footer { margin-top: 28px; color: var(--sec); }
+  footer a { color: var(--hl); }
+</style>
+</head>
+<body>
+<main>
+  <h1>USB Guard tray popup: design directions</h1>
+  <p class="lead">Four directions for the Plasma 6 popup that opens when a USB device needs a decision. Each shows the same four states: attention, mode switch, suspicious keyboard, and overview, plus the 400 px case. The final design combines the strongest parts of all four and includes every remaining state and the tray icons. All mockups use Breeze Dark theme roles, Noto Sans, and one custom symbolic icon set.</p>
+  <div class="cards">
+    <a class="card rec" href="final.html">
+      <img src="final.png" alt="Final design: question page, mode switch, suspicious device and device list">
+      <div class="meta"><h2>Final: ask first, then a native list <span class="tag">recommended</span></h2>
+      <p>B’s question page for decisions, A’s Plasma-native list for everything else, C’s per-mode table inside each device, and D’s activity line. Also shows empty, error, busy, success, cancel and failure states, and the tray icons. PNG: final.png</p></div>
+    </a>
+    <a class="card" href="dir-a.html"><img src="dir-a.png" alt="Direction A"><div class="meta"><h2>A. Breeze native</h2><p>The Disks &amp; Devices grammar, reordered: the question is the first expanded row, the rare choices sit in one menu, everything else is one quiet line.</p></div></a>
+    <a class="card" href="dir-b.html"><img src="dir-b.png" alt="Direction B"><div class="meta"><h2>B. One question</h2><p>When a device waits, the popup is the question, with answers that state their consequences. Otherwise it is a calm status page.</p></div></a>
+    <a class="card" href="dir-c.html"><img src="dir-c.png" alt="Direction C"><div class="meta"><h2>C. Devices and modes</h2><p>Master–detail. Each physical device lists every mode it has used and your decision for each. A mode switch just moves the “in use” marker.</p></div></a>
+    <a class="card" href="dir-d.html"><img src="dir-d.png" alt="Direction D"><div class="meta"><h2>D. Ledger</h2><p>An activity log you can act on, with the open question pinned on top, and a rules table one tab away.</p></div></a>
+  </div>
+  <footer>Sources are in <a href="src/">src/</a>.</footer>
+</main>
+</body>
+</html>

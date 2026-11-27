@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>USB Guard, direction C: Devices and modes</title>
+<style>
+/*BASE*/
+/* ---- Direction C: master-detail, one physical device = many modes ---- */
+.md { display: grid; grid-template-columns: 212px minmax(0, 1fr); height: calc(100% + 16px); margin: -8px; }
+.side { background: var(--k-viewBackgroundColor); border-right: 1px solid var(--k-separator); padding: 6px; display: flex; flex-direction: column; gap: 2px; }
+.side .gh { color: var(--k-disabledTextColor); padding: 10px 8px 4px; }
+.si { --rowbg: var(--k-viewBackgroundColor); display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; column-gap: 10px; align-items: center; padding: 6px 8px; border-radius: 4px; background: var(--rowbg); }
+.si.sel { --rowbg: color-mix(in srgb, var(--k-highlightColor) 22%, var(--k-viewBackgroundColor)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k-highlightColor) 60%, transparent); }
+.si .n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.si .s { color: var(--k-disabledTextColor); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.si.sel .s { color: color-mix(in srgb, var(--k-textColor) 80%, var(--k-highlightColor)); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.side .foot { margin-top: auto; padding: 8px; color: var(--k-disabledTextColor); }
+.det { padding: 14px 18px 0; display: flex; flex-direction: column; gap: 14px; min-width: 0; overflow: hidden; }
+.dh { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; align-items: center; }
+.dh .ico { position: relative; width: 40px; height: 40px; }
+.dh .ico .bdg { position: absolute; right: -6px; bottom: -4px; width: 20px; height: 20px; border-radius: 50%; background: currentColor; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--k-backgroundColor); }
+.dh .ico .bdg svg.ic { color: var(--k-backgroundColor); }
+.dh .ico .bdg svg.ic use { stroke-width: 2.2px; }
+.dh .name { font-size: var(--fs-h1); line-height: 1.2; margin: 0; }
+.modes { border: 1px solid var(--k-separator); border-radius: var(--k-cornerRadius); }
+.mode { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; column-gap: 10px; align-items: start; padding: 10px 10px; }
+.mode + .mode { border-top: 1px solid var(--k-separator); }
+.mode.now { background: color-mix(in srgb, var(--k-textColor) 4%, var(--k-backgroundColor)); }
+.mode .st { display: flex; align-items: center; gap: 6px; color: var(--k-disabledTextColor); }
+.mode .acts { grid-column: 2 / span 2; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.nowmark { color: var(--k-highlightColor); display: inline-flex; align-items: center; gap: 5px; margin-left: 6px; font-weight: 400; }
+.nowmark .dot { width: 7px; height: 7px; }
+.hold { position: relative; overflow: hidden; }
+.hold .fill { position: absolute; inset: 0 auto 0 0; width: 42%; background: color-mix(in srgb, var(--k-negativeTextColor) 45%, transparent); }
+.hold span { position: relative; }
+.crumb { display: flex; align-items: center; gap: 2px; margin: -6px 0 -4px -8px; }
+</style>
+</head>
+<body>
+<!--ICONS-->
+<div class="sheet">
+  <header class="sheet-head">
+    <p class="kicker">USB Guard tray popup, direction C of 4</p>
+    <h1>C. Devices and modes</h1>
+    <p>Think in physical devices. Pick one on the left. The right side lists every mode that device has used, with your decision for each. A phone switching from file transfer to tethering is the same device moving its “in use” marker. Rules are not a separate list: they are the answers in each device’s mode table.</p>
+    <nav><a href="index.html">All directions</a><a href="dir-a.html">A</a><a href="dir-b.html">B</a><a href="dir-d.html">D</a></nav>
+  </header>
+
+  <div class="grid">
+
+  <!-- (a) ATTENTION -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content"><div class="md">
+        <div class="side">
+          <div class="gh">Waiting</div>
+          <div class="si sel">{{ic phone 22}}<div style="min-width:0"><div class="n">Nimbus Phone</div><div class="s">File transfer</div></div><span class="neu"><span class="dot"></span></span></div>
+          <div class="gh">Connected</div>
+          <div class="si">{{ic receiver 22}}<div style="min-width:0"><div class="n">Wireless Receiver</div><div class="s">Always allowed</div></div></div>
+          <div class="si">{{ic laptop 22}}<div style="min-width:0"><div class="n">Built-in devices</div><div class="s">2, always allowed</div></div></div>
+          <div class="gh">Not connected</div>
+          <div class="si">{{ic mouse 22}}<div style="min-width:0"><div class="n">Gaming Mouse</div><div class="s">Always allowed</div></div></div>
+        </div>
+        <div class="det">
+          <div class="dh">
+            <div class="ico">{{ic phone 40}}<span class="bdg neu">{{ic lock 12}}</span></div>
+            <div style="min-width:0"><p class="name">Nimbus Phone</p><div class="sec ellip">Google phone on port 1-3</div></div>
+          </div>
+          <div>
+            <div class="sec" style="margin-bottom:6px">Modes this phone has used</div>
+            <div class="modes">
+              <div class="mode now">
+                <span>{{ic folder 22}}</span>
+                <div><div>File transfer (MTP)<span class="nowmark"><span class="dot"></span>in use</span></div><div class="st"><span class="neu">{{ic lock 16}}</span>Blocked, waiting for you</div></div>
+                <span></span>
+                <div class="acts">
+                  <span class="btn primary focus" style="flex:1 0 100%">Always allow file transfer</span>
+                  <span class="btn" style="flex:1">Allow until unplugged</span>
+                  <span class="btn" style="flex:1">Keep blocked</span>
+                </div>
+              </div>
+              <div class="mode">
+                <span>{{ic network 22}}</span>
+                <div><div>USB tethering</div><div class="st"><span class="pos">{{ic check 16}}</span>Always allowed</div></div>
+                <span class="tb">{{ic more 22}}</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <span class="btn">Always allow every mode…</span>
+            <div class="sec" style="margin-top:6px">Except keyboard and mouse. Asks for your password twice.</div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(a) Attention.</b> The waiting device is pre-selected and marked with an orange dot in the sidebar. Its mode table opens on the mode in use, with the three common answers. The whole-device choice is a separate, quieter button under the table, because it covers modes you haven’t seen yet.</figcaption>
+  </figure>
+
+  <!-- (b) MODE SWITCHED -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content"><div class="md">
+        <div class="side">
+          <div class="gh">Connected</div>
+          <div class="si sel">{{ic phone 22}}<div style="min-width:0"><div class="n">Nimbus Phone</div><div class="s">USB tethering</div></div></div>
+          <div class="si">{{ic receiver 22}}<div style="min-width:0"><div class="n">Wireless Receiver</div><div class="s">Always allowed</div></div></div>
+          <div class="si">{{ic laptop 22}}<div style="min-width:0"><div class="n">Built-in devices</div><div class="s">2, always allowed</div></div></div>
+          <div class="gh">Not connected</div>
+          <div class="si">{{ic mouse 22}}<div style="min-width:0"><div class="n">Gaming Mouse</div><div class="s">Always allowed</div></div></div>
+        </div>
+        <div class="det">
+          <div class="dh">
+            <div class="ico">{{ic phone 40}}<span class="bdg pos">{{ic check 12}}</span></div>
+            <div style="min-width:0"><p class="name">Nimbus Phone</p><div class="sec ellip">Google phone on port 1-3</div></div>
+          </div>
+          <div class="im">
+            <span class="hl">{{ic swap 22}}</span>
+            <div class="body"><p class="strong">Mode changed: File transfer → USB tethering</p><p>Tethering is always allowed, so the phone is connected. The file transfer question was closed.</p></div>
+          </div>
+          <div>
+            <div class="sec" style="margin-bottom:6px">Modes this phone has used</div>
+            <div class="modes">
+              <div class="mode">
+                <span>{{ic folder 22}}</span>
+                <div><div>File transfer (MTP)</div><div class="st">{{ic clock 16}}Not decided, will ask next time</div></div>
+                <span class="tb">{{ic more 22}}</span>
+              </div>
+              <div class="mode now">
+                <span>{{ic network 22}}</span>
+                <div><div>USB tethering<span class="nowmark"><span class="dot"></span>in use</span></div><div class="st"><span class="pos">{{ic check 16}}</span>Always allowed</div></div>
+                <span class="tb">{{ic more 22}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(b) Mode switched.</b> Nothing new appears. The “in use” marker moves down one row, the File transfer row drops its buttons, and a message says why. The “Waiting” group in the sidebar empties and disappears. Nimbus Phone stays selected, so focus is not lost.</figcaption>
+  </figure>
+
+  <!-- (c) SUSPICIOUS -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content"><div class="md">
+        <div class="side">
+          <div class="gh">Waiting</div>
+          <div class="si sel">{{ic drive 22}}<div style="min-width:0"><div class="n">USB Flash Disk</div><div class="s">Storage and keyboard</div></div><span style="color:var(--k-negativeTextColor)"><span class="dot"></span></span></div>
+          <div class="gh">Connected</div>
+          <div class="si">{{ic phone 22}}<div style="min-width:0"><div class="n">Nimbus Phone</div><div class="s">USB tethering</div></div></div>
+          <div class="si">{{ic receiver 22}}<div style="min-width:0"><div class="n">Wireless Receiver</div><div class="s">Always allowed</div></div></div>
+          <div class="si">{{ic laptop 22}}<div style="min-width:0"><div class="n">Built-in devices</div><div class="s">2, always allowed</div></div></div>
+        </div>
+        <div class="det">
+          <div class="dh">
+            <div class="ico">{{ic drive 40}}<span class="bdg" style="color:var(--k-negativeTextColor)">{{ic warning 12}}</span></div>
+            <div style="min-width:0"><p class="name">USB Flash Disk</p><div class="sec ellip">ID 1234:5678 on port 1-2</div></div>
+          </div>
+          <div class="im error">
+            <span style="color:var(--k-negativeTextColor)">{{ic warning 22}}</span>
+            <div class="body"><p class="strong">A flash drive that is also a keyboard</p><p>It could type commands as if it were you. Flash drives don’t need this. Keep it blocked unless you made it.</p></div>
+          </div>
+          <div class="modes">
+            <div class="mode now">
+              <span>{{ic keyboard 22}}</span>
+              <div><div>Storage and keyboard<span class="nowmark"><span class="dot"></span>in use</span></div><div class="st"><span class="neu">{{ic lock 16}}</span>Blocked, waiting for you</div></div>
+              <span></span>
+              <div class="acts">
+                <span class="btn primary">Keep blocked</span>
+                <span class="btn">Always block this device</span>
+                <span class="btn hold focus" style="flex:1 0 100%"><span class="fill"></span><span>Hold to allow until unplugged</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(c) Suspicious keyboard, mid-hold.</b> Allowing is a press-and-hold of about 2 seconds, with Space held on the keyboard. The red fill shows progress, and letting go early cancels with no effect. One fast click can’t allow this device. No “Always allow” is offered here. That needs a later visit to the device page.</figcaption>
+  </figure>
+
+  <!-- (d) OVERVIEW -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content"><div class="md">
+        <div class="side">
+          <div class="gh">Connected</div>
+          <div class="si">{{ic phone 22}}<div style="min-width:0"><div class="n">Nimbus Phone</div><div class="s">USB tethering</div></div></div>
+          <div class="si sel">{{ic receiver 22}}<div style="min-width:0"><div class="n">Wireless Receiver</div><div class="s">Always allowed</div></div></div>
+          <div class="si">{{ic laptop 22}}<div style="min-width:0"><div class="n">Built-in devices</div><div class="s">2, always allowed</div></div></div>
+          <div class="gh">Not connected</div>
+          <div class="si">{{ic mouse 22}}<div style="min-width:0"><div class="n">Gaming Mouse</div><div class="s">Always allowed</div></div></div>
+          <div class="si">{{ic drive 22}}<div style="min-width:0"><div class="n">USB Flash Disk</div><div class="s">Always blocked</div></div></div>
+          <div class="foot">New devices stay blocked until you decide.</div>
+        </div>
+        <div class="det">
+          <div class="dh">
+            <div class="ico">{{ic receiver 40}}</div>
+            <div style="min-width:0"><p class="name">Wireless Receiver</p><div class="sec ellip">Wireless, ID 3c4d:0101 on port 1-2</div></div>
+          </div>
+          <div>
+            <div class="sec" style="margin-bottom:6px">Modes this device has used</div>
+            <div class="modes">
+              <div class="mode now">
+                <span>{{ic keyboard 22}}</span>
+                <div><div>Mouse and keyboard<span class="nowmark"><span class="dot"></span>in use</span></div><div class="st"><span class="pos">{{ic check 16}}</span>Always allowed since 3 Nov</div></div>
+                <span></span>
+                <div class="acts">
+                  <span class="btn">Block now</span>
+                  <span class="btn focus">Forget</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="sec">Forget removes the rule. The receiver will be asked about the next time it’s plugged in. Block now lasts until it’s unplugged.</div>
+          <div style="margin-top:auto; padding-bottom:12px; display:flex; gap:8px">
+            <span class="btn flat">{{ic copy 16}} Copy rule text</span>
+          </div>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(d) Overview.</b> The sidebar is the inventory. Connected devices come first and remembered ones after, each with its rule in one word. Selecting a device shows its modes and the two management actions with their consequences spelled out. The raw rule is one click away as a copy action, never shown inline.</figcaption>
+  </figure>
+
+  <!-- (e) NARROW -->
+  <figure class="shot" style="--w:400px">
+    <div class="popup" style="--w:400px"><!--TRAYHEAD-->
+      <div class="content">
+        <div class="det" style="padding:4px 4px 0">
+          <div class="crumb"><span class="btn flat">{{ic left 16}} All devices</span><span class="sec" style="margin-left:auto">1 waiting</span></div>
+          <div class="dh">
+            <div class="ico">{{ic phone 40}}<span class="bdg neu">{{ic lock 12}}</span></div>
+            <div style="min-width:0"><p class="name">Nimbus Phone</p><div class="sec ellip">Google phone on port 1-3</div></div>
+          </div>
+          <div class="modes">
+            <div class="mode now">
+              <span>{{ic folder 22}}</span>
+              <div><div>File transfer (MTP)<span class="nowmark"><span class="dot"></span>in use</span></div><div class="st"><span class="neu">{{ic lock 16}}</span>Blocked, waiting for you</div></div>
+              <span></span>
+              <div class="acts">
+                <span class="btn primary focus" style="flex:1 0 100%">Always allow file transfer</span>
+                <span class="btn" style="flex:1">Allow until unplugged</span>
+                <span class="btn" style="flex:1">Keep blocked</span>
+              </div>
+            </div>
+            <div class="mode">
+              <span>{{ic network 22}}</span>
+              <div><div>USB tethering</div><div class="st"><span class="pos">{{ic check 16}}</span>Always allowed</div></div>
+              <span class="tb">{{ic more 22}}</span>
+            </div>
+          </div>
+          <div><span class="btn">Always allow every mode…</span></div>
+        </div>
+      </div>
+    </div>
+    <figcaption><b>(e) 400 px wide.</b> The sidebar becomes a page of its own. A labelled “All devices” button leads back, so it can’t be confused with the tray’s own back arrow.</figcaption>
+  </figure>
+
+  <div class="notes">
+    <h2>Interaction</h2>
+    <ul>
+      <li>Up and Down move through the sidebar, Tab moves into the detail pane. Enter on a waiting device focuses its primary answer.</li>
+      <li>A mode row’s ⋮ menu: Always allow, Always block, or Forget, for that mode only.</li>
+      <li>“Always allow every mode…” opens a short confirmation that lists what is excluded (keyboard and mouse). It warns that two password prompts will follow, then runs both.</li>
+      <li>Only modes the device has actually used are listed. The app doesn’t guess what the phone can do.</li>
+    </ul>
+    <h2>Risk</h2>
+    <ul>
+      <li>Two panes in a 650 px popup are dense. In the 400 px case you lose the overview while deciding.</li>
+      <li>Press-and-hold is unusual on a desktop. It needs a visible hint and Space-hold support.</li>
+    </ul>
+  </div>
+
+  </div>
+</div>
+</body>
+</html>

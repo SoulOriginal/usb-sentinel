@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Test mock of kpackagetool6 (tests/installer only): records its arguments in
+# $MOCK_LOG and installs, upgrades and removes Plasma/Applet packages in the
+# user's data directory the way kpackagetool6 does (a plain copy named after
+# the package's KPlugin Id).
+set -euo pipefail
+{ printf 'kpackagetool6'; printf ' %q' "$@"; printf '\n'; } >>"${MOCK_LOG:-/dev/null}"
+
+root="${XDG_DATA_HOME:-$HOME/.local/share}/plasma/plasmoids"
+type="" action="" arg=""
+while (($#)); do
+    case $1 in
+    -t | --type) type=$2; shift 2 ;;
+    -i | --install) action=install; arg=$2; shift 2 ;;
+    -u | --upgrade) action=upgrade; arg=$2; shift 2 ;;
+    -r | --remove) action=remove; arg=$2; shift 2 ;;
+    -l | --list) action=list; shift ;;
+    *)
+        echo "mock kpackagetool6: unsupported argument: $1" >&2
+        exit 2
+        ;;
+    esac
+done
+if [[ $type != Plasma/Applet ]]; then
+    echo "mock kpackagetool6: unsupported package type: $type" >&2
+    exit 2
+fi
+
+plugin_id() { # first KPlugin "Id" in metadata.json (no pipe: pipefail-safe)
+    sed -n '/"Id"[[:space:]]*:/{s/.*"Id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p;q;}' "$1/metadata.json"
+}
+
+case $action in
+install | upgrade)
+    id=$(plugin_id "$arg")
+    if [[ -z $id ]]; then
+        echo "Error: $arg has no metadata.json with a KPlugin Id" >&2
+        exit 3
+    fi
+    if [[ $action == install && -e $root/$id ]]; then
+        echo "Error: Plugin $id is already installed" >&2
+        exit 4
+    fi
+    if [[ $action == upgrade && ! -d $root/$id ]]; then
+        echo "Error: Plugin $id is not installed" >&2
+        exit 5
+    fi
+    rm -rf -- "${root:?}/$id"
+    mkdir -p -- "$root"
+    cp -R -- "$arg" "$root/$id"
+    if [[ $action == install ]]; then
+        echo "Successfully installed $arg"
+    else
+        echo "Successfully upgraded $arg"
+    fi
+    ;;
+remove)
+    if [[ ! -d $root/$arg ]]; then
+        echo "Error: Plugin $arg is not installed" >&2
+        exit 5
+    fi
+    rm -rf -- "${root:?}/$arg"
+    echo "Successfully removed $arg"
+    ;;
+list) ls -1 -- "$root" 2>/dev/null || true ;;
+*)
+    echo "mock kpackagetool6: no action given" >&2
+    exit 2
+    ;;
+esac

@@ -1,0 +1,200 @@
+/* ==========================================================================
+   Shared tokens + Breeze-like components for the USB Guard popup mockups.
+   Every colour is a Kirigami.Theme role (Breeze Dark values) so the QML port
+   maps 1:1. Spacing uses Kirigami.Units (smallSpacing 4, largeSpacing 8,
+   gridUnit 18). Nothing here is a private palette.
+   ========================================================================== */
+:root {
+  --k-backgroundColor: #202326;           /* Kirigami.Theme.backgroundColor, Window set */
+  --k-viewBackgroundColor: #141618;       /* backgroundColor, View set */
+  --k-alternateBackgroundColor: #1d1f22;  /* alternateBackgroundColor, View set */
+  --k-buttonBackgroundColor: #292c30;     /* backgroundColor, Button set */
+  --k-textColor: #fcfcfc;                 /* textColor */
+  --k-disabledTextColor: #a1a9b1;         /* ForegroundInactive: secondary text */
+  --k-highlightColor: #3daee9;            /* highlightColor / focusColor / hoverColor */
+  --k-negativeTextColor: #da4453;
+  --k-neutralTextColor: #f67400;
+  --k-positiveTextColor: #27ae60;
+  --k-separator: color-mix(in srgb, var(--k-textColor) 17%, transparent);   /* Kirigami.Separator */
+  --k-hover: color-mix(in srgb, var(--k-textColor) 7%, transparent);
+  --k-smallSpacing: 4px;
+  --k-largeSpacing: 8px;
+  --k-gridUnit: 18px;
+  --k-cornerRadius: 5px;
+  --fs: 13.333px;       /* 10pt default font */
+  --fs-small: 11px;     /* Kirigami.Theme.smallFont (meta only) */
+  --fs-h1: 18px;        /* Kirigami.Heading level 1 */
+  --fs-h2: 16px;        /* Heading level 2 */
+  --fs-h3: 15.3px;      /* Heading level 3 */
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: #0d0e10; /* stand-in for the desktop, not part of the design */
+  color: var(--k-textColor);
+  font-family: "Noto Sans", sans-serif;
+  font-size: var(--fs);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; flex: none; }
+
+/* ---------- presentation sheet (not part of the design) ---------- */
+.sheet { padding: 32px 40px 48px; }
+.sheet-head { max-width: 1340px; margin-bottom: 28px; }
+.sheet-head .kicker { color: var(--k-disabledTextColor); margin: 0 0 4px; }
+.sheet-head h1 { font-size: 26px; font-weight: 600; margin: 0 0 6px; line-height: 1.2; }
+.sheet-head p { margin: 0; max-width: 78ch; color: #d6dade; font-size: 14.5px; line-height: 1.5; }
+.sheet-head nav { margin-top: 12px; }
+.sheet-head nav a { color: var(--k-highlightColor); margin-right: 16px; text-decoration: none; }
+.grid { display: flex; flex-wrap: wrap; gap: 36px 40px; align-items: flex-start; }
+.shot { margin: 0; width: var(--w, 650px); flex: none; }
+.shot figcaption { margin-top: 10px; color: var(--k-disabledTextColor); line-height: 1.5; }
+.shot figcaption b { color: var(--k-textColor); font-weight: 600; }
+.notes { width: 610px; flex: none; color: #d6dade; line-height: 1.55; font-size: 14px; }
+.notes h2 { font-size: 16px; font-weight: 600; margin: 0 0 8px; color: var(--k-textColor); }
+.notes ul { margin: 0 0 16px; padding-left: 18px; }
+.notes li { margin-bottom: 4px; }
+.band { width: 100%; border-top: 1px solid var(--k-separator); padding-top: 20px; margin-top: 4px; }
+.band h2 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+.band p { margin: 0; color: var(--k-disabledTextColor); }
+
+/* ---------- the popup as Plasma draws it ---------- */
+.popup {
+  width: var(--w, 650px);
+  background: var(--k-backgroundColor);
+  border: 1px solid color-mix(in srgb, var(--k-textColor) 13%, transparent);
+  border-radius: 6px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .5);
+  overflow: hidden;
+}
+.trayhead {
+  height: 44px; display: flex; align-items: center; gap: 2px;
+  padding: 0 6px 0 4px;
+  border-bottom: 1px solid var(--k-separator);
+}
+.trayhead .title { font-size: var(--fs-h1); margin-left: 4px; flex: 1; white-space: nowrap; }
+.content {
+  height: var(--h, 500px); overflow: hidden; position: relative;
+  padding: var(--k-largeSpacing);
+}
+
+/* ---------- text roles ---------- */
+.sec { color: var(--k-disabledTextColor); }
+.small { font-size: var(--fs-small); color: var(--k-disabledTextColor); line-height: 1.35; }
+.h1 { font-size: var(--fs-h1); line-height: 1.25; font-weight: 400; margin: 0; }
+.h2 { font-size: var(--fs-h2); line-height: 1.25; font-weight: 600; margin: 0; }
+.strong { font-weight: 600; }
+.tnum { font-variant-numeric: tabular-nums; }
+.ellip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.pos { color: var(--k-positiveTextColor); }
+.neu { color: var(--k-neutralTextColor); }
+.hl { color: var(--k-highlightColor); }
+
+/* PlasmaExtras.ListSectionHeader */
+.lsh {
+  display: flex; align-items: center; gap: var(--k-largeSpacing);
+  font-weight: 600; color: color-mix(in srgb, var(--k-textColor) 80%, var(--k-backgroundColor));
+  padding: 6px var(--k-largeSpacing) 4px; min-height: 30px;
+}
+.lsh::after { content: ""; flex: 1; height: 1px; background: var(--k-separator); }
+.lsh .count { font-weight: 400; color: var(--k-disabledTextColor); margin-left: -4px; }
+
+/* ---------- icons ---------- */
+.i16 { width: 16px; height: 16px; }
+.i22 { width: 22px; height: 22px; }
+.i24 { width: 24px; height: 24px; }
+.i32 { width: 32px; height: 32px; }
+.i48 { width: 48px; height: 48px; }
+.i64 { width: 64px; height: 64px; }
+.emb { position: relative; flex: none; }
+.emb > .e { position: absolute; right: -3px; bottom: -3px; width: 16px; height: 16px; }
+.emb.s > .e { width: 12px; height: 12px; right: -2px; bottom: -2px; }
+.emb.l > .e { width: 22px; height: 22px; right: -4px; bottom: -4px; }
+svg.glyph { flex: none; display: block; }
+
+/* ---------- buttons (QQC2 / PlasmaComponents3, Breeze) ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 32px; padding: 0 12px; border-radius: 4px;
+  background: var(--k-buttonBackgroundColor);
+  border: 1px solid color-mix(in srgb, var(--k-textColor) 22%, var(--k-buttonBackgroundColor));
+  color: var(--k-textColor); font: inherit; white-space: nowrap; flex: none;
+}
+.btn.primary {   /* Button { highlighted: true } */
+  background: color-mix(in srgb, var(--k-highlightColor) 28%, var(--k-buttonBackgroundColor));
+  border-color: var(--k-highlightColor);
+}
+.btn.danger {    /* destructive confirm: negative role on frame, text stays textColor */
+  background: color-mix(in srgb, var(--k-negativeTextColor) 26%, var(--k-buttonBackgroundColor));
+  border-color: var(--k-negativeTextColor);
+}
+.btn.flat { background: transparent; border-color: transparent; }
+.btn.flat.hover, .row.hover { background: var(--k-hover); }
+.btn.link { background: transparent; border-color: transparent; color: var(--k-highlightColor); padding: 0 6px; }
+.btn.disabled, .btn[aria-disabled="true"] { opacity: .45; }
+.btn .i16, .btn .i22 { margin-left: -2px; }
+.btn.icon { width: 32px; padding: 0; }
+.focus { outline: 2px solid var(--k-highlightColor); outline-offset: 2px; }
+.tb { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 4px; flex: none; }
+.tb.hover { background: var(--k-hover); }
+.btnrow { display: flex; flex-wrap: wrap; gap: var(--k-largeSpacing); align-items: center; }
+
+/* checkbox (QQC2.CheckBox, Breeze) */
+.check { display: flex; align-items: flex-start; gap: 8px; }
+.check .box {
+  width: 18px; height: 18px; border-radius: 3px; flex: none; margin-top: 1px;
+  border: 1px solid color-mix(in srgb, var(--k-textColor) 35%, transparent);
+  background: var(--k-viewBackgroundColor);
+}
+
+/* BusyIndicator */
+.spin {
+  width: 16px; height: 16px; border-radius: 50%; flex: none;
+  border: 2px solid color-mix(in srgb, var(--k-textColor) 22%, transparent);
+  border-top-color: var(--k-textColor);
+}
+.spin.l { width: 22px; height: 22px; }
+
+/* Kirigami.InlineMessage */
+.im {
+  display: flex; gap: var(--k-largeSpacing); align-items: flex-start;
+  padding: 8px 10px; border-radius: var(--k-cornerRadius);
+  border: 1px solid var(--c);
+  background: color-mix(in srgb, var(--c) 14%, var(--k-backgroundColor));
+  --c: var(--k-highlightColor);
+}
+.im.positive { --c: var(--k-positiveTextColor); }
+.im.warning { --c: var(--k-neutralTextColor); }
+.im.error { --c: var(--k-negativeTextColor); }
+.im > .body { flex: 1; min-width: 0; }
+.im p { margin: 0; }
+.im .acts { display: flex; gap: 6px; flex: none; align-self: center; }
+
+/* QQC2.Menu */
+.menu {
+  position: absolute; z-index: 5; min-width: 260px; padding: 4px;
+  background: var(--k-backgroundColor);
+  border: 1px solid color-mix(in srgb, var(--k-textColor) 20%, transparent);
+  border-radius: 5px; box-shadow: 0 6px 18px rgba(0,0,0,.55);
+}
+.menu .mi { display: flex; gap: 8px; align-items: flex-start; padding: 6px 8px; border-radius: 3px; }
+.menu .mi.hover { background: color-mix(in srgb, var(--k-highlightColor) 22%, transparent); }
+.menu .mi .sub { color: var(--k-disabledTextColor); }
+.menu .mi.hover .sub { color: color-mix(in srgb, var(--k-textColor) 80%, var(--k-highlightColor)); } /* 4.46 -> 7+:1 on hover */
+.menu .msep { height: 1px; background: var(--k-separator); margin: 4px 0; }
+
+/* PlasmaCore.ToolTip */
+.tip {
+  position: absolute; z-index: 6; padding: 6px 10px; border-radius: 4px;
+  background: var(--k-backgroundColor);
+  border: 1px solid color-mix(in srgb, var(--k-textColor) 22%, transparent);
+  box-shadow: 0 4px 12px rgba(0,0,0,.5); white-space: nowrap;
+}
+
+/* scroll indicator (QQC2.ScrollBar, Breeze) */
+.scrollbar { position: absolute; right: 2px; width: 6px; border-radius: 3px; background: color-mix(in srgb, var(--k-textColor) 30%, transparent); }
+
+/* small annotation arrows used on the sheet only */
+.anno { color: var(--k-disabledTextColor); font-size: 12.5px; }

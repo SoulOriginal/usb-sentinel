@@ -1,0 +1,4 @@
+allow id 1d6b:0002 serial "0000:00:14.0" name "xHCI Host Controller" hash "RXhhbXBsZUhhc2hSb290SHViVVNCMk5vdFJlYWwwMDE=" parent-hash "RXhhbXBsZVBhcmVudEhhc2hQQ0lOb3RSZWFsMDAwMDE=" with-interface 09:00:00 with-connect-type ""
+allow id 1d6b:0003 serial "0000:00:14.0" name "xHCI Host Controller" hash "RXhhbXBsZUhhc2hSb290SHViVVNCM05vdFJlYWwwMDE=" parent-hash "RXhhbXBsZVBhcmVudEhhc2hQQ0lOb3RSZWFsMDAwMDE=" with-interface 09:00:00 with-connect-type ""
+allow id 3c4d:0001 serial "" name "Example Keyboard" hash "RXhhbXBsZUhhc2hLZXlib2FyZE5vdFJlYWwwMDAwMDE=" parent-hash "RXhhbXBsZUhhc2hSb290SHViVVNCMk5vdFJlYWwwMDE=" via-port "1-2" with-interface { 03:01:01 03:00:00 } with-connect-type "hotplug"
+allow id 3c4d:0002 serial "" name "Example Mouse \x1b[1m" hash "RXhhbXBsZUhhc2hNb3VzZU5vdFJlYWwwMDAwMDAwMDE=" parent-hash "RXhhbXBsZUhhc2hSb290SHViVVNCMk5vdFJlYWwwMDE=" via-port "1-3" with-interface 03:01:02 with-connect-type "hotplug"

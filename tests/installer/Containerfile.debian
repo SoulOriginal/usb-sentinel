@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Test image for install.sh: Debian stable with systemd as init, sudo and a
+# non-root user with passwordless sudo. Everything else is the installer's job.
+# The apt lists are kept so the image behaves like an installed system; the
+# image's docker-clean hook is replaced so run.sh can keep downloaded packages
+# in a podman volume between runs (test speed only). ca-certificates is part of
+# every Debian desktop but not of this slim image; Go's toolchain download
+# (Debian's Go is older than go.mod's) needs it. udev is part of every desktop
+# too (install.sh installs a udev rule; tests/udev runs udevadm test here).
+FROM docker.io/library/debian:stable AS base
+RUN rm -f /etc/apt/apt.conf.d/docker-clean \
+    && printf 'Binary::apt::APT::Keep-Downloaded-Packages "true";\n' > /etc/apt/apt.conf.d/90keep-packages \
+    && apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends systemd systemd-sysv udev sudo ca-certificates \
+    && useradd -m -u 1000 -s /bin/bash tester \
+    && printf 'tester ALL=(ALL) NOPASSWD: ALL\n' > /etc/sudoers.d/tester \
+    && chmod 0440 /etc/sudoers.d/tester \
+    && systemctl mask dpkg-db-backup.timer apt-daily.timer apt-daily-upgrade.timer
+# The distro's daily timers (dpkg database backup, apt update/upgrade) would fire
+# while a slow run is going and change files the scenarios compare snapshots of.
+STOPSIGNAL SIGRTMIN+3
+CMD ["/usr/lib/systemd/systemd"]

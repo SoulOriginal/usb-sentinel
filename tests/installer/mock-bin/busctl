@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Test mock of busctl (tests/installer only): records its arguments in
+# $MOCK_LOG. A call to kded (org.kde.kded6) on the user bus is answered by a
+# stand-in for kded while $MOCK_STATE/kded-running exists: it keeps the
+# devicenotifications module's autoload setting where kded does
+# ([Module-devicenotifications] in the user's kded5rc, default true) and
+# whether the module runs in $MOCK_STATE/kded-loaded; with $MOCK_STATE/kded-refuses
+# it fails setModuleAutoloading and keeps the setting. Without kded-running it
+# fails like busctl on a name nobody owns. A kded call without
+# --auto-start=no fails loudly: install.sh must never start a kded. Every
+# other call goes to the real busctl.
+set -euo pipefail
+{ printf 'busctl'; printf ' %q' "$@"; printf '\n'; } >>"${MOCK_LOG:-/dev/null}"
+state=${MOCK_STATE:-/tmp/usb-sentinel-mock}
+# the real directory, also when called through a link (checks.sh no_kwriteconfig_bin)
+here=$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")" && pwd)
+
+real() {
+    local d
+    for d in /usr/bin /bin /usr/sbin /sbin; do
+        if [[ -x $d/busctl ]]; then exec "$d/busctl" "$@"; fi
+    done
+    echo "mock busctl: no real busctl" >&2
+    exit 1
+}
+
+user=0 noauto=0
+args=("$@")
+while (($#)) && [[ $1 == -* ]]; do
+    case $1 in
+    --user) user=1 ;;
+    --auto-start=no) noauto=1 ;;
+    esac
+    shift
+done
+if ((!user)) || [[ ${1:-} != call || ${2:-} != org.kde.kded6 ]]; then
+    real "${args[@]}"
+fi
+if ((!noauto)); then
+    echo "mock busctl: a call to org.kde.kded6 without --auto-start=no" >&2
+    exit 3
+fi
+if [[ ! -e $state/kded-running ]]; then
+    echo 'Call failed: Name "org.kde.kded6" does not exist' >&2
+    exit 1
+fi
+shift 2
+if [[ ${1:-} != /kded || ${2:-} != org.kde.kded6 ]]; then
+    echo "mock busctl: kded has no ${1:-} ${2:-}" >&2
+    exit 1
+fi
+method=${3:-} signature=${4:-} module=${5:-}
+rc="${XDG_CONFIG_HOME:-$HOME/.config}/kded5rc"
+
+autoload() { # as kded reads it: false, no, off and 0 are false, unset is the module's default (true)
+    local value
+    value=$(sed -n '/^\[Module-devicenotifications\]$/,/^\[/{s/^autoload=//p}' "$rc" 2>/dev/null | tail -n 1)
+    case ${value,,} in
+    false | no | off | 0) echo false ;;
+    *) echo true ;;
+    esac
+}
+
+case "$method $signature $module" in
+"isModuleAutoloaded s devicenotifications") echo "b $(autoload)" ;;
+"setModuleAutoloading sb devicenotifications")
+    case ${6:-} in
+    true | false) ;;
+    *)
+        echo "mock busctl: not a bool: ${6:-}" >&2
+        exit 1
+        ;;
+    esac
+    if [[ -e $state/kded-refuses ]]; then
+        echo "Call failed: Access denied" >&2
+        exit 1
+    fi
+    # kded writes its own file (the kwriteconfig6 mock does the INI part, unrecorded)
+    MOCK_LOG=/dev/null "$here/kwriteconfig6" --file kded5rc --group Module-devicenotifications --key autoload "$6"
+    ;;
+"loadModule s devicenotifications")
+    mkdir -p -- "$state"
+    touch -- "$state/kded-loaded"
+    echo "b true"
+    ;;
+"unloadModule s devicenotifications")
+    if [[ -e $state/kded-loaded ]]; then
+        rm -f -- "$state/kded-loaded"
+        echo "b true"
+    else
+        echo "b false"
+    fi
+    ;;
+*)
+    echo "mock busctl: unexpected kded call: $method $signature $module" >&2
+    exit 1
+    ;;
+esac

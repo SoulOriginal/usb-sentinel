@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "seq": 42,
+  "usbguard": "up",
+  "prompts": [
+    {
+      "key": "1234%00FD1EXAMPLE001",
+      "deviceId": 31,
+      "kind": "question",
+      "origin": "insert",
+      "previousMode": null,
+      "attentionSeq": 5
+    }
+  ],
+  "devices": [
+    {
+      "key": "1234%00FD1EXAMPLE001",
+      "name": "USB Flash Disk",
+      "vendorId": "1234",
+      "serial": "FD1EXAMPLE001",
+      "icon": "storage",
+      "builtin": false,
+      "connected": {
+        "id": 31,
+        "productId": "5678",
+        "port": "1-2",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "1234:5678:Uv12Wx34",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "danger",
+          "reasons": [
+            "keyboard-with-storage"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false
+      },
+      "modes": [
+        {
+          "ref": "1234:5678:Uv12Wx34",
+          "label": "Storage and keyboard",
+          "icon": "storage",
+          "productId": "5678",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "3c4d%00WR5EXAMPLE001",
+      "name": "Wireless Receiver",
+      "vendorId": "3c4d",
+      "serial": "WR5EXAMPLE001",
+      "icon": "receiver",
+      "builtin": false,
+      "connected": {
+        "id": 12,
+        "productId": "0101",
+        "port": "1-1",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 11
+        },
+        "modeRef": "3c4d:0101:Mn34Op56",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false
+      },
+      "modes": [
+        {
+          "ref": "3c4d:0101:Mn34Op56",
+          "label": "Mouse and keyboard",
+          "icon": "mouse",
+          "productId": "0101",
+          "decision": "always-allowed",
+          "ruleId": 11,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    }
+  ],
+  "activity": [
+    {
+      "at": 1764061140,
+      "key": "1234%00FD1EXAMPLE001",
+      "kind": "connected",
+      "text": "USB Flash Disk connected, blocked"
+    }
+  ],
+  "results": [],
+  "busy": null,
+  "outcomes": []
+}

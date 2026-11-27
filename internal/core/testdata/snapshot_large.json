@@ -1,0 +1,4625 @@
+{
+  "schema": 1,
+  "seq": 64,
+  "usbguard": "up",
+  "prompts": [
+    {
+      "key": "4005%00SN033",
+      "deviceId": 133,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4000%00SN035",
+      "deviceId": 135,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4003%00SN038",
+      "deviceId": 138,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4004%00SN039",
+      "deviceId": 139,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4006%00SN041",
+      "deviceId": 141,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4000%00SN042",
+      "deviceId": 142,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4003%00SN045",
+      "deviceId": 145,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4005%00SN047",
+      "deviceId": 147,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4001%00SN050",
+      "deviceId": 150,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4002%00SN051",
+      "deviceId": 151,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4004%00SN053",
+      "deviceId": 153,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4005%00SN054",
+      "deviceId": 154,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4001%00SN057",
+      "deviceId": 157,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4003%00SN059",
+      "deviceId": 159,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4006%00SN062",
+      "deviceId": 362,
+      "kind": "question",
+      "origin": "insert",
+      "previousMode": "USB tethering",
+      "attentionSeq": 9
+    },
+    {
+      "key": "4000%00SN063",
+      "deviceId": 363,
+      "kind": "question",
+      "origin": "insert",
+      "previousMode": "Storage",
+      "attentionSeq": 10
+    },
+    {
+      "key": "4002%00SN065",
+      "deviceId": 165,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4003%00SN066",
+      "deviceId": 166,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4006%00SN069",
+      "deviceId": 169,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4005%00SN075",
+      "deviceId": 175,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4000%00SN077",
+      "deviceId": 177,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4001%00SN078",
+      "deviceId": 178,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4004%00SN081",
+      "deviceId": 181,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4006%00SN083",
+      "deviceId": 183,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4002%00SN086",
+      "deviceId": 186,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4003%00SN087",
+      "deviceId": 187,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4005%00SN089",
+      "deviceId": 189,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4006%00SN090",
+      "deviceId": 190,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4002%00SN093",
+      "deviceId": 193,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4004%00SN095",
+      "deviceId": 195,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4000%00SN098",
+      "deviceId": 198,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4001%00SN099",
+      "deviceId": 199,
+      "kind": "question",
+      "origin": "startup",
+      "previousMode": null,
+      "attentionSeq": 0
+    },
+    {
+      "key": "4003%00SN031",
+      "deviceId": 131,
+      "kind": "question",
+      "origin": "insert",
+      "previousMode": null,
+      "attentionSeq": 1
+    },
+    {
+      "key": "4006%00SN034",
+      "deviceId": 134,
+      "kind": "question",
+      "origin": "insert",
+      "previousMode": null,
+      "attentionSeq": 2
+    },
+    {
+      "key": "4002%00SN037",
+      "deviceId": 137,
+      "kind": "question",
+      "origin": "insert",
+      "previousMode": null,
+      "attentionSeq": 3
+    },
+    {
+      "key": "4001%00SN043",
+      "deviceId": 143,
+      "kind": "question",
+      "origin": "insert",
+      "previousMode": null,
+      "attentionSeq": 4
+    },
+    {
+      "key": "4004%00SN046",
+      "deviceId": 146,
+      "kind": "question",
+      "origin": "insert",
+      "previousMode": null,
+      "attentionSeq": 5
+    },
+    {
+      "key": "4000%00SN049",
+      "deviceId": 149,
+      "kind": "question",
+      "origin": "insert",
+      "previousMode": null,
+      "attentionSeq": 6
+    },
+    {
+      "key": "4004%00SN060",
+      "deviceId": 360,
+      "kind": "question",
+      "origin": "insert",
+      "previousMode": "Storage",
+      "attentionSeq": 7
+    },
+    {
+      "key": "4005%00SN061",
+      "deviceId": 361,
+      "kind": "question",
+      "origin": "insert",
+      "previousMode": "Keyboard",
+      "attentionSeq": 8
+    },
+    {
+      "key": "4001%00SN064",
+      "deviceId": 364,
+      "kind": "question",
+      "origin": "insert",
+      "previousMode": "Keyboard",
+      "attentionSeq": 11
+    }
+  ],
+  "devices": [
+    {
+      "key": "4000%00SN000",
+      "name": "Soak Device 0",
+      "vendorId": "4000",
+      "serial": "SN000",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 100,
+        "productId": "0001",
+        "port": "1-1",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "device",
+          "ruleId": 1
+        },
+        "modeRef": "4000:0001:H0000",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "allow id 4000:0001 serial \"SN000\" name \"Soak Device 0\" hash \"H0000\" parent-hash \"PH\" via-port \"1-1\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4000:0001:H0000",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "always-allowed",
+          "ruleId": 1,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": {
+        "id": 1,
+        "target": "allow"
+      },
+      "customRules": []
+    },
+    {
+      "key": "4001%00SN001",
+      "name": "Soak Device 1",
+      "vendorId": "4001",
+      "serial": "SN001",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 101,
+        "productId": "0002",
+        "port": "1-2",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "device",
+          "ruleId": 2
+        },
+        "modeRef": "4001:0002:H0011",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4001:0002 serial \"SN001\" name \"Soak Device 1\" hash \"H0011\" parent-hash \"PH\" via-port \"1-2\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4001:0002:H0011",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": {
+        "id": 2,
+        "target": "allow"
+      },
+      "customRules": []
+    },
+    {
+      "key": "4002%00SN002",
+      "name": "Soak Device 2",
+      "vendorId": "4002",
+      "serial": "SN002",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 102,
+        "productId": "0003",
+        "port": "1-3",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "device",
+          "ruleId": 3
+        },
+        "modeRef": "4002:0003:H0022",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4002:0003 serial \"SN002\" name \"Soak Device 2\" hash \"H0022\" parent-hash \"PH\" via-port \"1-3\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4002:0003:H0022",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "always-allowed",
+          "ruleId": 3,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": {
+        "id": 3,
+        "target": "allow"
+      },
+      "customRules": []
+    },
+    {
+      "key": "4003%00SN003",
+      "name": "Soak Device 3",
+      "vendorId": "4003",
+      "serial": "SN003",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 103,
+        "productId": "0001",
+        "port": "1-4",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "device",
+          "ruleId": 4
+        },
+        "modeRef": "4003:0001:H0030",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4003:0001 serial \"SN003\" name \"Soak Device 3\" hash \"H0030\" parent-hash \"PH\" via-port \"1-4\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4003:0001:H0030",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "always-allowed",
+          "ruleId": 4,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": {
+        "id": 4,
+        "target": "allow"
+      },
+      "customRules": []
+    },
+    {
+      "key": "4004%00SN004",
+      "name": "Soak Device 4",
+      "vendorId": "4004",
+      "serial": "SN004",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 104,
+        "productId": "0002",
+        "port": "1-5",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "device",
+          "ruleId": 5
+        },
+        "modeRef": "4004:0002:H0041",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "allow id 4004:0002 serial \"SN004\" name \"Soak Device 4\" hash \"H0041\" parent-hash \"PH\" via-port \"1-5\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4004:0002:H0041",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": {
+        "id": 5,
+        "target": "allow"
+      },
+      "customRules": []
+    },
+    {
+      "key": "4005%00SN005",
+      "name": "Soak Device 5",
+      "vendorId": "4005",
+      "serial": "SN005",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 105,
+        "productId": "0003",
+        "port": "1-6",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "device",
+          "ruleId": 6
+        },
+        "modeRef": "4005:0003:H0052",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4005:0003 serial \"SN005\" name \"Soak Device 5\" hash \"H0052\" parent-hash \"PH\" via-port \"1-6\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4005:0003:H0052",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "always-allowed",
+          "ruleId": 6,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": {
+        "id": 6,
+        "target": "allow"
+      },
+      "customRules": []
+    },
+    {
+      "key": "4006%00SN006",
+      "name": "Soak Device 6",
+      "vendorId": "4006",
+      "serial": "SN006",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 106,
+        "productId": "0001",
+        "port": "1-7",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "device",
+          "ruleId": 7
+        },
+        "modeRef": "4006:0001:H0060",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4006:0001 serial \"SN006\" name \"Soak Device 6\" hash \"H0060\" parent-hash \"PH\" via-port \"1-7\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4006:0001:H0060",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "always-allowed",
+          "ruleId": 7,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": {
+        "id": 7,
+        "target": "allow"
+      },
+      "customRules": []
+    },
+    {
+      "key": "4000%00SN007",
+      "name": "Soak Device 7",
+      "vendorId": "4000",
+      "serial": "SN007",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 107,
+        "productId": "0002",
+        "port": "1-8",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "device",
+          "ruleId": 8
+        },
+        "modeRef": "4000:0002:H0071",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4000:0002 serial \"SN007\" name \"Soak Device 7\" hash \"H0071\" parent-hash \"PH\" via-port \"1-8\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4000:0002:H0071",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": {
+        "id": 8,
+        "target": "allow"
+      },
+      "customRules": []
+    },
+    {
+      "key": "4001%00SN008",
+      "name": "Soak Device 8",
+      "vendorId": "4001",
+      "serial": "SN008",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 108,
+        "productId": "0003",
+        "port": "1-9",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "device",
+          "ruleId": 9
+        },
+        "modeRef": "4001:0003:H0082",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "allow id 4001:0003 serial \"SN008\" name \"Soak Device 8\" hash \"H0082\" parent-hash \"PH\" via-port \"1-9\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4001:0003:H0082",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "always-allowed",
+          "ruleId": 9,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": {
+        "id": 9,
+        "target": "allow"
+      },
+      "customRules": []
+    },
+    {
+      "key": "4002%00SN009",
+      "name": "Soak Device 9",
+      "vendorId": "4002",
+      "serial": "SN009",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 109,
+        "productId": "0001",
+        "port": "1-10",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "device",
+          "ruleId": 10
+        },
+        "modeRef": "4002:0001:H0090",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4002:0001 serial \"SN009\" name \"Soak Device 9\" hash \"H0090\" parent-hash \"PH\" via-port \"1-10\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4002:0001:H0090",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "always-allowed",
+          "ruleId": 10,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": {
+        "id": 10,
+        "target": "allow"
+      },
+      "customRules": []
+    },
+    {
+      "key": "4003%00SN010",
+      "name": "Soak Device 10",
+      "vendorId": "4003",
+      "serial": "SN010",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 110,
+        "productId": "0002",
+        "port": "1-11",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "device",
+          "ruleId": 11
+        },
+        "modeRef": "4003:0002:H0101",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4003:0002 serial \"SN010\" name \"Soak Device 10\" hash \"H0101\" parent-hash \"PH\" via-port \"1-11\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4003:0002:H0101",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "always-blocked",
+          "ruleId": 11,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": {
+        "id": 11,
+        "target": "block"
+      },
+      "customRules": []
+    },
+    {
+      "key": "4004%00SN011",
+      "name": "Soak Device 11",
+      "vendorId": "4004",
+      "serial": "SN011",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 111,
+        "productId": "0003",
+        "port": "1-12",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "device",
+          "ruleId": 12
+        },
+        "modeRef": "4004:0003:H0112",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4004:0003 serial \"SN011\" name \"Soak Device 11\" hash \"H0112\" parent-hash \"PH\" via-port \"1-12\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4004:0003:H0112",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "always-blocked",
+          "ruleId": 12,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": {
+        "id": 12,
+        "target": "block"
+      },
+      "customRules": []
+    },
+    {
+      "key": "4005%00SN012",
+      "name": "Soak Device 12",
+      "vendorId": "4005",
+      "serial": "SN012",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 112,
+        "productId": "0001",
+        "port": "1-13",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "device",
+          "ruleId": 13
+        },
+        "modeRef": "4005:0001:H0120",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "allow id 4005:0001 serial \"SN012\" name \"Soak Device 12\" hash \"H0120\" parent-hash \"PH\" via-port \"1-13\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4005:0001:H0120",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "always-blocked",
+          "ruleId": 13,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": {
+        "id": 13,
+        "target": "block"
+      },
+      "customRules": []
+    },
+    {
+      "key": "4006%00SN013",
+      "name": "Soak Device 13",
+      "vendorId": "4006",
+      "serial": "SN013",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 113,
+        "productId": "0002",
+        "port": "1-14",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "device",
+          "ruleId": 14
+        },
+        "modeRef": "4006:0002:H0131",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4006:0002 serial \"SN013\" name \"Soak Device 13\" hash \"H0131\" parent-hash \"PH\" via-port \"1-14\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4006:0002:H0131",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "always-blocked",
+          "ruleId": 14,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": {
+        "id": 14,
+        "target": "block"
+      },
+      "customRules": []
+    },
+    {
+      "key": "4000%00SN014",
+      "name": "Soak Device 14",
+      "vendorId": "4000",
+      "serial": "SN014",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 114,
+        "productId": "0003",
+        "port": "1-15",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "device",
+          "ruleId": 15
+        },
+        "modeRef": "4000:0003:H0142",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4000:0003 serial \"SN014\" name \"Soak Device 14\" hash \"H0142\" parent-hash \"PH\" via-port \"1-15\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4000:0003:H0142",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "always-blocked",
+          "ruleId": 15,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": {
+        "id": 15,
+        "target": "block"
+      },
+      "customRules": []
+    },
+    {
+      "key": "4001%00SN015",
+      "name": "Soak Device 15",
+      "vendorId": "4001",
+      "serial": "SN015",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 115,
+        "productId": "0001",
+        "port": "1-16",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 16
+        },
+        "modeRef": "4001:0001:H0150",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4001:0001 serial \"SN015\" name \"Soak Device 15\" hash \"H0150\" parent-hash \"PH\" via-port \"1-16\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4001:0001:H0150",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "always-allowed",
+          "ruleId": 16,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4002%00SN016",
+      "name": "Soak Device 16",
+      "vendorId": "4002",
+      "serial": "SN016",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 116,
+        "productId": "0002",
+        "port": "1-17",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 17
+        },
+        "modeRef": "4002:0002:H0161",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "allow id 4002:0002 serial \"SN016\" name \"Soak Device 16\" hash \"H0161\" parent-hash \"PH\" via-port \"1-17\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4002:0002:H0161",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "always-allowed",
+          "ruleId": 17,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4003%00SN017",
+      "name": "Soak Device 17",
+      "vendorId": "4003",
+      "serial": "SN017",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 117,
+        "productId": "0003",
+        "port": "1-18",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 18
+        },
+        "modeRef": "4003:0003:H0172",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4003:0003 serial \"SN017\" name \"Soak Device 17\" hash \"H0172\" parent-hash \"PH\" via-port \"1-18\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4003:0003:H0172",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "always-allowed",
+          "ruleId": 18,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4004%00SN018",
+      "name": "Soak Device 18",
+      "vendorId": "4004",
+      "serial": "SN018",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 118,
+        "productId": "0001",
+        "port": "1-19",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 19
+        },
+        "modeRef": "4004:0001:H0180",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4004:0001 serial \"SN018\" name \"Soak Device 18\" hash \"H0180\" parent-hash \"PH\" via-port \"1-19\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4004:0001:H0180",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "always-allowed",
+          "ruleId": 19,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4005%00SN019",
+      "name": "Soak Device 19",
+      "vendorId": "4005",
+      "serial": "SN019",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 119,
+        "productId": "0002",
+        "port": "1-20",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 20
+        },
+        "modeRef": "4005:0002:H0191",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4005:0002 serial \"SN019\" name \"Soak Device 19\" hash \"H0191\" parent-hash \"PH\" via-port \"1-20\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4005:0002:H0191",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "always-allowed",
+          "ruleId": 20,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4006%00SN020",
+      "name": "Soak Device 20",
+      "vendorId": "4006",
+      "serial": "SN020",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 120,
+        "productId": "0003",
+        "port": "1-21",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 21
+        },
+        "modeRef": "4006:0003:H0202",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "allow id 4006:0003 serial \"SN020\" name \"Soak Device 20\" hash \"H0202\" parent-hash \"PH\" via-port \"1-21\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4006:0003:H0202",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "always-allowed",
+          "ruleId": 21,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4000%00SN021",
+      "name": "Soak Device 21",
+      "vendorId": "4000",
+      "serial": "SN021",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 121,
+        "productId": "0001",
+        "port": "1-22",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 22
+        },
+        "modeRef": "4000:0001:H0210",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4000:0001 serial \"SN021\" name \"Soak Device 21\" hash \"H0210\" parent-hash \"PH\" via-port \"1-22\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4000:0001:H0210",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "always-allowed",
+          "ruleId": 22,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4001%00SN022",
+      "name": "Soak Device 22",
+      "vendorId": "4001",
+      "serial": "SN022",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 122,
+        "productId": "0002",
+        "port": "1-23",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 23
+        },
+        "modeRef": "4001:0002:H0221",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4001:0002 serial \"SN022\" name \"Soak Device 22\" hash \"H0221\" parent-hash \"PH\" via-port \"1-23\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4001:0002:H0221",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "always-allowed",
+          "ruleId": 23,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4002%00SN023",
+      "name": "Soak Device 23",
+      "vendorId": "4002",
+      "serial": "SN023",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 123,
+        "productId": "0003",
+        "port": "1-24",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 24
+        },
+        "modeRef": "4002:0003:H0232",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4002:0003 serial \"SN023\" name \"Soak Device 23\" hash \"H0232\" parent-hash \"PH\" via-port \"1-24\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4002:0003:H0232",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "always-allowed",
+          "ruleId": 24,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4003%00SN024",
+      "name": "Soak Device 24",
+      "vendorId": "4003",
+      "serial": "SN024",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 124,
+        "productId": "0001",
+        "port": "1-25",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 25
+        },
+        "modeRef": "4003:0001:H0240",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "allow id 4003:0001 serial \"SN024\" name \"Soak Device 24\" hash \"H0240\" parent-hash \"PH\" via-port \"1-25\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4003:0001:H0240",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "always-allowed",
+          "ruleId": 25,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4004%00SN025",
+      "name": "Soak Device 25",
+      "vendorId": "4004",
+      "serial": "SN025",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 125,
+        "productId": "0002",
+        "port": "1-26",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 26
+        },
+        "modeRef": "4004:0002:H0251",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4004:0002 serial \"SN025\" name \"Soak Device 25\" hash \"H0251\" parent-hash \"PH\" via-port \"1-26\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4004:0002:H0251",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "always-allowed",
+          "ruleId": 26,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4005%00SN026",
+      "name": "Soak Device 26",
+      "vendorId": "4005",
+      "serial": "SN026",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 126,
+        "productId": "0003",
+        "port": "1-27",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 27
+        },
+        "modeRef": "4005:0003:H0262",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4005:0003 serial \"SN026\" name \"Soak Device 26\" hash \"H0262\" parent-hash \"PH\" via-port \"1-27\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4005:0003:H0262",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "always-allowed",
+          "ruleId": 27,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4006%00SN027",
+      "name": "Soak Device 27",
+      "vendorId": "4006",
+      "serial": "SN027",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 127,
+        "productId": "0001",
+        "port": "1-28",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 28
+        },
+        "modeRef": "4006:0001:H0270",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4006:0001 serial \"SN027\" name \"Soak Device 27\" hash \"H0270\" parent-hash \"PH\" via-port \"1-28\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4006:0001:H0270",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "always-allowed",
+          "ruleId": 28,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4000%00SN028",
+      "name": "Soak Device 28",
+      "vendorId": "4000",
+      "serial": "SN028",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 128,
+        "productId": "0002",
+        "port": "1-29",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 29
+        },
+        "modeRef": "4000:0002:H0281",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "allow id 4000:0002 serial \"SN028\" name \"Soak Device 28\" hash \"H0281\" parent-hash \"PH\" via-port \"1-29\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4000:0002:H0281",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "always-allowed",
+          "ruleId": 29,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4001%00SN029",
+      "name": "Soak Device 29",
+      "vendorId": "4001",
+      "serial": "SN029",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 129,
+        "productId": "0003",
+        "port": "1-30",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 30
+        },
+        "modeRef": "4001:0003:H0292",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4001:0003 serial \"SN029\" name \"Soak Device 29\" hash \"H0292\" parent-hash \"PH\" via-port \"1-30\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4001:0003:H0292",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "always-allowed",
+          "ruleId": 30,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4002%00SN030",
+      "name": "Soak Device 30",
+      "vendorId": "4002",
+      "serial": "SN030",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 130,
+        "productId": "0001",
+        "port": "1-1",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "once",
+          "ruleId": 0
+        },
+        "modeRef": "4002:0001:H0300",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "allow id 4002:0001 serial \"SN030\" name \"Soak Device 30\" hash \"H0300\" parent-hash \"PH\" via-port \"1-1\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4002:0001:H0300",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "allowed-once",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4003%00SN031",
+      "name": "Soak Device 31",
+      "vendorId": "4003",
+      "serial": "SN031",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 131,
+        "productId": "0002",
+        "port": "1-2",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4003:0002:H0311",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4003:0002 serial \"SN031\" name \"Soak Device 31\" hash \"H0311\" parent-hash \"PH\" via-port \"1-2\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4003:0002:H0311",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4004%00SN032",
+      "name": "Soak Device 32",
+      "vendorId": "4004",
+      "serial": "SN032",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 132,
+        "productId": "0003",
+        "port": "1-3",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "once",
+          "ruleId": 0
+        },
+        "modeRef": "4004:0003:H0322",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "allow id 4004:0003 serial \"SN032\" name \"Soak Device 32\" hash \"H0322\" parent-hash \"PH\" via-port \"1-3\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4004:0003:H0322",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "allowed-once",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4005%00SN033",
+      "name": "Soak Device 33",
+      "vendorId": "4005",
+      "serial": "SN033",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 133,
+        "productId": "0001",
+        "port": "1-4",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4005:0001:H0330",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4005:0001 serial \"SN033\" name \"Soak Device 33\" hash \"H0330\" parent-hash \"PH\" via-port \"1-4\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4005:0001:H0330",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4006%00SN034",
+      "name": "Soak Device 34",
+      "vendorId": "4006",
+      "serial": "SN034",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 134,
+        "productId": "0002",
+        "port": "1-5",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4006:0002:H0341",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4006:0002 serial \"SN034\" name \"Soak Device 34\" hash \"H0341\" parent-hash \"PH\" via-port \"1-5\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4006:0002:H0341",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4000%00SN035",
+      "name": "Soak Device 35",
+      "vendorId": "4000",
+      "serial": "SN035",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 135,
+        "productId": "0003",
+        "port": "1-6",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4000:0003:H0352",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4000:0003 serial \"SN035\" name \"Soak Device 35\" hash \"H0352\" parent-hash \"PH\" via-port \"1-6\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4000:0003:H0352",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4001%00SN036",
+      "name": "Soak Device 36",
+      "vendorId": "4001",
+      "serial": "SN036",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 136,
+        "productId": "0001",
+        "port": "1-7",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "once",
+          "ruleId": 0
+        },
+        "modeRef": "4001:0001:H0360",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "allow id 4001:0001 serial \"SN036\" name \"Soak Device 36\" hash \"H0360\" parent-hash \"PH\" via-port \"1-7\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4001:0001:H0360",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "allowed-once",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4002%00SN037",
+      "name": "Soak Device 37",
+      "vendorId": "4002",
+      "serial": "SN037",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 137,
+        "productId": "0002",
+        "port": "1-8",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4002:0002:H0371",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4002:0002 serial \"SN037\" name \"Soak Device 37\" hash \"H0371\" parent-hash \"PH\" via-port \"1-8\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4002:0002:H0371",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4003%00SN038",
+      "name": "Soak Device 38",
+      "vendorId": "4003",
+      "serial": "SN038",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 138,
+        "productId": "0003",
+        "port": "1-9",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4003:0003:H0382",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4003:0003 serial \"SN038\" name \"Soak Device 38\" hash \"H0382\" parent-hash \"PH\" via-port \"1-9\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4003:0003:H0382",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4004%00SN039",
+      "name": "Soak Device 39",
+      "vendorId": "4004",
+      "serial": "SN039",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 139,
+        "productId": "0001",
+        "port": "1-10",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4004:0001:H0390",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4004:0001 serial \"SN039\" name \"Soak Device 39\" hash \"H0390\" parent-hash \"PH\" via-port \"1-10\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4004:0001:H0390",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4005%00SN040",
+      "name": "Soak Device 40",
+      "vendorId": "4005",
+      "serial": "SN040",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 140,
+        "productId": "0002",
+        "port": "1-11",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "once",
+          "ruleId": 0
+        },
+        "modeRef": "4005:0002:H0401",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "allow id 4005:0002 serial \"SN040\" name \"Soak Device 40\" hash \"H0401\" parent-hash \"PH\" via-port \"1-11\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4005:0002:H0401",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4006%00SN041",
+      "name": "Soak Device 41",
+      "vendorId": "4006",
+      "serial": "SN041",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 141,
+        "productId": "0003",
+        "port": "1-12",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4006:0003:H0412",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4006:0003 serial \"SN041\" name \"Soak Device 41\" hash \"H0412\" parent-hash \"PH\" via-port \"1-12\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4006:0003:H0412",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4000%00SN042",
+      "name": "Soak Device 42",
+      "vendorId": "4000",
+      "serial": "SN042",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 142,
+        "productId": "0001",
+        "port": "1-13",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4000:0001:H0420",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4000:0001 serial \"SN042\" name \"Soak Device 42\" hash \"H0420\" parent-hash \"PH\" via-port \"1-13\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4000:0001:H0420",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4001%00SN043",
+      "name": "Soak Device 43",
+      "vendorId": "4001",
+      "serial": "SN043",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 143,
+        "productId": "0002",
+        "port": "1-14",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4001:0002:H0431",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4001:0002 serial \"SN043\" name \"Soak Device 43\" hash \"H0431\" parent-hash \"PH\" via-port \"1-14\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4001:0002:H0431",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4002%00SN044",
+      "name": "Soak Device 44",
+      "vendorId": "4002",
+      "serial": "SN044",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 144,
+        "productId": "0003",
+        "port": "1-15",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "once",
+          "ruleId": 0
+        },
+        "modeRef": "4002:0003:H0442",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "allow id 4002:0003 serial \"SN044\" name \"Soak Device 44\" hash \"H0442\" parent-hash \"PH\" via-port \"1-15\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4002:0003:H0442",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "allowed-once",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4003%00SN045",
+      "name": "Soak Device 45",
+      "vendorId": "4003",
+      "serial": "SN045",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 145,
+        "productId": "0001",
+        "port": "1-16",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4003:0001:H0450",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4003:0001 serial \"SN045\" name \"Soak Device 45\" hash \"H0450\" parent-hash \"PH\" via-port \"1-16\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4003:0001:H0450",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4004%00SN046",
+      "name": "Soak Device 46",
+      "vendorId": "4004",
+      "serial": "SN046",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 146,
+        "productId": "0002",
+        "port": "1-17",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4004:0002:H0461",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4004:0002 serial \"SN046\" name \"Soak Device 46\" hash \"H0461\" parent-hash \"PH\" via-port \"1-17\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4004:0002:H0461",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4005%00SN047",
+      "name": "Soak Device 47",
+      "vendorId": "4005",
+      "serial": "SN047",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 147,
+        "productId": "0003",
+        "port": "1-18",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4005:0003:H0472",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4005:0003 serial \"SN047\" name \"Soak Device 47\" hash \"H0472\" parent-hash \"PH\" via-port \"1-18\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4005:0003:H0472",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4006%00SN048",
+      "name": "Soak Device 48",
+      "vendorId": "4006",
+      "serial": "SN048",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 148,
+        "productId": "0001",
+        "port": "1-19",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "once",
+          "ruleId": 0
+        },
+        "modeRef": "4006:0001:H0480",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "allow id 4006:0001 serial \"SN048\" name \"Soak Device 48\" hash \"H0480\" parent-hash \"PH\" via-port \"1-19\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4006:0001:H0480",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "allowed-once",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4000%00SN049",
+      "name": "Soak Device 49",
+      "vendorId": "4000",
+      "serial": "SN049",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 149,
+        "productId": "0002",
+        "port": "1-20",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4000:0002:H0491",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4000:0002 serial \"SN049\" name \"Soak Device 49\" hash \"H0491\" parent-hash \"PH\" via-port \"1-20\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4000:0002:H0491",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4001%00SN050",
+      "name": "Soak Device 50",
+      "vendorId": "4001",
+      "serial": "SN050",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 150,
+        "productId": "0003",
+        "port": "1-21",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4001:0003:H0502",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4001:0003 serial \"SN050\" name \"Soak Device 50\" hash \"H0502\" parent-hash \"PH\" via-port \"1-21\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4001:0003:H0502",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4002%00SN051",
+      "name": "Soak Device 51",
+      "vendorId": "4002",
+      "serial": "SN051",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 151,
+        "productId": "0001",
+        "port": "1-22",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4002:0001:H0510",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4002:0001 serial \"SN051\" name \"Soak Device 51\" hash \"H0510\" parent-hash \"PH\" via-port \"1-22\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4002:0001:H0510",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4003%00SN052",
+      "name": "Soak Device 52",
+      "vendorId": "4003",
+      "serial": "SN052",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 152,
+        "productId": "0002",
+        "port": "1-23",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "custom",
+          "ruleId": 31
+        },
+        "modeRef": "4003:0002:H0521",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "allow id 4003:0002 serial \"SN052\" name \"Soak Device 52\" hash \"H0521\" parent-hash \"PH\" via-port \"1-23\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4003:0002:H0521",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4004%00SN053",
+      "name": "Soak Device 53",
+      "vendorId": "4004",
+      "serial": "SN053",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 153,
+        "productId": "0003",
+        "port": "1-24",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4004:0003:H0532",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4004:0003 serial \"SN053\" name \"Soak Device 53\" hash \"H0532\" parent-hash \"PH\" via-port \"1-24\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4004:0003:H0532",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4005%00SN054",
+      "name": "Soak Device 54",
+      "vendorId": "4005",
+      "serial": "SN054",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 154,
+        "productId": "0001",
+        "port": "1-25",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4005:0001:H0540",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4005:0001 serial \"SN054\" name \"Soak Device 54\" hash \"H0540\" parent-hash \"PH\" via-port \"1-25\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4005:0001:H0540",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4006%00SN055",
+      "name": "Soak Device 55",
+      "vendorId": "4006",
+      "serial": "SN055",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 155,
+        "productId": "0002",
+        "port": "1-26",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "once",
+          "ruleId": 0
+        },
+        "modeRef": "4006:0002:H0551",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4006:0002 serial \"SN055\" name \"Soak Device 55\" hash \"H0551\" parent-hash \"PH\" via-port \"1-26\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4006:0002:H0551",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4000%00SN056",
+      "name": "Soak Device 56",
+      "vendorId": "4000",
+      "serial": "SN056",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 156,
+        "productId": "0003",
+        "port": "1-27",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "once",
+          "ruleId": 0
+        },
+        "modeRef": "4000:0003:H0562",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "allow id 4000:0003 serial \"SN056\" name \"Soak Device 56\" hash \"H0562\" parent-hash \"PH\" via-port \"1-27\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4000:0003:H0562",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "allowed-once",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4001%00SN057",
+      "name": "Soak Device 57",
+      "vendorId": "4001",
+      "serial": "SN057",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 157,
+        "productId": "0001",
+        "port": "1-28",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4001:0001:H0570",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4001:0001 serial \"SN057\" name \"Soak Device 57\" hash \"H0570\" parent-hash \"PH\" via-port \"1-28\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4001:0001:H0570",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4002%00SN058",
+      "name": "Soak Device 58",
+      "vendorId": "4002",
+      "serial": "SN058",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 158,
+        "productId": "0002",
+        "port": "1-29",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "once",
+          "ruleId": 0
+        },
+        "modeRef": "4002:0002:H0581",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4002:0002 serial \"SN058\" name \"Soak Device 58\" hash \"H0581\" parent-hash \"PH\" via-port \"1-29\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4002:0002:H0581",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4003%00SN059",
+      "name": "Soak Device 59",
+      "vendorId": "4003",
+      "serial": "SN059",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 159,
+        "productId": "0003",
+        "port": "1-30",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4003:0003:H0592",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4003:0003 serial \"SN059\" name \"Soak Device 59\" hash \"H0592\" parent-hash \"PH\" via-port \"1-30\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4003:0003:H0592",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4005%00SN075",
+      "name": "Soak Device 75",
+      "vendorId": "4005",
+      "serial": "SN075",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 175,
+        "productId": "0001",
+        "port": "1-16",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4005:0001:H0750",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4005:0001 serial \"SN075\" name \"Soak Device 75\" hash \"H0750\" parent-hash \"PH\" via-port \"1-16\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4005:0001:H0750",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4006%00SN076",
+      "name": "Soak Device 76",
+      "vendorId": "4006",
+      "serial": "SN076",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 176,
+        "productId": "0002",
+        "port": "1-17",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "custom",
+          "ruleId": 31
+        },
+        "modeRef": "4006:0002:H0761",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "allow id 4006:0002 serial \"SN076\" name \"Soak Device 76\" hash \"H0761\" parent-hash \"PH\" via-port \"1-17\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4006:0002:H0761",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4000%00SN077",
+      "name": "Soak Device 77",
+      "vendorId": "4000",
+      "serial": "SN077",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 177,
+        "productId": "0003",
+        "port": "1-18",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4000:0003:H0772",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4000:0003 serial \"SN077\" name \"Soak Device 77\" hash \"H0772\" parent-hash \"PH\" via-port \"1-18\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4000:0003:H0772",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4001%00SN078",
+      "name": "Soak Device 78",
+      "vendorId": "4001",
+      "serial": "SN078",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 178,
+        "productId": "0001",
+        "port": "1-19",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4001:0001:H0780",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4001:0001 serial \"SN078\" name \"Soak Device 78\" hash \"H0780\" parent-hash \"PH\" via-port \"1-19\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4001:0001:H0780",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4002%00SN079",
+      "name": "Soak Device 79",
+      "vendorId": "4002",
+      "serial": "SN079",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 179,
+        "productId": "0002",
+        "port": "1-20",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "once",
+          "ruleId": 0
+        },
+        "modeRef": "4002:0002:H0791",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4002:0002 serial \"SN079\" name \"Soak Device 79\" hash \"H0791\" parent-hash \"PH\" via-port \"1-20\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4002:0002:H0791",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4003%00SN080",
+      "name": "Soak Device 80",
+      "vendorId": "4003",
+      "serial": "SN080",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 180,
+        "productId": "0003",
+        "port": "1-21",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "once",
+          "ruleId": 0
+        },
+        "modeRef": "4003:0003:H0802",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "allow id 4003:0003 serial \"SN080\" name \"Soak Device 80\" hash \"H0802\" parent-hash \"PH\" via-port \"1-21\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4003:0003:H0802",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "allowed-once",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4004%00SN081",
+      "name": "Soak Device 81",
+      "vendorId": "4004",
+      "serial": "SN081",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 181,
+        "productId": "0001",
+        "port": "1-22",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4004:0001:H0810",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4004:0001 serial \"SN081\" name \"Soak Device 81\" hash \"H0810\" parent-hash \"PH\" via-port \"1-22\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4004:0001:H0810",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4005%00SN082",
+      "name": "Soak Device 82",
+      "vendorId": "4005",
+      "serial": "SN082",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 182,
+        "productId": "0002",
+        "port": "1-23",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "once",
+          "ruleId": 0
+        },
+        "modeRef": "4005:0002:H0821",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4005:0002 serial \"SN082\" name \"Soak Device 82\" hash \"H0821\" parent-hash \"PH\" via-port \"1-23\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4005:0002:H0821",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4006%00SN083",
+      "name": "Soak Device 83",
+      "vendorId": "4006",
+      "serial": "SN083",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 183,
+        "productId": "0003",
+        "port": "1-24",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4006:0003:H0832",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4006:0003 serial \"SN083\" name \"Soak Device 83\" hash \"H0832\" parent-hash \"PH\" via-port \"1-24\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4006:0003:H0832",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4000%00SN084",
+      "name": "Soak Device 84",
+      "vendorId": "4000",
+      "serial": "SN084",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 184,
+        "productId": "0001",
+        "port": "1-25",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "once",
+          "ruleId": 0
+        },
+        "modeRef": "4000:0001:H0840",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "allow id 4000:0001 serial \"SN084\" name \"Soak Device 84\" hash \"H0840\" parent-hash \"PH\" via-port \"1-25\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4000:0001:H0840",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "allowed-once",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4001%00SN085",
+      "name": "Soak Device 85",
+      "vendorId": "4001",
+      "serial": "SN085",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 185,
+        "productId": "0002",
+        "port": "1-26",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "once",
+          "ruleId": 0
+        },
+        "modeRef": "4001:0002:H0851",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4001:0002 serial \"SN085\" name \"Soak Device 85\" hash \"H0851\" parent-hash \"PH\" via-port \"1-26\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4001:0002:H0851",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4002%00SN086",
+      "name": "Soak Device 86",
+      "vendorId": "4002",
+      "serial": "SN086",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 186,
+        "productId": "0003",
+        "port": "1-27",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4002:0003:H0862",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4002:0003 serial \"SN086\" name \"Soak Device 86\" hash \"H0862\" parent-hash \"PH\" via-port \"1-27\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4002:0003:H0862",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4003%00SN087",
+      "name": "Soak Device 87",
+      "vendorId": "4003",
+      "serial": "SN087",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 187,
+        "productId": "0001",
+        "port": "1-28",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4003:0001:H0870",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4003:0001 serial \"SN087\" name \"Soak Device 87\" hash \"H0870\" parent-hash \"PH\" via-port \"1-28\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4003:0001:H0870",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4004%00SN088",
+      "name": "Soak Device 88",
+      "vendorId": "4004",
+      "serial": "SN088",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 188,
+        "productId": "0002",
+        "port": "1-29",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "custom",
+          "ruleId": 31
+        },
+        "modeRef": "4004:0002:H0881",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "allow id 4004:0002 serial \"SN088\" name \"Soak Device 88\" hash \"H0881\" parent-hash \"PH\" via-port \"1-29\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4004:0002:H0881",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4005%00SN089",
+      "name": "Soak Device 89",
+      "vendorId": "4005",
+      "serial": "SN089",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 189,
+        "productId": "0003",
+        "port": "1-30",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4005:0003:H0892",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4005:0003 serial \"SN089\" name \"Soak Device 89\" hash \"H0892\" parent-hash \"PH\" via-port \"1-30\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4005:0003:H0892",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4006%00SN090",
+      "name": "Soak Device 90",
+      "vendorId": "4006",
+      "serial": "SN090",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 190,
+        "productId": "0001",
+        "port": "1-1",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4006:0001:H0900",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4006:0001 serial \"SN090\" name \"Soak Device 90\" hash \"H0900\" parent-hash \"PH\" via-port \"1-1\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4006:0001:H0900",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4000%00SN091",
+      "name": "Soak Device 91",
+      "vendorId": "4000",
+      "serial": "SN091",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 191,
+        "productId": "0002",
+        "port": "1-2",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "once",
+          "ruleId": 0
+        },
+        "modeRef": "4000:0002:H0911",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4000:0002 serial \"SN091\" name \"Soak Device 91\" hash \"H0911\" parent-hash \"PH\" via-port \"1-2\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4000:0002:H0911",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4001%00SN092",
+      "name": "Soak Device 92",
+      "vendorId": "4001",
+      "serial": "SN092",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 192,
+        "productId": "0003",
+        "port": "1-3",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "once",
+          "ruleId": 0
+        },
+        "modeRef": "4001:0003:H0922",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "allow id 4001:0003 serial \"SN092\" name \"Soak Device 92\" hash \"H0922\" parent-hash \"PH\" via-port \"1-3\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4001:0003:H0922",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "allowed-once",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4002%00SN093",
+      "name": "Soak Device 93",
+      "vendorId": "4002",
+      "serial": "SN093",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 193,
+        "productId": "0001",
+        "port": "1-4",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4002:0001:H0930",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4002:0001 serial \"SN093\" name \"Soak Device 93\" hash \"H0930\" parent-hash \"PH\" via-port \"1-4\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4002:0001:H0930",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4003%00SN094",
+      "name": "Soak Device 94",
+      "vendorId": "4003",
+      "serial": "SN094",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 194,
+        "productId": "0002",
+        "port": "1-5",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "once",
+          "ruleId": 0
+        },
+        "modeRef": "4003:0002:H0941",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4003:0002 serial \"SN094\" name \"Soak Device 94\" hash \"H0941\" parent-hash \"PH\" via-port \"1-5\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4003:0002:H0941",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4004%00SN095",
+      "name": "Soak Device 95",
+      "vendorId": "4004",
+      "serial": "SN095",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 195,
+        "productId": "0003",
+        "port": "1-6",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4004:0003:H0952",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4004:0003 serial \"SN095\" name \"Soak Device 95\" hash \"H0952\" parent-hash \"PH\" via-port \"1-6\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4004:0003:H0952",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4005%00SN096",
+      "name": "Soak Device 96",
+      "vendorId": "4005",
+      "serial": "SN096",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 196,
+        "productId": "0001",
+        "port": "1-7",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "once",
+          "ruleId": 0
+        },
+        "modeRef": "4005:0001:H0960",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "allow id 4005:0001 serial \"SN096\" name \"Soak Device 96\" hash \"H0960\" parent-hash \"PH\" via-port \"1-7\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4005:0001:H0960",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "allowed-once",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4006%00SN097",
+      "name": "Soak Device 97",
+      "vendorId": "4006",
+      "serial": "SN097",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 197,
+        "productId": "0002",
+        "port": "1-8",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "once",
+          "ruleId": 0
+        },
+        "modeRef": "4006:0002:H0971",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4006:0002 serial \"SN097\" name \"Soak Device 97\" hash \"H0971\" parent-hash \"PH\" via-port \"1-8\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4006:0002:H0971",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4000%00SN098",
+      "name": "Soak Device 98",
+      "vendorId": "4000",
+      "serial": "SN098",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 198,
+        "productId": "0003",
+        "port": "1-9",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4000:0003:H0982",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4000:0003 serial \"SN098\" name \"Soak Device 98\" hash \"H0982\" parent-hash \"PH\" via-port \"1-9\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4000:0003:H0982",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4001%00SN099",
+      "name": "Soak Device 99",
+      "vendorId": "4001",
+      "serial": "SN099",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 199,
+        "productId": "0001",
+        "port": "1-10",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4001:0001:H0990",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4001:0001 serial \"SN099\" name \"Soak Device 99\" hash \"H0990\" parent-hash \"PH\" via-port \"1-10\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4001:0001:H0990",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4004%00SN060",
+      "name": "Soak Device 60",
+      "vendorId": "4004",
+      "serial": "SN060",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 360,
+        "productId": "0002",
+        "port": "1-1",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4004:0002:H0601",
+        "connectedAt": 1764061143,
+        "previousMode": {
+          "label": "Storage",
+          "changedAt": 1764061143
+        },
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4004:0002 serial \"SN060\" name \"Soak Device 60\" hash \"H0601\" parent-hash \"PH\" via-port \"1-1\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4004:0001:H0600",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": false,
+          "canSetRule": true
+        },
+        {
+          "ref": "4004:0002:H0601",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4005%00SN061",
+      "name": "Soak Device 61",
+      "vendorId": "4005",
+      "serial": "SN061",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 361,
+        "productId": "0003",
+        "port": "1-2",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4005:0003:H0612",
+        "connectedAt": 1764061143,
+        "previousMode": {
+          "label": "Keyboard",
+          "changedAt": 1764061143
+        },
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4005:0003 serial \"SN061\" name \"Soak Device 61\" hash \"H0612\" parent-hash \"PH\" via-port \"1-2\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4005:0002:H0611",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": false,
+          "canSetRule": false
+        },
+        {
+          "ref": "4005:0003:H0612",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4006%00SN062",
+      "name": "Soak Device 62",
+      "vendorId": "4006",
+      "serial": "SN062",
+      "icon": "network",
+      "builtin": false,
+      "connected": {
+        "id": 362,
+        "productId": "0001",
+        "port": "1-3",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4006:0001:H0620",
+        "connectedAt": 1764061143,
+        "previousMode": {
+          "label": "USB tethering",
+          "changedAt": 1764061143
+        },
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4006:0001 serial \"SN062\" name \"Soak Device 62\" hash \"H0620\" parent-hash \"PH\" via-port \"1-3\" with-interface { 08:06:50 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4006:0003:H0622",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": false,
+          "canSetRule": true
+        },
+        {
+          "ref": "4006:0001:H0620",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4000%00SN063",
+      "name": "Soak Device 63",
+      "vendorId": "4000",
+      "serial": "SN063",
+      "icon": "drive",
+      "builtin": false,
+      "connected": {
+        "id": 363,
+        "productId": "0002",
+        "port": "1-4",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4000:0002:H0631",
+        "connectedAt": 1764061143,
+        "previousMode": {
+          "label": "Storage",
+          "changedAt": 1764061143
+        },
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false,
+        "ruleText": "block id 4000:0002 serial \"SN063\" name \"Soak Device 63\" hash \"H0631\" parent-hash \"PH\" via-port \"1-4\" with-interface { 03:01:01 03:00:00 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4000:0001:H0630",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": false,
+          "canSetRule": true
+        },
+        {
+          "ref": "4000:0002:H0631",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4001%00SN064",
+      "name": "Soak Device 64",
+      "vendorId": "4001",
+      "serial": "SN064",
+      "icon": "keyboard",
+      "builtin": false,
+      "connected": {
+        "id": 364,
+        "productId": "0003",
+        "port": "1-5",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "4001:0003:H0642",
+        "connectedAt": 1764061143,
+        "previousMode": {
+          "label": "Keyboard",
+          "changedAt": 1764061143
+        },
+        "risk": {
+          "level": "info",
+          "reasons": [
+            "tethering"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": true,
+        "ruleText": "block id 4001:0003 serial \"SN064\" name \"Soak Device 64\" hash \"H0642\" parent-hash \"PH\" via-port \"1-5\" with-interface { 02:0d:00 0a:00:01 } with-connect-type \"hotplug\""
+      },
+      "modes": [
+        {
+          "ref": "4001:0002:H0641",
+          "label": "Keyboard",
+          "icon": "keyboard",
+          "productId": "0002",
+          "decision": "custom",
+          "ruleId": 31,
+          "inUse": false,
+          "canSetRule": false
+        },
+        {
+          "ref": "4001:0003:H0642",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "custom",
+          "ruleId": 32,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4002%00SN065",
+      "name": "Soak Device 65",
+      "vendorId": "4002",
+      "serial": "SN065",
+      "icon": "network",
+      "builtin": false,
+      "connected": null,
+      "modes": [
+        {
+          "ref": "4002:0003:H0652",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": false,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4003%00SN066",
+      "name": "Soak Device 66",
+      "vendorId": "4003",
+      "serial": "SN066",
+      "icon": "drive",
+      "builtin": false,
+      "connected": null,
+      "modes": [
+        {
+          "ref": "4003:0001:H0660",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": false,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4006%00SN069",
+      "name": "Soak Device 69",
+      "vendorId": "4006",
+      "serial": "SN069",
+      "icon": "drive",
+      "builtin": false,
+      "connected": null,
+      "modes": [
+        {
+          "ref": "4006:0001:H0690",
+          "label": "Storage",
+          "icon": "drive",
+          "productId": "0001",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": false,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "4001%00SN200",
+      "name": "4001:*",
+      "vendorId": "4001",
+      "serial": "SN200",
+      "icon": "plug",
+      "builtin": false,
+      "connected": null,
+      "modes": [],
+      "deviceRule": {
+        "id": 34,
+        "target": "allow"
+      },
+      "customRules": []
+    },
+    {
+      "key": "rule%0033",
+      "name": "4003:0002",
+      "vendorId": "4003",
+      "serial": "",
+      "icon": "plug",
+      "builtin": false,
+      "connected": null,
+      "modes": [],
+      "deviceRule": null,
+      "customRules": [
+        {
+          "id": 33,
+          "text": "allow id 4003:0002 label \"kept\""
+        }
+      ]
+    },
+    {
+      "key": "rule%0031",
+      "name": "Custom rule 31",
+      "vendorId": "",
+      "serial": "",
+      "icon": "plug",
+      "builtin": false,
+      "connected": null,
+      "modes": [],
+      "deviceRule": null,
+      "customRules": [
+        {
+          "id": 31,
+          "text": "allow with-interface one-of { 03:*:* }"
+        }
+      ]
+    },
+    {
+      "key": "rule%0032",
+      "name": "Custom rule 32",
+      "vendorId": "",
+      "serial": "",
+      "icon": "plug",
+      "builtin": false,
+      "connected": null,
+      "modes": [],
+      "deviceRule": null,
+      "customRules": [
+        {
+          "id": 32,
+          "text": "block via-port \"1-5\""
+        }
+      ]
+    },
+    {
+      "key": "4005%00SN201",
+      "name": "Soak Device 201",
+      "vendorId": "4005",
+      "serial": "SN201",
+      "icon": "network",
+      "builtin": false,
+      "connected": null,
+      "modes": [
+        {
+          "ref": "4005:0003:H2012",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0003",
+          "decision": "always-allowed",
+          "ruleId": 35,
+          "inUse": false,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    }
+  ],
+  "activity": [
+    {
+      "at": 1764061145,
+      "key": "4002%00SN030",
+      "kind": "allowed",
+      "text": "Soak Device 30 allowed"
+    },
+    {
+      "at": 1764061143,
+      "key": "4004%00SN074",
+      "kind": "unplugged",
+      "text": "Soak Device 74 was unplugged"
+    },
+    {
+      "at": 1764061143,
+      "key": "4003%00SN073",
+      "kind": "unplugged",
+      "text": "Soak Device 73 was unplugged"
+    },
+    {
+      "at": 1764061143,
+      "key": "4002%00SN072",
+      "kind": "unplugged",
+      "text": "Soak Device 72 was unplugged"
+    },
+    {
+      "at": 1764061143,
+      "key": "4001%00SN071",
+      "kind": "unplugged",
+      "text": "Soak Device 71 was unplugged"
+    },
+    {
+      "at": 1764061143,
+      "key": "4000%00SN070",
+      "kind": "unplugged",
+      "text": "Soak Device 70 was unplugged"
+    },
+    {
+      "at": 1764061143,
+      "key": "4001%00SN064",
+      "kind": "mode-switched",
+      "text": "Soak Device 64 switched to USB tethering, blocked"
+    },
+    {
+      "at": 1764061143,
+      "key": "4000%00SN063",
+      "kind": "mode-switched",
+      "text": "Soak Device 63 switched to a keyboard, blocked"
+    },
+    {
+      "at": 1764061143,
+      "key": "4006%00SN062",
+      "kind": "mode-switched",
+      "text": "Soak Device 62 switched to storage, blocked"
+    },
+    {
+      "at": 1764061143,
+      "key": "4005%00SN061",
+      "kind": "mode-switched",
+      "text": "Soak Device 61 switched to USB tethering, blocked"
+    },
+    {
+      "at": 1764061143,
+      "key": "4004%00SN060",
+      "kind": "mode-switched",
+      "text": "Soak Device 60 switched to a keyboard, blocked"
+    }
+  ],
+  "results": [
+    {
+      "request": 1,
+      "ok": true,
+      "cancelled": false,
+      "message": "",
+      "at": 1764061145,
+      "undoable": true,
+      "steps": 1,
+      "done": 1
+    },
+    {
+      "request": 2,
+      "ok": false,
+      "cancelled": false,
+      "message": "org.usbguard.Error: denied",
+      "at": 1764061147,
+      "undoable": false,
+      "steps": 1,
+      "done": 0
+    }
+  ],
+  "busy": null,
+  "outcomes": [
+    {
+      "key": "4001%00SN071",
+      "deviceId": 171,
+      "kind": "unplugged",
+      "how": "",
+      "mode": "USB tethering",
+      "request": 0,
+      "at": 1764061143
+    },
+    {
+      "key": "4004%00SN074",
+      "deviceId": 174,
+      "kind": "unplugged",
+      "how": "",
+      "mode": "USB tethering",
+      "request": 0,
+      "at": 1764061143
+    },
+    {
+      "key": "4002%00SN030",
+      "deviceId": 130,
+      "kind": "answered",
+      "how": "allowed-once",
+      "mode": "Storage",
+      "request": 1,
+      "at": 1764061145
+    }
+  ]
+}

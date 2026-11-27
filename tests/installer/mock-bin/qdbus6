@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Test mock of qdbus6 (tests/installer only): records its arguments in
+# $MOCK_LOG and answers the calls install.sh makes:
+#   org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript SCRIPT
+#     saves SCRIPT to $MOCK_STATE/scripts/NNN.js and emulates its result for
+#     one system tray kept in $MOCK_STATE/tray-items (one plugin id per line);
+#     the script itself needs a real plasmashell and is checked on a desktop.
+# (kded is reached through busctl: mock-bin/busctl.)
+# MOCK_PLASMA_LOCKED=1 makes evaluateScript fail like a locked shell.
+# Anything else fails like a missing service.
+set -euo pipefail
+{ printf 'qdbus6'; printf ' %q' "$@"; printf '\n'; } >>"${MOCK_LOG:-/dev/null}"
+state=${MOCK_STATE:-/tmp/usb-sentinel-mock}
+
+case "${1:-} ${2:-} ${3:-}" in
+"org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript")
+    script=${4:?script missing}
+    if [[ -n ${MOCK_PLASMA_LOCKED:-} ]]; then # what a system-wide locked shell answers
+        printf 'Error: org.freedesktop.DBus.Error.Failed\nWidgets are locked\n'
+        exit 1
+    fi
+    mkdir -p -- "$state/scripts"
+    n=$(find "$state/scripts" -name '*.js' | wc -l)
+    printf '%s\n' "$script" >"$state/scripts/$(printf '%03d' $((n + 1))).js"
+    id_re='var pluginId = "([^"]+)";'
+    action_re='var action = "(add|remove)";'
+    if [[ ! $script =~ $id_re ]]; then
+        echo "mock qdbus6: script has no pluginId" >&2
+        exit 1
+    fi
+    id=${BASH_REMATCH[1]}
+    if [[ ! $script =~ $action_re ]]; then
+        echo "mock qdbus6: script has no action" >&2
+        exit 1
+    fi
+    action=${BASH_REMATCH[1]}
+    items=$state/tray-items
+    touch -- "$items"
+    changed=0
+    if [[ $action == add ]] && ! grep -qxF -- "$id" "$items"; then
+        printf '%s\n' "$id" >>"$items"
+        changed=1
+    elif [[ $action == remove ]] && grep -qxF -- "$id" "$items"; then
+        grep -vxF -- "$id" "$items" >"$items.new" || true
+        mv -- "$items.new" "$items"
+        changed=1
+    fi
+    echo "usb-sentinel-tray: trays=1 changed=$changed"
+    ;;
+*)
+    echo "Service '${1:-}' does not exist." >&2
+    exit 1
+    ;;
+esac

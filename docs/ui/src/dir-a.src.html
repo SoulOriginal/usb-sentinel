@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>USB Guard, direction A: Breeze native</title>
+<style>
+/*BASE*/
+/* ---- Direction A: PlasmaExtras.ExpandableListItem grammar ---- */
+.xi {
+  --rowbg: var(--k-backgroundColor);
+  display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; column-gap: 10px;
+  align-items: center; padding: 8px; border-radius: var(--k-cornerRadius);
+  background: var(--rowbg);
+}
+.xi.current {   /* ListView highlight = PlasmaExtras.Highlight */
+  --rowbg: color-mix(in srgb, var(--k-highlightColor) 11%, var(--k-backgroundColor));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k-highlightColor) 55%, transparent);
+}
+.xi .ttl { min-width: 0; }
+.xi .ttl > div:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xi .sub { color: var(--k-disabledTextColor); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xi .right { display: flex; align-items: center; gap: 4px; }
+.xi .exp { grid-column: 2 / span 2; padding-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+.ico { position: relative; width: 32px; height: 32px; color: var(--k-textColor); }
+.ico .bdg {   /* status badge: role-coloured disc, glyph cut out in the row colour */
+  position: absolute; right: -6px; bottom: -5px; width: 18px; height: 18px; border-radius: 50%;
+  background: currentColor; display: grid; place-items: center;
+  box-shadow: 0 0 0 2px var(--rowbg);
+}
+.ico .bdg svg.ic { color: var(--k-backgroundColor); }
+.ico .bdg svg.ic use { stroke-width: 2px; }
+.helper { color: var(--k-disabledTextColor); }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; }
+.kv dt { color: var(--k-disabledTextColor); }
+.kv dd { margin: 0; }
+.list { display: flex; flex-direction: column; gap: 2px; }
+.confirm {
+  border-radius: var(--k-cornerRadius); padding: 10px 12px;
+  border: 1px solid var(--k-negativeTextColor);
+  background: color-mix(in srgb, var(--k-negativeTextColor) 12%, var(--k-backgroundColor));
+  display: flex; flex-direction: column; gap: 10px;
+}
+.spacer { flex: 1; }
+</style>
+</head>
+<body>
+<!--ICONS-->
+<div class="sheet">
+  <header class="sheet-head">
+    <p class="kicker">USB Guard tray popup, direction A of 4 (native-faithful)</p>
+    <h1>A. Breeze native</h1>
+    <p>Looks like it shipped with Plasma. Same grammar as Disks &amp; Devices: section headers and expandable rows. The difference from the MVP is order and restraint. The open question is the first, already-expanded row with three buttons, rarer choices sit in one menu, and everything else is a single quiet line.</p>
+    <nav><a href="index.html">All directions</a><a href="dir-b.html">B</a><a href="dir-c.html">C</a><a href="dir-d.html">D</a></nav>
+  </header>
+
+  <div class="grid">
+
+  <!-- (a) ATTENTION -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content">
+        <div class="lsh">Waiting for your decision</div>
+        <div class="xi current">
+          <div class="ico">{{ic phone 32}}<span class="bdg neu">{{ic lock 12}}</span></div>
+          <div class="ttl"><div>Nimbus Phone</div><div class="sub">File transfer (MTP) mode, blocked</div></div>
+          <div class="right"><span class="tb">{{ic up 22}}</span></div>
+          <div class="exp">
+            <div>Lets this computer open the phone’s files and photos.<br><span class="helper">USB tethering is already always allowed for this phone.</span></div>
+            <div class="btnrow">
+              <span class="btn primary focus">Always allow file transfer</span>
+              <span class="btn">Allow until unplugged</span>
+              <span class="btn">Keep blocked</span>
+              <span class="btn icon" aria-label="More choices">{{ic more 22}}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lsh" style="margin-top:6px">Connected</div>
+        <div class="list">
+          <div class="xi">
+            <div class="ico">{{ic receiver 32}}</div>
+            <div class="ttl"><div>Wireless Receiver</div><div class="sub">Mouse and keyboard, always allowed</div></div>
+            <div class="right"><span class="tb">{{ic down 22}}</span></div>
+          </div>
+          <div class="xi">
+            <div class="ico">{{ic laptop 32}}</div>
+            <div class="ttl"><div>Built-in devices</div><div class="sub">Camera and Bluetooth, always allowed</div></div>
+            <div class="right"><span class="tb">{{ic down 22}}</span></div>
+          </div>
+        </div>
+
+        <div class="lsh" style="margin-top:6px">Not connected</div>
+        <div class="xi">
+          <div class="ico">{{ic mouse 32}}</div>
+          <div class="ttl"><div>Gaming Mouse</div><div class="sub">Mouse, always allowed</div></div>
+          <div class="right"><span class="tb">{{ic down 22}}</span></div>
+        </div>
+      </div>
+    </div>
+    <figcaption><b>(a) Attention.</b> Auto-opened by the tray. The waiting row is the ListView current item, expanded, with keyboard focus on the primary button, so Enter allows file transfer for good. The other mode the phone already has a rule for is one line of context, not another row.</figcaption>
+  </figure>
+
+  <!-- (b) MODE SWITCHED -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content">
+        <div class="lsh">Connected</div>
+        <div class="xi current">
+          <div class="ico">{{ic phone 32}}<span class="bdg pos">{{ic check 12}}</span></div>
+          <div class="ttl"><div>Nimbus Phone</div><div class="sub">USB tethering mode, always allowed</div></div>
+          <div class="right"><span class="tb">{{ic up 22}}</span></div>
+          <div class="exp">
+            <div class="im positive">
+              <span class="pos">{{ic swap 22}}</span>
+              <div class="body"><p class="strong">Mode changed: File transfer → USB tethering</p>
+              <p>You always allow USB tethering for this phone, so it’s connected. The file transfer question was closed.</p></div>
+            </div>
+            <div class="btnrow">
+              <span class="btn">Block now</span>
+              <span class="btn">Forget this mode</span>
+            </div>
+          </div>
+        </div>
+        <div class="list" style="margin-top:2px">
+          <div class="xi">
+            <div class="ico">{{ic receiver 32}}</div>
+            <div class="ttl"><div>Wireless Receiver</div><div class="sub">Mouse and keyboard, always allowed</div></div>
+            <div class="right"><span class="tb">{{ic down 22}}</span></div>
+          </div>
+          <div class="xi">
+            <div class="ico">{{ic laptop 32}}</div>
+            <div class="ttl"><div>Built-in devices</div><div class="sub">Camera and Bluetooth, always allowed</div></div>
+            <div class="right"><span class="tb">{{ic down 22}}</span></div>
+          </div>
+        </div>
+        <div class="lsh" style="margin-top:6px">Not connected</div>
+        <div class="xi">
+          <div class="ico">{{ic mouse 32}}</div>
+          <div class="ttl"><div>Gaming Mouse</div><div class="sub">Mouse, always allowed</div></div>
+          <div class="right"><span class="tb">{{ic down 22}}</span></div>
+        </div>
+      </div>
+    </div>
+    <figcaption><b>(b) Mode switched.</b> Same row, same position: only its subtitle, badge and message change, so nothing stacks. Tethering matches an existing rule, so the question resolves itself. The section header changes from “Waiting” to “Connected”, and the tray icon goes back to normal.</figcaption>
+  </figure>
+
+  <!-- (c) SUSPICIOUS -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content">
+        <div class="lsh">Waiting for your decision</div>
+        <div class="xi current">
+          <div class="ico">{{ic drive 32}}<span class="bdg" style="color:var(--k-negativeTextColor)">{{ic warning 12}}</span></div>
+          <div class="ttl"><div>USB Flash Disk</div><div class="sub">Storage and keyboard, blocked</div></div>
+          <div class="right"><span class="tb">{{ic up 22}}</span></div>
+          <div class="exp">
+            <div class="im error">
+              <span style="color:var(--k-negativeTextColor)">{{ic warning 22}}</span>
+              <div class="body"><p class="strong">This flash drive also says it’s a keyboard.</p>
+              <p>A keyboard can type commands without you. Flash drives don’t need one, so this is a known attack. Keep it blocked unless you know why it types.</p></div>
+            </div>
+            <div class="btnrow">
+              <span class="btn primary focus">Keep blocked</span>
+              <span class="btn">Always block this device</span>
+              <span class="spacer"></span>
+              <span class="btn flat">Allow anyway…</span>
+            </div>
+          </div>
+        </div>
+        <div class="lsh" style="margin-top:6px">Connected</div>
+        <div class="list">
+          <div class="xi">
+            <div class="ico">{{ic phone 32}}</div>
+            <div class="ttl"><div>Nimbus Phone</div><div class="sub">USB tethering mode, always allowed</div></div>
+            <div class="right"><span class="tb">{{ic down 22}}</span></div>
+          </div>
+          <div class="xi">
+            <div class="ico">{{ic receiver 32}}</div>
+            <div class="ttl"><div>Wireless Receiver</div><div class="sub">Mouse and keyboard, always allowed</div></div>
+            <div class="right"><span class="tb">{{ic down 22}}</span></div>
+          </div>
+          <div class="xi">
+            <div class="ico">{{ic laptop 32}}</div>
+            <div class="ttl"><div>Built-in devices</div><div class="sub">Camera and Bluetooth, always allowed</div></div>
+            <div class="right"><span class="tb">{{ic down 22}}</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figcaption><b>(c) Suspicious keyboard.</b> No allow button in the first view. The safe answer is primary and focused. “Allow anyway…” is a flat button at the far end. It does not allow anything. It opens the second step shown in (c2).</figcaption>
+  </figure>
+
+  <!-- (d) OVERVIEW -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content">
+        <div class="lsh">Connected</div>
+        <div class="list">
+          <div class="xi">
+            <div class="ico">{{ic phone 32}}</div>
+            <div class="ttl"><div>Nimbus Phone</div><div class="sub">USB tethering mode, always allowed</div></div>
+            <div class="right"><span class="tb">{{ic down 22}}</span></div>
+          </div>
+          <div class="xi current">
+            <div class="ico">{{ic receiver 32}}</div>
+            <div class="ttl"><div>Wireless Receiver</div><div class="sub">Mouse and keyboard, always allowed</div></div>
+            <div class="right"><span class="tb">{{ic up 22}}</span></div>
+            <div class="exp">
+              <div class="btnrow">
+                <span class="btn">Block now</span>
+                <span class="btn">Forget</span>
+                <span class="spacer"></span>
+                <span class="btn flat">Show details</span>
+              </div>
+              <div class="helper">Forget removes the rule. The receiver will be asked about the next time it’s plugged in.</div>
+            </div>
+          </div>
+          <div class="xi">
+            <div class="ico">{{ic laptop 32}}</div>
+            <div class="ttl"><div>Built-in devices</div><div class="sub">Camera and Bluetooth, always allowed</div></div>
+            <div class="right"><span class="tb">{{ic down 22}}</span></div>
+          </div>
+        </div>
+        <div class="lsh" style="margin-top:6px">Not connected</div>
+        <div class="list">
+          <div class="xi">
+            <div class="ico">{{ic mouse 32}}</div>
+            <div class="ttl"><div>Gaming Mouse</div><div class="sub">Mouse, always allowed</div></div>
+            <div class="right"><span class="btn flat">Forget</span><span class="tb">{{ic down 22}}</span></div>
+          </div>
+          <div class="xi">
+            <div class="ico">{{ic drive 32}}<span class="bdg" style="color:var(--k-negativeTextColor)">{{ic block 12}}</span></div>
+            <div class="ttl"><div>USB Flash Disk</div><div class="sub">Storage and keyboard, always blocked</div></div>
+            <div class="right"><span class="btn flat">Unblock</span><span class="tb">{{ic down 22}}</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figcaption><b>(d) Overview.</b> Devices and rules are one list: a rule is shown on the device it belongs to. Connected rows expand to <i>Block now</i> and <i>Forget</i>. Remembered devices that are not plugged in show their single action as the row’s default button, like “Open in File Manager” in Disks &amp; Devices.</figcaption>
+  </figure>
+
+  <!-- (e) NARROW -->
+  <figure class="shot" style="--w:400px">
+    <div class="popup" style="--w:400px"><!--TRAYHEAD-->
+      <div class="content">
+        <div class="lsh">Waiting for your decision</div>
+        <div class="xi current">
+          <div class="ico">{{ic phone 32}}<span class="bdg neu">{{ic lock 12}}</span></div>
+          <div class="ttl"><div>Nimbus Phone</div><div class="sub">File transfer (MTP) mode, blocked</div></div>
+          <div class="right"><span class="tb">{{ic up 22}}</span></div>
+          <div class="exp">
+            <div>Lets this computer open the phone’s files and photos.</div>
+            <div class="btnrow">
+              <span class="btn primary" style="flex:1">Always allow file transfer</span>
+              <span class="btn">Allow until unplugged</span>
+              <span class="btn">Keep blocked</span>
+              <span class="btn icon focus" aria-label="More choices">{{ic more 22}}</span>
+            </div>
+          </div>
+        </div>
+        <div class="menu" style="right:14px; top:252px; width:320px">
+          <div class="mi hover">{{ic block 22}}<div><div>Always block file transfer</div><div class="sub">Stays blocked in this mode, no more questions</div></div></div>
+          <div class="mi">{{ic shield-check 22}}<div><div>Always allow every mode…</div><div class="sub">Except keyboard and mouse. Asks for your password twice.</div></div></div>
+          <div class="msep"></div>
+          <div class="mi">{{ic info 22}}<div><div>Show details</div><div class="sub">ID, serial, port and the rule text</div></div></div>
+        </div>
+        <div class="lsh" style="margin-top:6px">Connected</div>
+        <div class="xi">
+          <div class="ico">{{ic receiver 32}}</div>
+          <div class="ttl"><div>Wireless Receiver</div><div class="sub">Mouse and keyboard, always allowed</div></div>
+          <div class="right"><span class="tb">{{ic down 22}}</span></div>
+        </div>
+      </div>
+    </div>
+    <figcaption><b>(e) 400 px wide, “More choices” open.</b> Buttons wrap and the primary one takes the full first line. The menu holds the rarer choices, each with a one-line consequence. The menu covers the list instead of pushing it down.</figcaption>
+  </figure>
+
+  <!-- (c2) second step -->
+  <figure class="shot" style="--w:610px">
+    <div class="popup" style="--w:610px">
+      <div class="content" style="--h:206px">
+        <div class="xi current">
+          <div class="ico">{{ic drive 32}}<span class="bdg" style="color:var(--k-negativeTextColor)">{{ic warning 12}}</span></div>
+          <div class="ttl"><div>USB Flash Disk</div><div class="sub">Storage and keyboard, blocked</div></div>
+          <div class="right"><span class="tb">{{ic up 22}}</span></div>
+          <div class="exp">
+            <div class="confirm">
+              <div><p class="strong" style="margin:0">Allow USB Flash Disk to work as a keyboard?</p>
+              <p style="margin:2px 0 0">It will be able to type anything, including commands, as if it were you.</p></div>
+              <div class="btnrow">
+                <span class="btn focus">Cancel</span>
+                <span class="btn danger">Allow until unplugged</span>
+                <span class="btn">Always allow</span>
+              </div>
+            </div>
+            <div class="small">ID 1234:5678, port 1-2. The name and serial come from the device itself and can be faked.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figcaption><b>(c2) After “Allow anyway…”.</b> The buttons are replaced in place by a named confirmation. Cancel has focus and Escape backs out. Allowing takes a second, separate click.</figcaption>
+
+    <div class="notes" style="margin-top:28px">
+      <h2>Why it reads better than the MVP</h2>
+      <ul>
+        <li>No second big title. The tray already says “USB Guard”.</li>
+        <li>Subtitles use full 10pt secondary text on one line, not cramped small print.</li>
+        <li>Three buttons are visible. The two rare choices are in one menu, each with its consequence.</li>
+        <li>No raw rule text. It is under “Show details” with a Copy button.</li>
+        <li>Built-in devices collapse into one row.</li>
+      </ul>
+    </div>
+  </figure>
+
+  </div>
+</div>
+</body>
+</html>

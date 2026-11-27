@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <!-- usb-sentinel symbolic set: 24 px grid, 1.5 px round strokes, tinted through ColorScheme-Text -->
+  <style type="text/css" id="current-color-scheme">.ColorScheme-Text { color:#232629; }</style>
+  <g class="ColorScheme-Text" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 3.75l3.5 3.5-3.5 3.5M19.5 7.25H6M8 13.25l-3.5 3.5 3.5 3.5M4.5 16.75H18"/>
+  </g>
+</svg>

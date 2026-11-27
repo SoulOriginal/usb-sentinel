@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "seq": 42,
+  "usbguard": "up",
+  "prompts": [
+    {
+      "key": "1a2b%00NP7EXAMPLE001",
+      "deviceId": 27,
+      "kind": "question",
+      "origin": "insert",
+      "previousMode": null,
+      "attentionSeq": 5
+    }
+  ],
+  "devices": [
+    {
+      "key": "1a2b%00NP7EXAMPLE001",
+      "name": "Nimbus Phone",
+      "vendorId": "1a2b",
+      "serial": "NP7EXAMPLE001",
+      "icon": "phone",
+      "builtin": false,
+      "connected": {
+        "id": 27,
+        "productId": "0001",
+        "port": "1-3",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "1a2b:0001:Ab12Cd34",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true
+      },
+      "modes": [
+        {
+          "ref": "1a2b:0002:Ef56Gh78",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0002",
+          "decision": "always-allowed",
+          "ruleId": 9,
+          "inUse": false,
+          "canSetRule": false
+        },
+        {
+          "ref": "1a2b:0001:Ab12Cd34",
+          "label": "File transfer (MTP/PTP)",
+          "icon": "folder",
+          "productId": "0001",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "3c4d%00WR5EXAMPLE001",
+      "name": "Wireless Receiver",
+      "vendorId": "3c4d",
+      "serial": "WR5EXAMPLE001",
+      "icon": "receiver",
+      "builtin": false,
+      "connected": {
+        "id": 12,
+        "productId": "0101",
+        "port": "1-1",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 11
+        },
+        "modeRef": "3c4d:0101:Mn34Op56",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false
+      },
+      "modes": [
+        {
+          "ref": "3c4d:0101:Mn34Op56",
+          "label": "Mouse and keyboard",
+          "icon": "mouse",
+          "productId": "0101",
+          "decision": "always-allowed",
+          "ruleId": 11,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    }
+  ],
+  "activity": [
+    {
+      "at": 1764061140,
+      "key": "1a2b%00NP7EXAMPLE001",
+      "kind": "connected",
+      "text": "Nimbus Phone connected, blocked"
+    }
+  ],
+  "results": [
+    {
+      "request": 3,
+      "ok": false,
+      "cancelled": false,
+      "message": "org.usbguard.Error: Cannot append rule",
+      "at": 1764061240,
+      "undoable": false,
+      "steps": 1,
+      "done": 0
+    }
+  ],
+  "busy": null,
+  "outcomes": []
+}

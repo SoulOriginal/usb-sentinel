@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "seq": 42,
+  "usbguard": "up",
+  "prompts": [],
+  "devices": [
+    {
+      "key": "6c6d%00",
+      "name": "Built-in Camera",
+      "vendorId": "6c6d",
+      "serial": "",
+      "icon": "camera",
+      "builtin": true,
+      "connected": {
+        "id": 3,
+        "productId": "0c01",
+        "port": "1-5",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 2
+        },
+        "modeRef": "6c6d:0c01:Aa00Bb11",
+        "connectedAt": 1764057540,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": false
+      },
+      "modes": [
+        {
+          "ref": "6c6d:0c01:Aa00Bb11",
+          "label": "Built-in Camera",
+          "icon": "camera",
+          "productId": "0c01",
+          "decision": "always-allowed",
+          "ruleId": 2,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "6e6f%00",
+      "name": "Built-in Bluetooth",
+      "vendorId": "6e6f",
+      "serial": "",
+      "icon": "bluetooth",
+      "builtin": true,
+      "connected": {
+        "id": 4,
+        "productId": "0b01",
+        "port": "1-5",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 2
+        },
+        "modeRef": "6e6f:0b01:Aa00Bb11",
+        "connectedAt": 1764057540,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": false
+      },
+      "modes": [
+        {
+          "ref": "6e6f:0b01:Aa00Bb11",
+          "label": "Built-in Bluetooth",
+          "icon": "bluetooth",
+          "productId": "0b01",
+          "decision": "always-allowed",
+          "ruleId": 2,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "1a2b%00NP7EXAMPLE001",
+      "name": "Nimbus Phone",
+      "vendorId": "1a2b",
+      "serial": "NP7EXAMPLE001",
+      "icon": "phone",
+      "builtin": false,
+      "connected": null,
+      "modes": [
+        {
+          "ref": "1a2b:0002:Ef56Gh78",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0002",
+          "decision": "always-allowed",
+          "ruleId": 9,
+          "inUse": false,
+          "canSetRule": false
+        },
+        {
+          "ref": "1a2b:0001:Ab12Cd34",
+          "label": "File transfer (MTP/PTP)",
+          "icon": "folder",
+          "productId": "0001",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": false,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "3c4d%00GM3EXAMPLE001",
+      "name": "Gaming Mouse",
+      "vendorId": "3c4d",
+      "serial": "GM3EXAMPLE001",
+      "icon": "mouse",
+      "builtin": false,
+      "connected": null,
+      "modes": [
+        {
+          "ref": "3c4d:0102:Qr78St90",
+          "label": "Mouse",
+          "icon": "mouse",
+          "productId": "0102",
+          "decision": "always-allowed",
+          "ruleId": 12,
+          "inUse": false,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "1234%00FD1EXAMPLE001",
+      "name": "USB Flash Disk",
+      "vendorId": "1234",
+      "serial": "FD1EXAMPLE001",
+      "icon": "storage",
+      "builtin": false,
+      "connected": null,
+      "modes": [
+        {
+          "ref": "1234:5678:Uv12Wx34",
+          "label": "Storage and keyboard",
+          "icon": "storage",
+          "productId": "5678",
+          "decision": "always-blocked",
+          "ruleId": 14,
+          "inUse": false,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": {
+        "id": 14,
+        "target": "block"
+      },
+      "customRules": []
+    }
+  ],
+  "activity": [
+    {
+      "at": 1764064740,
+      "key": "3c4d%00WR5EXAMPLE001",
+      "kind": "unplugged",
+      "text": "Wireless Receiver was unplugged"
+    }
+  ],
+  "results": [],
+  "busy": null,
+  "outcomes": []
+}

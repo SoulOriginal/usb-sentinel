@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "seq": 42,
+  "usbguard": "down",
+  "prompts": [],
+  "devices": [],
+  "activity": [
+    {
+      "at": 1764061140,
+      "key": "",
+      "kind": "usbguard-down",
+      "text": "USBGuard stopped"
+    }
+  ],
+  "results": [],
+  "busy": null,
+  "outcomes": []
+}

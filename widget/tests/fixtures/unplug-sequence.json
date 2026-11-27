@@ -1,0 +1,230 @@
+{
+  "about": "Recorded by TestRecordedSequences (internal/runner): what a widget attached to the daemon receives. go test ./internal/runner -run TestRecordedSequences -update rewrites it.",
+  "steps": [
+    {
+      "at": 0,
+      "snapshot": {
+        "schema": 1,
+        "seq": 3,
+        "usbguard": "up",
+        "prompts": [],
+        "devices": [
+          {
+            "key": "1a2b%00NP7EXAMPLE001",
+            "name": "Nimbus Phone",
+            "vendorId": "1a2b",
+            "serial": "NP7EXAMPLE001",
+            "icon": "phone",
+            "builtin": false,
+            "connected": {
+              "id": 27,
+              "productId": "0001",
+              "port": "1-3",
+              "state": "blocked",
+              "governedBy": {
+                "kind": "implicit",
+                "ruleId": 0
+              },
+              "modeRef": "1a2b:0001:Ab12Cd34",
+              "connectedAt": 946684801,
+              "previousMode": null,
+              "risk": {
+                "level": "none",
+                "reasons": []
+              },
+              "busy": false,
+              "canAllowDevice": true,
+              "ruleText": "block id 1a2b:0001 serial \"NP7EXAMPLE001\" name \"Nimbus Phone\" hash \"Ab12Cd34Ef56Gh78Ij90Kl12Mn34Op56Qr78St90Uv0=\" parent-hash \"Zm9vYmFyYmF6cXV4MTIzNDU2Nzg5MGFiY2RlZmdoaWo=\" via-port \"1-3\" with-interface 06:01:01 with-connect-type \"hotplug\""
+            },
+            "modes": [
+              {
+                "ref": "1a2b:0001:Ab12Cd34",
+                "label": "File transfer (MTP/PTP)",
+                "icon": "folder",
+                "productId": "0001",
+                "decision": "asks",
+                "ruleId": 0,
+                "inUse": true,
+                "canSetRule": true
+              }
+            ],
+            "deviceRule": null,
+            "customRules": []
+          }
+        ],
+        "activity": [],
+        "results": [],
+        "busy": null,
+        "outcomes": []
+      }
+    },
+    {
+      "at": 0,
+      "attention": "1a2b%00NP7EXAMPLE001"
+    },
+    {
+      "at": 50,
+      "snapshot": {
+        "schema": 1,
+        "seq": 4,
+        "usbguard": "up",
+        "prompts": [
+          {
+            "key": "1a2b%00NP7EXAMPLE001",
+            "deviceId": 27,
+            "kind": "question",
+            "origin": "insert",
+            "previousMode": null,
+            "attentionSeq": 1
+          }
+        ],
+        "devices": [
+          {
+            "key": "1a2b%00NP7EXAMPLE001",
+            "name": "Nimbus Phone",
+            "vendorId": "1a2b",
+            "serial": "NP7EXAMPLE001",
+            "icon": "phone",
+            "builtin": false,
+            "connected": {
+              "id": 27,
+              "productId": "0001",
+              "port": "1-3",
+              "state": "blocked",
+              "governedBy": {
+                "kind": "implicit",
+                "ruleId": 0
+              },
+              "modeRef": "1a2b:0001:Ab12Cd34",
+              "connectedAt": 946684801,
+              "previousMode": null,
+              "risk": {
+                "level": "none",
+                "reasons": []
+              },
+              "busy": false,
+              "canAllowDevice": true,
+              "ruleText": "block id 1a2b:0001 serial \"NP7EXAMPLE001\" name \"Nimbus Phone\" hash \"Ab12Cd34Ef56Gh78Ij90Kl12Mn34Op56Qr78St90Uv0=\" parent-hash \"Zm9vYmFyYmF6cXV4MTIzNDU2Nzg5MGFiY2RlZmdoaWo=\" via-port \"1-3\" with-interface 06:01:01 with-connect-type \"hotplug\""
+            },
+            "modes": [
+              {
+                "ref": "1a2b:0001:Ab12Cd34",
+                "label": "File transfer (MTP/PTP)",
+                "icon": "folder",
+                "productId": "0001",
+                "decision": "asks",
+                "ruleId": 0,
+                "inUse": true,
+                "canSetRule": true
+              }
+            ],
+            "deviceRule": null,
+            "customRules": []
+          }
+        ],
+        "activity": [
+          {
+            "at": 946684801,
+            "key": "1a2b%00NP7EXAMPLE001",
+            "kind": "connected",
+            "text": "Nimbus Phone connected, blocked"
+          }
+        ],
+        "results": [],
+        "busy": null,
+        "outcomes": []
+      }
+    },
+    {
+      "at": 2000,
+      "snapshot": {
+        "schema": 1,
+        "seq": 5,
+        "usbguard": "up",
+        "prompts": [
+          {
+            "key": "1a2b%00NP7EXAMPLE001",
+            "deviceId": 27,
+            "kind": "question",
+            "origin": "insert",
+            "previousMode": null,
+            "attentionSeq": 1
+          }
+        ],
+        "devices": [
+          {
+            "key": "1a2b%00NP7EXAMPLE001",
+            "name": "Nimbus Phone",
+            "vendorId": "1a2b",
+            "serial": "NP7EXAMPLE001",
+            "icon": "phone",
+            "builtin": false,
+            "connected": null,
+            "modes": [
+              {
+                "ref": "1a2b:0001:Ab12Cd34",
+                "label": "File transfer (MTP/PTP)",
+                "icon": "folder",
+                "productId": "0001",
+                "decision": "asks",
+                "ruleId": 0,
+                "inUse": false,
+                "canSetRule": true
+              }
+            ],
+            "deviceRule": null,
+            "customRules": []
+          }
+        ],
+        "activity": [
+          {
+            "at": 946684801,
+            "key": "1a2b%00NP7EXAMPLE001",
+            "kind": "connected",
+            "text": "Nimbus Phone connected, blocked"
+          }
+        ],
+        "results": [],
+        "busy": null,
+        "outcomes": []
+      }
+    },
+    {
+      "at": 6000,
+      "snapshot": {
+        "schema": 1,
+        "seq": 6,
+        "usbguard": "up",
+        "prompts": [],
+        "devices": [],
+        "activity": [
+          {
+            "at": 946684803,
+            "key": "1a2b%00NP7EXAMPLE001",
+            "kind": "unplugged",
+            "text": "Nimbus Phone was unplugged"
+          },
+          {
+            "at": 946684801,
+            "key": "1a2b%00NP7EXAMPLE001",
+            "kind": "connected",
+            "text": "Nimbus Phone connected, blocked"
+          }
+        ],
+        "results": [],
+        "busy": null,
+        "outcomes": [
+          {
+            "key": "1a2b%00NP7EXAMPLE001",
+            "deviceId": 27,
+            "kind": "unplugged",
+            "how": "",
+            "mode": "File transfer (MTP/PTP)",
+            "request": 0,
+            "at": 946684807
+          }
+        ]
+      }
+    }
+  ]
+}

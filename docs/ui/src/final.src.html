@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>USB Guard, final design</title>
+<style>
+/*BASE*/
+/* ======== Final design: B's question page + A's native list + C's mode table + D's activity line ======== */
+.pg { padding: 12px 16px 0; display: flex; flex-direction: column; height: 100%; }
+.pg.list { padding: 4px 0 0; }
+
+/* -- question page (from B) -- */
+.qhead { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+.qhead .ico, .xi .ico { position: relative; }
+.qhead .ico { width: 48px; height: 48px; margin-top: 2px; }
+.bdg { position: absolute; border-radius: 50%; background: currentColor; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--rowbg, var(--k-backgroundColor)); }
+.bdg svg.ic { color: var(--k-backgroundColor); }
+.bdg svg.ic use { stroke-width: 2.1px; }
+.qhead .bdg { right: -6px; bottom: -4px; width: 22px; height: 22px; }
+.q { font-size: 20px; line-height: 1.25; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.005em; }
+.lede { color: var(--k-disabledTextColor); margin: 0; }
+.ctx { margin: 6px 0 0; display: flex; gap: 6px; align-items: center; color: var(--k-disabledTextColor); }
+.opts { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.opt {   /* QQC2.Button with a two-line contentItem */
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px;
+  padding: 9px 14px; border-radius: var(--k-cornerRadius);
+  background: var(--k-buttonBackgroundColor);
+  border: 1px solid color-mix(in srgb, var(--k-textColor) 36%, var(--k-buttonBackgroundColor)) /* >= 3:1 vs window */;
+}
+.opt .t { font-weight: 600; }
+.opt .d { color: var(--k-disabledTextColor); }
+.opt.primary { background: color-mix(in srgb, var(--k-highlightColor) 20%, var(--k-buttonBackgroundColor)); border-color: var(--k-highlightColor); }
+.opt.primary .d, .opt.primary .key { color: color-mix(in srgb, var(--k-textColor) 78%, var(--k-highlightColor)); }
+.opt.off { opacity: .45; }
+.opt .key { color: var(--k-disabledTextColor); font-size: var(--fs-small); }
+.opt.busy { grid-template-columns: 22px minmax(0,1fr); column-gap: 12px; }
+.opts.dim .opt:not(.busy), .more.dim { opacity: .45; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.more { margin-top: 8px; display: flex; align-items: center; gap: 4px; }
+.foot { margin: auto -16px 0; padding: 10px 16px 12px; border-top: 1px solid var(--k-separator); display: flex; align-items: center; gap: 10px; }
+.pg.list .foot { margin: auto 0 0; padding: 8px 8px 4px; }
+.foot .txt { flex: 1; min-width: 0; color: var(--k-disabledTextColor); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.foot .txt b { font-weight: 400; color: var(--k-textColor); }
+
+/* -- status line (from B, compacted) -- */
+.status { display: grid; grid-template-columns: 22px minmax(0,1fr) auto; column-gap: 10px; align-items: center; padding: 6px 8px 4px; }
+.status .h { font-weight: 600; font-size: var(--fs-h2); line-height: 1.25; }
+
+/* -- device rows (from A: ExpandableListItem) -- */
+.xi { --rowbg: var(--k-backgroundColor); display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; column-gap: 10px; align-items: center; padding: 7px 8px; border-radius: var(--k-cornerRadius); background: var(--rowbg); }
+.xi.current { --rowbg: color-mix(in srgb, var(--k-highlightColor) 10%, var(--k-backgroundColor)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k-highlightColor) 50%, transparent); }
+.xi .ico { width: 32px; height: 32px; }
+.xi .bdg { right: -6px; bottom: -5px; width: 18px; height: 18px; }
+.xi .ttl { min-width: 0; }
+.xi .ttl > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xi .sub { color: var(--k-disabledTextColor); }
+.xi .right { display: flex; align-items: center; gap: 4px; }
+.xi .exp { grid-column: 2 / span 2; padding: 8px 0 2px; display: flex; flex-direction: column; gap: 8px; }
+
+/* -- per-mode table inside a device (from C) -- */
+.mt { border: 1px solid var(--k-separator); border-radius: var(--k-cornerRadius); background: var(--k-backgroundColor); }
+.mt .m { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto 32px; column-gap: 10px; align-items: center; padding: 3px 4px 3px 10px; min-height: 40px; }
+.mt .m + .m { border-top: 1px solid var(--k-separator); }
+.mt .r { display: flex; align-items: center; gap: 5px; color: var(--k-disabledTextColor); white-space: nowrap; }
+.nowmark { color: var(--k-highlightColor); display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; }
+.nowmark .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+/* -- tray icon sheet -- */
+.trayrow { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
+.tstate { display: flex; flex-direction: column; gap: 10px; width: 300px; }
+.panel { height: 44px; background: var(--k-backgroundColor); border: 1px solid color-mix(in srgb, var(--k-textColor) 13%, transparent); border-radius: 6px; display: flex; align-items: center; gap: 12px; padding: 0 12px; width: 300px; }
+.panel .clock { margin-left: auto; text-align: right; font-size: 12px; line-height: 1.2; }
+.panel .slot { width: 30px; height: 36px; display: grid; place-items: center; position: relative; }
+.panel .slot.mark::after { content: ""; position: absolute; left: 4px; right: 4px; top: -4px; height: 3px; border-radius: 2px; background: var(--k-highlightColor); }
+.zoom { display: flex; gap: 16px; align-items: center; background: var(--k-backgroundColor); border-radius: 6px; padding: 12px 16px; width: 300px; border: 1px solid color-mix(in srgb, var(--k-textColor) 13%, transparent); }
+.zoom svg { flex: none; }
+.tipbox { padding: 6px 10px; border-radius: 4px; background: var(--k-backgroundColor); border: 1px solid color-mix(in srgb, var(--k-textColor) 22%, transparent); width: fit-content; }
+.tipbox .s { color: var(--k-disabledTextColor); }
+.provenance { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 14px; color: #d6dade; }
+.provenance b { color: var(--k-textColor); font-weight: 600; }
+</style>
+</head>
+<body>
+<!--ICONS-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- Tray icon, 22px grid. Shipped as three SVGs using ColorScheme-Text / ColorScheme-NeutralText. -->
+  <g id="t-shield"><path d="M11 2.6l6.9 2.8v4.7c0 4.3-2.8 7.6-6.9 9.3-4.1-1.7-6.9-5-6.9-9.3V5.4z"/></g>
+  <g id="t-trident" stroke-width="1.25">
+    <path d="M11 7v8.2M9.7 8.4L11 6.9l1.3 1.5M11 12.9l-2.6-1.6v-1.4M11 11.8l2.6-1.5V9.1" fill="none"/>
+    <circle cx="8.4" cy="9.3" r=".95" fill="currentColor" stroke="none"/>
+    <rect x="12.85" y="7.6" width="1.5" height="1.5" fill="currentColor" stroke="none"/>
+    <circle cx="11" cy="15.4" r="1.15" fill="currentColor" stroke="none"/>
+  </g>
+  <mask id="m-active"><rect width="22" height="22" fill="#fff"/><use href="#t-trident" stroke="#000" style="color:#000"/></mask>
+  <mask id="m-badge"><rect width="22" height="22" fill="#fff"/><circle cx="17" cy="16.6" r="5.2" fill="#000"/></mask>
+  <symbol id="tray-idle" viewBox="0 0 22 22"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><use href="#t-shield"/><use href="#t-trident"/></g></symbol>
+  <symbol id="tray-active" viewBox="0 0 22 22"><g mask="url(#m-active)"><path d="M11 2.6l6.9 2.8v4.7c0 4.3-2.8 7.6-6.9 9.3-4.1-1.7-6.9-5-6.9-9.3V5.4z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></g></symbol>
+  <symbol id="tray-attn" viewBox="0 0 22 22"><g mask="url(#m-badge)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><use href="#t-shield"/><use href="#t-trident"/></g><circle cx="17" cy="16.6" r="3.9" fill="var(--k-neutralTextColor)"/></symbol>
+</defs></svg>
+
+<div class="sheet">
+  <header class="sheet-head">
+    <p class="kicker">USB Guard tray popup, final design (recommended)</p>
+    <h1>Final: ask first, then a native list</h1>
+    <p>The best parts of the four directions, combined into one popup. When something is waiting, the popup is a single question with answers that state their consequences (B). The rest of the time it is a Plasma-native device list (A). Each device expands into a table of the modes it has used (C). One line at the bottom shows the last thing that happened (D).</p>
+    <div class="provenance">
+      <span><b>From B</b>: question page, two-line answers, checkbox gate, result in place</span>
+      <span><b>From A</b>: ExpandableListItem rows, sections, “More choices” menu</span>
+      <span><b>From C</b>: per-mode table and “in use” marker, separate “every mode” choice</span>
+      <span><b>From D</b>: honest history line, “question closed because…” wording</span>
+    </div>
+    <nav><a href="index.html">All directions</a><a href="dir-a.html">A</a><a href="dir-b.html">B</a><a href="dir-c.html">C</a><a href="dir-d.html">D</a></nav>
+  </header>
+
+  <div class="grid">
+
+  <!-- (a) ATTENTION -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content"><div class="pg">
+        <div class="qhead">
+          <div class="ico">{{ic phone 48}}<span class="bdg neu">{{ic lock 14}}</span></div>
+          <div>
+            <p class="q">Allow Nimbus Phone to connect for file transfer?</p>
+            <p class="lede">It’s blocked until you choose. If allowed, this computer can open the phone’s files and photos.</p>
+            <p class="ctx"><span class="pos">{{ic check 16}}</span>USB tethering is already always allowed for this phone.</p>
+          </div>
+        </div>
+        <div class="opts">
+          <div class="opt primary focus"><div><div class="t">Always allow file transfer</div><div class="d">Nimbus Phone connects in this mode from now on</div></div><span class="key">Enter</span></div>
+          <div class="opt"><div><div class="t">Allow until unplugged</div><div class="d">Asks again the next time it’s plugged in</div></div></div>
+          <div class="opt"><div><div class="t">Keep blocked</div><div class="d">Nothing is saved, asks again next time</div></div></div>
+        </div>
+        <div class="more"><span class="btn flat" style="padding-left:6px">{{ic down 16}} More choices</span>
+          <span class="sec" style="margin-left:auto">Plugged in at 12:29, port 1-3</span></div>
+        <div class="foot">
+          <span class="pos">{{ic shield-check 22}}</span>
+          <span class="txt">Also connected: Wireless Receiver</span>
+          <span class="btn flat">Show all devices</span>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(a) Attention.</b> B’s question page, with C’s knowledge in one line: the phone’s other mode already has a rule. Enter takes the focused, most common answer. The rarer answers are under <i>More choices</i>. The footer says the rest of the system is fine.</figcaption>
+  </figure>
+
+  <!-- (b) MODE SWITCHED -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content"><div class="pg">
+        <div class="qhead">
+          <div class="ico">{{ic phone 48}}<span class="bdg pos">{{ic check 14}}</span></div>
+          <div>
+            <p class="q">Nimbus Phone is connected for USB tethering</p>
+            <p class="lede">You always allow this mode for this phone, so there’s nothing to decide.</p>
+          </div>
+        </div>
+        <div class="im" style="margin-top:16px">
+          <span class="hl">{{ic swap 22}}</span>
+          <div class="body"><p class="strong">Mode changed: File transfer → USB tethering</p>
+          <p>The file transfer question was closed. It will be asked again the next time the phone uses that mode.</p></div>
+        </div>
+        <div class="btnrow" style="margin-top:14px">
+          <span class="btn">Block now</span>
+          <span class="btn">Forget this mode</span>
+        </div>
+        <div class="foot">
+          <span class="pos">{{ic shield-check 22}}</span>
+          <span class="txt">Also connected: Wireless Receiver</span>
+          <span class="btn flat">Show all devices</span>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(b) Mode switched.</b> The question is replaced in place by its answer, never stacked. The heading becomes a statement and the badge turns green. D’s wording explains what happened to the old question. If the phone is unplugged, this page closes the same way, with “Nimbus Phone was unplugged”.</figcaption>
+  </figure>
+
+  <!-- (c) SUSPICIOUS -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content"><div class="pg">
+        <div class="qhead">
+          <div class="ico">{{ic drive 48}}<span class="bdg" style="color:var(--k-negativeTextColor)">{{ic warning 14}}</span></div>
+          <div>
+            <p class="q">USB Flash Disk says it’s also a keyboard</p>
+            <p class="lede">It reports storage and a keyboard. ID 1234:5678 on port 1-2.</p>
+          </div>
+        </div>
+        <div class="im error" style="margin-top:16px">
+          <span style="color:var(--k-negativeTextColor)">{{ic warning 22}}</span>
+          <div class="body"><p>Flash drives don’t type. A device that does can run commands here as if it were you. This is a common attack.</p></div>
+        </div>
+        <div class="opts" style="margin-top:12px">
+          <div class="opt primary focus"><div><div class="t">Keep blocked</div><div class="d">Asks again the next time it’s plugged in</div></div><span class="key">Enter</span></div>
+          <div class="opt"><div><div class="t">Always block this device</div><div class="d">It won’t be asked about again</div></div></div>
+        </div>
+        <div class="check" style="margin:14px 0 8px"><span class="box"></span><span>I know this device and trust it to type</span></div>
+        <div class="pair">
+          <div class="opt off"><div><div class="t">Allow until unplugged</div></div></div>
+          <div class="opt off"><div><div class="t">Always allow</div></div></div>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(c) Suspicious keyboard.</b> B’s checkbox gate won over C’s hold and D’s countdown. It can be read in a still image, works the same with mouse and keyboard, and has no timer, which matters for accessibility. The heading is a fact, not a yes/no question. The safe answers come first.</figcaption>
+  </figure>
+
+  <!-- (d) OVERVIEW -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content"><div class="pg list">
+        <div class="status">
+          <span class="pos">{{ic shield-check 22}}</span>
+          <div><span class="h">Nothing needs your decision</span></div>
+        </div>
+        <div class="lsh">Connected</div>
+        <div class="xi current">
+          <div class="ico">{{ic phone 32}}</div>
+          <div class="ttl"><div>Nimbus Phone</div><div class="sub">USB tethering mode, always allowed</div></div>
+          <div class="right"><span class="btn flat">Block now</span><span class="tb">{{ic up 22}}</span></div>
+          <div class="exp">
+            <div class="mt">
+              <div class="m">{{ic network 22}}<div class="ellip">USB tethering<span class="nowmark"><span class="dot"></span>in use</span></div><span class="r"><span class="pos">{{ic check 16}}</span>Always allowed</span><span class="tb">{{ic more 22}}</span></div>
+              <div class="m">{{ic folder 22}}<div class="ellip">File transfer (MTP)</div><span class="r">{{ic clock 16}}Asks each time</span><span class="tb hover focus">{{ic more 22}}</span></div>
+            </div>
+            <div><span class="btn flat" style="padding-left:6px">{{ic shield-check 16}} Always allow every mode…</span></div>
+          </div>
+        </div>
+        <div class="xi">
+          <div class="ico">{{ic receiver 32}}</div>
+          <div class="ttl"><div>Wireless Receiver</div><div class="sub">Mouse and keyboard, always allowed</div></div>
+          <div class="right"><span class="tb">{{ic down 22}}</span></div>
+        </div>
+        <div class="lsh" style="margin-top:2px">Not connected</div>
+        <div class="xi">
+          <div class="ico">{{ic mouse 32}}</div>
+          <div class="ttl"><div>Gaming Mouse</div><div class="sub">Mouse, always allowed</div></div>
+          <div class="right"><span class="btn flat">Forget</span><span class="tb">{{ic down 22}}</span></div>
+        </div>
+        <div class="xi">
+          <div class="ico">{{ic drive 32}}<span class="bdg" style="color:var(--k-negativeTextColor)">{{ic block 12}}</span></div>
+          <div class="ttl"><div>USB Flash Disk</div><div class="sub">Storage and keyboard, always blocked</div></div>
+          <div class="right"><span class="btn flat">Unblock</span><span class="tb">{{ic down 22}}</span></div>
+        </div>
+        <div class="foot">
+          <span class="sec">{{ic history 22}}</span>
+          <span class="txt"><span class="tnum">12:31</span>&nbsp; <b>Nimbus Phone</b> switched to USB tethering, allowed by your rule</span>
+          <span class="btn flat">Show activity</span>
+        </div>
+        <div class="menu" style="right:40px; top:200px; width:280px">
+          <div class="mi hover">{{ic check 22}}<div><div>Always allow this mode</div></div></div>
+          <div class="mi">{{ic block 22}}<div><div>Always block this mode</div></div></div>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(d) Overview.</b> A’s native rows. Each row’s default button is its one likely action: <i>Block now</i>, <i>Forget</i> or <i>Unblock</i>. Expanding the phone shows C’s mode table, here with an undecided mode’s menu open, so it can be set without plugging in. D’s activity line is at the bottom. Built-in devices are hidden behind the tray’s ≡ menu, like Disks &amp; Devices.</figcaption>
+  </figure>
+
+  <!-- (e) NARROW -->
+  <figure class="shot" style="--w:400px">
+    <div class="popup" style="--w:400px"><!--TRAYHEAD-->
+      <div class="content"><div class="pg" style="padding:8px 8px 0">
+        <div class="qhead" style="grid-template-columns:40px minmax(0,1fr);column-gap:12px">
+          <div class="ico" style="width:40px;height:40px">{{ic phone 40}}<span class="bdg neu">{{ic lock 14}}</span></div>
+          <div>
+            <p class="q" style="font-size:18px">Allow Nimbus Phone to connect for file transfer?</p>
+            <p class="lede">It’s blocked until you choose. If allowed, this computer can open the phone’s files and photos.</p>
+          </div>
+        </div>
+        <div class="opts" style="margin-top:14px">
+          <div class="opt primary focus"><div><div class="t">Always allow file transfer</div><div class="d">Connects in this mode from now on</div></div></div>
+          <div class="opt"><div><div class="t">Allow until unplugged</div><div class="d">Asks again next time</div></div></div>
+          <div class="opt"><div><div class="t">Keep blocked</div><div class="d">Nothing is saved</div></div></div>
+        </div>
+        <div class="more"><span class="btn flat" style="padding-left:6px">{{ic down 16}} More choices</span></div>
+        <div class="foot" style="margin:auto -8px 0;padding:8px">
+          <span class="pos">{{ic shield-check 22}}</span>
+          <span class="txt">1 other device connected</span>
+          <span class="btn flat">Show all</span>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(e) 400 px wide.</b> The question page is already a single column, so nothing reflows except the heading wrapping. In the list, the row’s default button folds into its expanded area.</figcaption>
+  </figure>
+
+  <!-- (e2) MORE CHOICES OPEN -->
+  <figure class="shot" style="--w:610px">
+    <div class="popup" style="--w:610px">
+      <div class="content" style="--h:432px"><div class="pg">
+        <div class="opts" style="margin-top:4px">
+          <div class="opt primary"><div><div class="t">Always allow file transfer</div><div class="d">Nimbus Phone connects in this mode from now on</div></div><span class="key">Enter</span></div>
+          <div class="opt"><div><div class="t">Allow until unplugged</div><div class="d">Asks again the next time it’s plugged in</div></div></div>
+          <div class="opt"><div><div class="t">Keep blocked</div><div class="d">Nothing is saved, asks again next time</div></div></div>
+        </div>
+        <div class="more"><span class="btn flat focus" style="padding-left:6px">{{ic up 16}} Fewer choices</span></div>
+        <div class="opts" style="margin-top:6px">
+          <div class="opt"><div><div class="t">Always block file transfer</div><div class="d">Stays blocked in this mode, no more questions</div></div></div>
+          <div class="opt"><div><div class="t">Always allow every mode of Nimbus Phone…</div><div class="d">Except keyboard and mouse. Asks for your password twice.</div></div></div>
+        </div>
+        <div class="btnrow" style="margin-top:10px"><span class="btn flat" style="padding-left:6px">{{ic info 16}} Show details</span><span class="btn flat">{{ic copy 16}} Copy rule text</span></div>
+      </div></div>
+    </div>
+    <figcaption><b>(e2) “More choices” expanded</b> (lower part of the page, cropped). The rarer answers use the same two-line buttons, so the grammar never changes. Details and the raw rule are copy actions and are never shown as a text block.</figcaption>
+  </figure>
+
+  <div class="band"><h2>The remaining states</h2>
+  <p>Questions replace each other in place, every message says what happened and what to do next, and colour always comes from a theme role.</p></div>
+
+  <!-- (b2) -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content"><div class="pg">
+        <div class="qhead">
+          <div class="ico">{{ic phone 48}}<span class="bdg neu">{{ic lock 14}}</span></div>
+          <div>
+            <p class="q">Allow Nimbus Phone to connect for photo transfer?</p>
+            <p class="lede">Photo transfer (PTP) is new for this phone. If allowed, this computer can import its photos.</p>
+          </div>
+        </div>
+        <div class="im" style="margin-top:14px">
+          <span class="hl">{{ic swap 22}}</span>
+          <div class="body"><p><span class="strong">Mode changed: File transfer → Photo transfer.</span> The previous question was replaced.</p></div>
+        </div>
+        <div class="opts" style="margin-top:12px">
+          <div class="opt primary focus"><div><div class="t">Always allow photo transfer</div><div class="d">Nimbus Phone connects in this mode from now on</div></div><span class="key">Enter</span></div>
+          <div class="opt"><div><div class="t">Allow until unplugged</div><div class="d">Asks again the next time it’s plugged in</div></div></div>
+          <div class="opt"><div><div class="t">Keep blocked</div><div class="d">Nothing is saved, asks again next time</div></div></div>
+        </div>
+        <div class="foot">
+          <span class="pos">{{ic shield-check 22}}</span>
+          <span class="txt">Also connected: Wireless Receiver</span>
+          <span class="btn flat">Show all devices</span>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(b2) Mode switched to a mode with no rule yet.</b> Same page, same place. The heading, the answers and the primary label are rewritten for the new mode, and a one-line message says the old question was replaced. Focus moves to the new primary answer.</figcaption>
+  </figure>
+
+  <!-- (f) EMPTY -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content"><div class="pg list">
+        <div class="status" style="grid-template-columns:22px minmax(0,1fr);align-items:start;padding-top:8px">
+          <span>{{ic shield 22}}</span>
+          <div><div class="h">No USB devices connected</div>
+          <p class="lede" style="margin-top:2px">Anything you plug in shows up here, blocked until you decide.</p>
+          <div class="btnrow" style="margin-top:10px"><span class="btn">Show built-in devices (2)</span></div></div>
+        </div>
+        <div class="lsh" style="margin-top:12px">Not connected</div>
+        <div class="xi">
+          <div class="ico">{{ic phone 32}}</div>
+          <div class="ttl"><div>Nimbus Phone</div><div class="sub">USB tethering always allowed, file transfer asks</div></div>
+          <div class="right"><span class="tb">{{ic down 22}}</span></div>
+        </div>
+        <div class="xi">
+          <div class="ico">{{ic mouse 32}}</div>
+          <div class="ttl"><div>Gaming Mouse</div><div class="sub">Mouse, always allowed</div></div>
+          <div class="right"><span class="btn flat">Forget</span><span class="tb">{{ic down 22}}</span></div>
+        </div>
+        <div class="xi">
+          <div class="ico">{{ic drive 32}}<span class="bdg" style="color:var(--k-negativeTextColor)">{{ic block 12}}</span></div>
+          <div class="ttl"><div>USB Flash Disk</div><div class="sub">Storage and keyboard, always blocked</div></div>
+          <div class="right"><span class="btn flat">Unblock</span><span class="tb">{{ic down 22}}</span></div>
+        </div>
+        <div class="foot">
+          <span class="sec">{{ic history 22}}</span>
+          <span class="txt"><span class="tnum">12:40</span>&nbsp; <b>Wireless Receiver</b> was unplugged</span>
+          <span class="btn flat">Show activity</span>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(f) Empty.</b> Only built-in hardware is attached, and it stays hidden. The heading says what belongs here, the next line says what will happen, and the one button reveals what is hidden. Remembered devices stay manageable. The tray icon is idle and sits in the overflow.</figcaption>
+  </figure>
+
+  <!-- (g) DAEMON DOWN -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content"><div class="pg">
+        <div class="qhead">
+          <div class="ico" style="color:var(--k-negativeTextColor)">{{ic warning 48}}</div>
+          <div>
+            <p class="q">USBGuard isn’t running</p>
+            <p class="lede">New USB devices aren’t being checked, and nothing here can be changed until the service starts.</p>
+            <div class="btnrow" style="margin-top:14px"><span class="btn primary focus">Start USBGuard</span><span class="btn">{{ic copy 16}} Copy error details</span></div>
+            <p class="sec" style="margin:12px 0 0">Starting it asks for your password. Your rules are kept and apply again once it’s running.</p>
+          </div>
+        </div>
+        <div class="foot">
+          <span class="sec">{{ic info 22}}</span>
+          <span class="txt">The device list comes back when the service is running.</span>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(g) USBGuard not running.</b> It says what happened and what that means for safety, then offers one recovery action. The D-Bus error goes to the clipboard, not into the popup. If the user isn’t allowed to talk to the daemon, the same layout reads “USB Guard can’t reach USBGuard” and offers only <i>Copy error details</i>.</figcaption>
+  </figure>
+
+  <!-- (h) BUSY -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content"><div class="pg">
+        <div class="qhead">
+          <div class="ico">{{ic phone 48}}<span class="bdg neu">{{ic lock 14}}</span></div>
+          <div>
+            <p class="q">Allow Nimbus Phone to connect for file transfer?</p>
+            <p class="lede">It’s blocked until you choose. If allowed, this computer can open the phone’s files and photos.</p>
+          </div>
+        </div>
+        <div class="opts dim">
+          <div class="opt primary busy" aria-busy="true"><span class="spin l"></span><div><div class="t">Waiting for your password…</div><div class="d">Enter it in the dialog that opened. Cancel there to go back.</div></div></div>
+          <div class="opt"><div><div class="t">Allow until unplugged</div><div class="d">Asks again the next time it’s plugged in</div></div></div>
+          <div class="opt"><div><div class="t">Keep blocked</div><div class="d">Nothing is saved, asks again next time</div></div></div>
+        </div>
+        <div class="more dim"><span class="btn flat" style="padding-left:6px">{{ic down 16}} More choices</span></div>
+        <div class="foot">
+          <span class="pos">{{ic shield-check 22}}</span>
+          <span class="txt">Also connected: Wireless Receiver</span>
+          <span class="btn flat">Show all devices</span>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(h) Waiting for the password.</b> The pressed answer becomes its own progress state: a spinner after 100 ms, and a label that says where to look. The other answers are disabled, so nothing can be sent twice. For “every mode”, the label reads “Waiting for password 1 of 2…”.</figcaption>
+  </figure>
+
+  <!-- (i) SUCCESS -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content"><div class="pg">
+        <div class="qhead">
+          <div class="ico">{{ic phone 48}}<span class="bdg pos">{{ic check 14}}</span></div>
+          <div>
+            <p class="q">Nimbus Phone is connected for file transfer</p>
+            <p class="lede">Always allowed from now on. Other new modes are still asked about.</p>
+            <div class="btnrow" style="margin-top:14px"><span class="btn focus">{{ic undo 16}} Undo</span></div>
+            <div class="sec" style="margin:22px 0 6px">Modes this phone has used</div>
+            <div class="mt">
+              <div class="m">{{ic folder 22}}<div class="ellip">File transfer (MTP)<span class="nowmark"><span class="dot"></span>in use</span></div><span class="r"><span class="pos">{{ic check 16}}</span>Always allowed, just now</span><span class="tb">{{ic more 22}}</span></div>
+              <div class="m">{{ic network 22}}<div class="ellip">USB tethering</div><span class="r"><span class="pos">{{ic check 16}}</span>Always allowed</span><span class="tb">{{ic more 22}}</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="foot">
+          <span class="pos">{{ic shield-check 22}}</span>
+          <span class="txt">Also connected: Wireless Receiver</span>
+          <span class="btn flat">Show all devices</span>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(i) Success.</b> The question turns into a statement in the same place, and the badge turns green. <i>Undo</i> removes the new rule, which needs one more password prompt. The tray icon returns to normal immediately. The popup stays open until you click away, as Disks &amp; Devices does.</figcaption>
+  </figure>
+
+  <!-- (j) CANCELLED -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content"><div class="pg">
+        <div class="qhead">
+          <div class="ico">{{ic phone 48}}<span class="bdg neu">{{ic lock 14}}</span></div>
+          <div>
+            <p class="q">Allow Nimbus Phone to connect for file transfer?</p>
+            <p class="lede">It’s blocked until you choose. If allowed, this computer can open the phone’s files and photos.</p>
+          </div>
+        </div>
+        <div class="im" style="margin-top:14px">
+          <span class="hl">{{ic info 22}}</span>
+          <div class="body"><p>Password dialog closed. Nothing was changed.</p></div>
+        </div>
+        <div class="opts" style="margin-top:12px">
+          <div class="opt primary focus"><div><div class="t">Always allow file transfer</div><div class="d">Nimbus Phone connects in this mode from now on</div></div><span class="key">Enter</span></div>
+          <div class="opt"><div><div class="t">Allow until unplugged</div><div class="d">Asks again the next time it’s plugged in</div></div></div>
+          <div class="opt"><div><div class="t">Keep blocked</div><div class="d">Nothing is saved, asks again next time</div></div></div>
+        </div>
+        <div class="foot">
+          <span class="pos">{{ic shield-check 22}}</span>
+          <span class="txt">Also connected: Wireless Receiver</span>
+          <span class="btn flat">Show all devices</span>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(j) Password cancelled.</b> This happens often, so it gets a calm blue note rather than an error. The answers come back, and focus returns to the one that was pressed, so Enter simply tries again.</figcaption>
+  </figure>
+
+  <!-- (k) FAILURE -->
+  <figure class="shot">
+    <div class="popup"><!--TRAYHEAD-->
+      <div class="content"><div class="pg">
+        <div class="qhead">
+          <div class="ico">{{ic phone 48}}<span class="bdg neu">{{ic lock 14}}</span></div>
+          <div>
+            <p class="q">Allow Nimbus Phone to connect for file transfer?</p>
+            <p class="lede">It’s blocked until you choose. If allowed, this computer can open the phone’s files and photos.</p>
+          </div>
+        </div>
+        <div class="im error" style="margin-top:14px">
+          <span style="color:var(--k-negativeTextColor)">{{ic warning 22}}</span>
+          <div class="body"><p>Couldn’t save the rule. Nimbus Phone is still blocked.</p></div>
+          <div class="acts"><span class="btn focus">Try again</span><span class="btn">{{ic copy 16}} Copy error details</span></div>
+        </div>
+        <div class="opts" style="margin-top:12px">
+          <div class="opt primary"><div><div class="t">Always allow file transfer</div><div class="d">Nimbus Phone connects in this mode from now on</div></div><span class="key">Enter</span></div>
+          <div class="opt"><div><div class="t">Allow until unplugged</div><div class="d">Asks again the next time it’s plugged in</div></div></div>
+          <div class="opt"><div><div class="t">Keep blocked</div><div class="d">Nothing is saved, asks again next time</div></div></div>
+        </div>
+        <div class="foot">
+          <span class="pos">{{ic shield-check 22}}</span>
+          <span class="txt">Also connected: Wireless Receiver</span>
+          <span class="btn flat">Show all devices</span>
+        </div>
+      </div></div>
+    </div>
+    <figcaption><b>(k) Failure.</b> Two short sentences: what happened, and what it means. <i>Try again</i> is focused and repeats the last answer. The daemon’s message is copied, not shown. The answers stay usable, so a different choice is one click away.</figcaption>
+  </figure>
+
+  <div class="band" style="margin-top:8px"><h2>Tray icon, three states at 22 px</h2>
+  <p>A custom symbolic glyph, a shield with the USB trident, in the same 1.5 px stroke as the rest of the icon set. Real size is in the panel strips, 4× in the boxes below them.</p></div>
+  <div class="trayrow">
+    <div class="tstate">
+      <div class="panel"><span class="slot"><svg width="22" height="22"><use href="#tray-idle"/></svg></span><span class="sec">in overflow</span><span class="clock tnum">12:41<br><span class="sec">25.11.2026</span></span></div>
+      <div class="zoom"><svg width="88" height="88" viewBox="0 0 22 22"><use href="#tray-idle"/></svg><div><b>Idle</b><br><span class="sec">Nothing plugged in. Passive status: hidden in the overflow.</span></div></div>
+      <div class="tipbox"><div>USB Guard</div><div class="s">No USB devices connected</div></div>
+    </div>
+    <div class="tstate">
+      <div class="panel"><span class="slot"><svg width="22" height="22"><use href="#tray-active"/></svg></span><span class="clock tnum">12:41<br><span class="sec">25.11.2026</span></span></div>
+      <div class="zoom"><svg width="88" height="88" viewBox="0 0 22 22"><use href="#tray-active"/></svg><div><b>Active</b><br><span class="sec">Devices connected, all decided. A filled shield, still one colour.</span></div></div>
+      <div class="tipbox"><div>USB Guard</div><div class="s">2 devices connected, all allowed</div></div>
+    </div>
+    <div class="tstate">
+      <div class="panel"><span class="slot mark"><svg width="22" height="22"><use href="#tray-attn"/></svg></span><span class="clock tnum">12:41<br><span class="sec">25.11.2026</span></span></div>
+      <div class="zoom"><svg width="88" height="88" viewBox="0 0 22 22"><use href="#tray-attn"/></svg><div><b>Attention</b><br><span class="sec">A device is waiting. NeedsAttention status and a neutral-colour badge. The popup opens by itself.</span></div></div>
+      <div class="tipbox"><div>USB Guard</div><div class="s">Nimbus Phone is waiting for your decision</div></div>
+    </div>
+  </div>
+
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26">
+  <!-- status badge "danger": ColorScheme-NegativeText disc, glyph "warning" cut out in ColorScheme-Background -->
+  <style type="text/css" id="current-color-scheme">.ColorScheme-Background { color:#eff0f1; } .ColorScheme-NegativeText { color:#da4453; }</style>
+  <circle class="ColorScheme-Background" cx="13" cy="13" r="13" fill="currentColor"/>
+  <circle class="ColorScheme-NegativeText" cx="13" cy="13" r="11" fill="currentColor"/>
+  <g class="ColorScheme-Background" transform="translate(6 6) scale(0.583333)" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10.6 4.3a1.6 1.6 0 0 1 2.8 0l7.5 13.4a1.6 1.6 0 0 1-1.4 2.3H4.5a1.6 1.6 0 0 1-1.4-2.3z"/><path d="M12 9.5v4M12 16.75h.01"/>
+  </g>
+</svg>

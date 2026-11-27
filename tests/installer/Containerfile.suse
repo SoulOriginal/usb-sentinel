@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Test image for install.sh: openSUSE Tumbleweed with systemd as init, sudo and
+# a non-root user with passwordless sudo. Everything else is the installer's job.
+# keep-packages lets run.sh keep downloaded packages in a podman volume (speed only).
+# udev is part of every desktop but not of this image (install.sh installs a
+# udev rule; tests/udev runs udevadm test here).
+FROM registry.opensuse.org/opensuse/tumbleweed:latest AS base
+RUN zypper --non-interactive modifyrepo --all --keep-packages \
+    && zypper --non-interactive install --no-recommends systemd udev sudo shadow \
+    && useradd -m -u 1000 -s /bin/bash tester \
+    && printf 'tester ALL=(ALL) NOPASSWD: ALL\n' > /etc/sudoers.d/tester \
+    && chmod 0440 /etc/sudoers.d/tester
+STOPSIGNAL SIGRTMIN+3
+CMD ["/usr/lib/systemd/systemd"]

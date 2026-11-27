@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "seq": 42,
+  "usbguard": "up",
+  "prompts": [],
+  "devices": [
+    {
+      "key": "1a2b%00NP7EXAMPLE001",
+      "name": "Nimbus Phone",
+      "vendorId": "1a2b",
+      "serial": "NP7EXAMPLE001",
+      "icon": "phone",
+      "builtin": false,
+      "connected": {
+        "id": 28,
+        "productId": "0002",
+        "port": "1-3",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 9
+        },
+        "modeRef": "1a2b:0002:Ef56Gh78",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "none",
+          "reasons": []
+        },
+        "busy": false,
+        "canAllowDevice": true
+      },
+      "modes": [
+        {
+          "ref": "1a2b:0002:Ef56Gh78",
+          "label": "USB tethering",
+          "icon": "network",
+          "productId": "0002",
+          "decision": "always-allowed",
+          "ruleId": 9,
+          "inUse": true,
+          "canSetRule": false
+        },
+        {
+          "ref": "1a2b:0001:Ab12Cd34",
+          "label": "File transfer (MTP/PTP)",
+          "icon": "folder",
+          "productId": "0001",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": false,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "3c4d%00WR5EXAMPLE001",
+      "name": "Wireless Receiver",
+      "vendorId": "3c4d",
+      "serial": "WR5EXAMPLE001",
+      "icon": "receiver",
+      "builtin": false,
+      "connected": {
+        "id": 12,
+        "productId": "0101",
+        "port": "1-1",
+        "state": "allowed",
+        "governedBy": {
+          "kind": "mode",
+          "ruleId": 11
+        },
+        "modeRef": "3c4d:0101:Mn34Op56",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false
+      },
+      "modes": [
+        {
+          "ref": "3c4d:0101:Mn34Op56",
+          "label": "Mouse and keyboard",
+          "icon": "mouse",
+          "productId": "0101",
+          "decision": "always-allowed",
+          "ruleId": 11,
+          "inUse": true,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "3c4d%00GM3EXAMPLE001",
+      "name": "Gaming Mouse",
+      "vendorId": "3c4d",
+      "serial": "GM3EXAMPLE001",
+      "icon": "mouse",
+      "builtin": false,
+      "connected": null,
+      "modes": [
+        {
+          "ref": "3c4d:0102:Qr78St90",
+          "label": "Mouse",
+          "icon": "mouse",
+          "productId": "0102",
+          "decision": "always-allowed",
+          "ruleId": 12,
+          "inUse": false,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    },
+    {
+      "key": "1234%00FD1EXAMPLE001",
+      "name": "USB Flash Disk",
+      "vendorId": "1234",
+      "serial": "FD1EXAMPLE001",
+      "icon": "storage",
+      "builtin": false,
+      "connected": null,
+      "modes": [
+        {
+          "ref": "1234:5678:Uv12Wx34",
+          "label": "Storage and keyboard",
+          "icon": "storage",
+          "productId": "5678",
+          "decision": "always-blocked",
+          "ruleId": 14,
+          "inUse": false,
+          "canSetRule": false
+        }
+      ],
+      "deviceRule": {
+        "id": 14,
+        "target": "block"
+      },
+      "customRules": []
+    }
+  ],
+  "activity": [
+    {
+      "at": 1764061200,
+      "key": "1a2b%00NP7EXAMPLE001",
+      "kind": "mode-switched",
+      "text": "Nimbus Phone switched to USB tethering, allowed by your rule"
+    }
+  ],
+  "results": [],
+  "busy": null,
+  "outcomes": []
+}

@@ -1,0 +1,183 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# isolated-session - run a command on a private D-Bus session bus that can
+# start nothing, with a scratch home and runtime directory, so that nothing it
+# does reaches your desktop session: for running the widget, the preview or a
+# test file by hand (README.md, Development). The make targets don't need
+# it (they use NO_BUS, a bus address that leads nowhere).
+#
+# Usage: tools/isolated-session [--no-display] [--] COMMAND [ARG...]
+#   --no-display   don't pass the display (DISPLAY, WAYLAND_DISPLAY, XAUTHORITY)
+#
+# What COMMAND gets:
+# - DBUS_SESSION_BUS_ADDRESS: a dbus-daemon of its own, from a config written
+#   here without <servicedir>, <standard_session_servicedirs/> or <include>,
+#   so no service can be activated on it (the script refuses to start a bus
+#   from a config with any of them, and checks that ListActivatableNames is
+#   org.freedesktop.DBus alone before COMMAND runs). The system bus address
+#   leads nowhere.
+# - XDG_RUNTIME_DIR, HOME, XDG_CONFIG_HOME, XDG_DATA_HOME, XDG_CACHE_HOME,
+#   XDG_STATE_HOME and TMPDIR: empty directories under one fresh temp dir.
+# - from your environment only PATH, the locale, TERM, COLORTERM, TZ, USER,
+#   LOGNAME, SHELL, XDG_DATA_DIRS, XDG_CONFIG_DIRS, XDG_CURRENT_DESKTOP and the
+#   QT_*, QML_*, QML2_* and QSG_* settings, plus the display unless
+#   --no-display (WAYLAND_DISPLAY as an absolute path: it is relative to your
+#   real XDG_RUNTIME_DIR). Nothing else: no SESSION_MANAGER, no agent
+#   sockets. Add variables with env: tools/isolated-session env A=1 COMMAND.
+# On every exit (COMMAND ends, an error, Ctrl-C, TERM, HUP) the bus is stopped
+# and the temp dir removed. The exit status is COMMAND's (128+n for a signal).
+#
+# Needs dbus-daemon and busctl (systemd).
+set -euo pipefail
+
+usage() {
+    sed -n '/^# Usage:/,/^#   --no-display/p' "$0" | sed 's/^# \{0,1\}//'
+}
+
+display=1
+while (($#)); do
+    case $1 in
+    --no-display) display=0; shift ;;
+    -h | --help) usage; exit 0 ;;
+    --) shift; break ;;
+    -*)
+        echo "isolated-session: unknown option: $1" >&2
+        usage >&2
+        exit 2
+        ;;
+    *) break ;;
+    esac
+done
+if (($# == 0)); then
+    usage >&2
+    exit 2
+fi
+for tool in dbus-daemon busctl; do
+    command -v "$tool" >/dev/null || {
+        echo "isolated-session: $tool is required" >&2
+        exit 1
+    }
+done
+
+scratch="" bus_pid="" child=""
+
+# shellcheck disable=SC2329 # run by cleanup, from the traps
+stop_bus() {
+    [[ -n $bus_pid ]] || return 0
+    kill "$bus_pid" 2>/dev/null || true
+    local i
+    for ((i = 0; i < 50; i++)); do
+        kill -0 "$bus_pid" 2>/dev/null || break
+        sleep 0.1
+    done
+    kill -KILL "$bus_pid" 2>/dev/null || true
+    bus_pid=""
+}
+
+# shellcheck disable=SC2329 # run by the traps
+cleanup() {
+    stop_bus
+    if [[ -n $scratch && -d $scratch ]]; then
+        chmod -R u+w -- "$scratch" 2>/dev/null || true # read-only trees (Go's module cache)
+        rm -rf -- "$scratch"
+    fi
+    scratch=""
+}
+trap cleanup EXIT
+# shellcheck disable=SC2329 # run by the traps
+on_signal() { # NAME NUMBER: pass it on to COMMAND, or end here
+    if [[ -n $child ]]; then
+        kill -s "$1" "$child" 2>/dev/null || true
+    else
+        exit $((128 + $2))
+    fi
+}
+trap 'on_signal INT 2' INT
+trap 'on_signal TERM 15' TERM
+trap 'on_signal HUP 1' HUP
+
+base=${TMPDIR:-/tmp}
+# unix socket paths are capped near 108 bytes
+((${#base} <= 60)) || base=/tmp
+scratch=$(mktemp -d "$base/isolated-session.XXXXXX")
+mkdir -m 0700 "$scratch/runtime"
+mkdir -p "$scratch/home" "$scratch/config" "$scratch/data" "$scratch/cache" "$scratch/state" "$scratch/tmp"
+
+conf=$scratch/bus.conf
+cat >"$conf" <<EOF
+<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+<!-- tools/isolated-session: a session bus with no service directories -->
+<busconfig>
+  <type>session</type>
+  <listen>unix:path=$scratch/runtime/bus</listen>
+  <auth>EXTERNAL</auth>
+  <policy context="default">
+    <allow send_destination="*" eavesdrop="true"/>
+    <allow eavesdrop="true"/>
+    <allow own="*"/>
+  </policy>
+</busconfig>
+EOF
+# The whole point: nothing on this bus may be started on demand.
+if grep -nE '<(servicedir|standard_session_servicedirs|servicehelper|include|includedir)[[:space:]/>]' "$conf" >&2; then
+    echo "isolated-session: refusing to start a bus: its config names service directories or includes another config" >&2
+    exit 1
+fi
+
+# The bus itself sees only the scratch directories too.
+scratch_env=(HOME="$scratch/home" XDG_RUNTIME_DIR="$scratch/runtime" XDG_CONFIG_HOME="$scratch/config"
+    XDG_DATA_HOME="$scratch/data" XDG_CACHE_HOME="$scratch/cache" XDG_STATE_HOME="$scratch/state"
+    TMPDIR="$scratch/tmp")
+{ read -r address && read -r bus_pid; } < <(env -i PATH="$PATH" "${scratch_env[@]}" \
+    dbus-daemon --config-file="$conf" --fork --print-address=1 --print-pid=1)
+if [[ -z ${address:-} || ! $bus_pid =~ ^[0-9]+$ ]]; then
+    echo "isolated-session: dbus-daemon did not start" >&2
+    bus_pid=""
+    exit 1
+fi
+names=$(env -i PATH="$PATH" busctl --address="$address" call org.freedesktop.DBus /org/freedesktop/DBus \
+    org.freedesktop.DBus ListActivatableNames) || names=""
+if [[ $names != 'as 1 "org.freedesktop.DBus"' ]]; then
+    echo "isolated-session: refusing to run: the bus can start services (ListActivatableNames: ${names:-no answer})" >&2
+    exit 1
+fi
+
+run_env=("${scratch_env[@]}" DBUS_SESSION_BUS_ADDRESS="$address"
+    DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent/isolated-session-system-bus)
+while IFS= read -r name; do
+    case $name in
+    PATH | LANG | LANGUAGE | LC_* | TERM | COLORTERM | TZ | USER | LOGNAME | SHELL | XDG_DATA_DIRS | XDG_CONFIG_DIRS | \
+        XDG_CURRENT_DESKTOP | QT_* | QML_* | QML2_* | QSG_*)
+        run_env+=("$name=${!name}")
+        ;;
+    esac
+done < <(compgen -e)
+if ((display)); then
+    [[ -z ${DISPLAY:-} ]] || run_env+=(DISPLAY="$DISPLAY")
+    [[ -z ${XAUTHORITY:-} ]] || run_env+=(XAUTHORITY="$XAUTHORITY")
+    if [[ -n ${WAYLAND_DISPLAY:-} ]]; then
+        if [[ $WAYLAND_DISPLAY == /* ]]; then
+            run_env+=(WAYLAND_DISPLAY="$WAYLAND_DISPLAY")
+        elif [[ -n ${XDG_RUNTIME_DIR:-} ]]; then
+            run_env+=(WAYLAND_DISPLAY="$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY")
+        fi
+    fi
+fi
+
+# COMMAND runs as a child (so that the bus and the temp dir go when it ends,
+# and a TERM to this script reaches it), with Ctrl-C and Ctrl-\ as in the
+# foreground.
+(
+    trap - INT QUIT TERM HUP
+    exec env -i "${run_env[@]}" "$@"
+) <&0 &
+child=$!
+status=0
+while :; do
+    if wait "$child"; then status=0; else status=$?; fi
+    kill -0 "$child" 2>/dev/null || break
+done
+child=""
+exit "$status"

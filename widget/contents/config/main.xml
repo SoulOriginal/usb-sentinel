@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <!-- the values and defaults are model.js's (ANSWER_*, NOTICES_*,
+       DEFAULT_ANSWER, CONNECTED_NOTICES, PULSE_SECONDS); tst_model.qml
+       checks the defaults -->
+  <group name="General">
+    <entry name="showBuiltin" type="Bool">
+      <label>Show built-in devices</label>
+      <default>false</default>
+    </entry>
+    <!-- the allow answer a question offers first and focuses; Keep blocked is
+         never a value, and a device that can type starts on it regardless -->
+    <entry name="defaultAnswer" type="String">
+      <label>Default answer for a new device or mode</label>
+      <default>allow-once</default>
+    </entry>
+    <!-- "kde": KDE's "USB Device Detected" notice; "unknown": KDE's off, and
+         usb-sentinel's short notice for an allowed device it hasn't seen;
+         "never": no notice -->
+    <entry name="connectedNotices" type="String">
+      <label>Device connected notices</label>
+      <default>unknown</default>
+    </entry>
+    <!-- how long the tray icon pulses for a new question (Plasma pulses an
+         applet's icon while it needs attention); 0 never pulses -->
+    <entry name="attentionSeconds" type="Int">
+      <label>When a device waits, pulse the tray icon for this many seconds</label>
+      <default>3</default>
+      <min>0</min>
+      <max>60</max>
+    </entry>
+  </group>
+</kcfg>

@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Test image for install.sh: Fedora with systemd as init, sudo and a non-root
+# user with passwordless sudo. Everything else is the installer's job.
+# keepcache lets run.sh keep downloaded packages in a podman volume (speed only).
+FROM registry.fedoraproject.org/fedora:latest AS base
+RUN printf 'keepcache=True\n' >> /etc/dnf/dnf.conf \
+    && dnf install -y systemd sudo \
+    && useradd -m -u 1000 -s /bin/bash tester \
+    && printf 'tester ALL=(ALL) NOPASSWD: ALL\n' > /etc/sudoers.d/tester \
+    && chmod 0440 /etc/sudoers.d/tester
+STOPSIGNAL SIGRTMIN+3
+CMD ["/usr/lib/systemd/systemd"]

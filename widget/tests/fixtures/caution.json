@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "seq": 42,
+  "usbguard": "up",
+  "prompts": [
+    {
+      "key": "3c4d%00WR5EXAMPLE001",
+      "deviceId": 33,
+      "kind": "question",
+      "origin": "insert",
+      "previousMode": null,
+      "attentionSeq": 5
+    }
+  ],
+  "devices": [
+    {
+      "key": "3c4d%00WR5EXAMPLE001",
+      "name": "Wireless Receiver",
+      "vendorId": "3c4d",
+      "serial": "WR5EXAMPLE001",
+      "icon": "receiver",
+      "builtin": false,
+      "connected": {
+        "id": 33,
+        "productId": "0101",
+        "port": "1-4",
+        "state": "blocked",
+        "governedBy": {
+          "kind": "implicit",
+          "ruleId": 0
+        },
+        "modeRef": "3c4d:0101:Mn34Op56",
+        "connectedAt": 1764061140,
+        "previousMode": null,
+        "risk": {
+          "level": "caution",
+          "reasons": [
+            "keyboard"
+          ]
+        },
+        "busy": false,
+        "canAllowDevice": false
+      },
+      "modes": [
+        {
+          "ref": "3c4d:0101:Mn34Op56",
+          "label": "Mouse and keyboard",
+          "icon": "mouse",
+          "productId": "0101",
+          "decision": "asks",
+          "ruleId": 0,
+          "inUse": true,
+          "canSetRule": true
+        }
+      ],
+      "deviceRule": null,
+      "customRules": []
+    }
+  ],
+  "activity": [
+    {
+      "at": 1764061140,
+      "key": "3c4d%00WR5EXAMPLE001",
+      "kind": "connected",
+      "text": "Wireless Receiver connected, blocked"
+    }
+  ],
+  "results": [],
+  "busy": null,
+  "outcomes": []
+}

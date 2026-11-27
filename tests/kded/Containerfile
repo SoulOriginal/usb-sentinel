@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Image for tests/kded/run.sh (make kded-it): Arch Linux with the real kded
+# and plasma-workspace (its devicenotifications module), a D-Bus daemon,
+# qmltestrunner for the widget's live test, the packages install.sh would
+# install (so a run needs no network), sudo and a non-root user "tester".
+# systemd is PID 1 for install.sh; kded runs on a private bus of the test's
+# own, never through a login session.
+#
+# SNAPSHOT pins the Arch Linux Archive date (YYYY/MM/DD) the packages come
+# from; the default has kded 6.30.0 and plasma-workspace 6.7.5, the versions
+# the bug was seen with. SNAPSHOT=current uses today's mirrors.
+FROM docker.io/archlinux/archlinux:latest
+ARG SNAPSHOT=2026/10/01
+RUN if [ "$SNAPSHOT" != current ]; then \
+        printf 'Server = https://archive.archlinux.org/repos/%s/$repo/os/$arch\n' "$SNAPSHOT" >/etc/pacman.d/mirrorlist; \
+    fi \
+    && pacman -Syyuu --noconfirm --needed systemd sudo dbus kded plasma-workspace qt6-declarative \
+        usbguard polkit polkit-kde-agent \
+    && useradd -m -u 1000 -s /bin/bash tester \
+    && printf 'tester ALL=(ALL) NOPASSWD: ALL\n' > /etc/sudoers.d/tester \
+    && chmod 0440 /etc/sudoers.d/tester
+STOPSIGNAL SIGRTMIN+3
+CMD ["/usr/lib/systemd/systemd"]

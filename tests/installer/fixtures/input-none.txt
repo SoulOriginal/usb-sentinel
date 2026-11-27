@@ -1,0 +1,31 @@
+I: Bus=0019 Vendor=0000 Product=0001 Version=0000
+N: Name="Power Button"
+P: Phys=LNXPWRBN/button/input0
+S: Sysfs=/devices/LNXSYSTM:00/LNXPWRBN:00/input/input0
+U: Uniq=
+H: Handlers=kbd event0
+B: PROP=0
+B: EV=3
+B: KEY=10000000000000 0
+
+I: Bus=0003 Vendor=3c4d Product=0001 Version=0111
+N: Name="Example Keyboard"
+P: Phys=usb-0000:00:14.0-2/input0
+S: Sysfs=/devices/pci0000:00/0000:00:14.0/usb1/1-2/1-2:1.0/0003:3C4D:0001.0001/input/input1
+U: Uniq=
+H: Handlers=sysrq kbd leds event1
+B: PROP=0
+B: EV=120013
+B: KEY=1000000000007 ff9f207ac14057ff febeffdfffefffff fffffffffffffffe
+B: MSC=10
+B: LED=1f
+
+I: Bus=0006 Vendor=1234 Product=5678 Version=0001
+N: Name="Example Virtual Keyboard"
+P: Phys=
+S: Sysfs=/devices/virtual/input/input2
+U: Uniq=
+H: Handlers=sysrq kbd event2
+B: PROP=0
+B: EV=3
+B: KEY=1000000000007 ff9f207ac14057ff febeffdfffefffff fffffffffffffffe

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Image for tests/udev only: the rule and the boot unit against an older
+# systemd and udev (249) than the tests/installer images have. udev and
+# systemd (for systemd-analyze), nothing else.
+FROM docker.io/library/ubuntu:22.04
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends udev systemd
