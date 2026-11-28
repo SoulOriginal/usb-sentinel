@@ -199,8 +199,10 @@ func TestIntrospection(t *testing.T) {
 		"method StartUsbGuard":      "→u",
 		"method Refresh":            "→",
 		"method SetPreferences":     "a{sv}→",
+		"method Show":               "→",
 		"signal AttentionRequested": "s",
 		"signal CommandFinished":    "ubs",
+		"signal ShowRequested":      "",
 		"property Snapshot":         "s read",
 	}
 

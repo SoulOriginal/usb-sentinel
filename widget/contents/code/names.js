@@ -20,7 +20,10 @@ var SIGNATURES = {
     BlockNow: "u", BlockMode: "u", BlockDevice: "u",
     RemoveRule: "u", ForgetDevice: "s", ForgetMode: "ss", SetModeRule: "ss", Undo: "u",
     StartUsbGuard: "", Refresh: "",
-    SetPreferences: "a{sv}"
+    SetPreferences: "a{sv}",
+    // not called by the widget: another applet calls it to open this popup,
+    // which ShowRequested then does (main.qml)
+    Show: ""
 }
 
 // The keys of SetPreferences(a{sv}); every value is a string.

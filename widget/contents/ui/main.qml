@@ -14,7 +14,9 @@ import "../code/names.js" as Names
 // the same phone), with keyboard focus on the default answer; only a popup
 // the user opened asks for the keyboard (FullRepresentation.claimWindow).
 // Such a popup that nobody touched closes itself again once its question
-// ended without the user (FullRepresentation.collapseRequested).
+// ended without the user (FullRepresentation.collapseRequested). Another
+// applet can open it through the service's Show(): ShowRequested opens it as
+// the user's own, like a tray click.
 PlasmoidItem {
     id: root
 
@@ -112,6 +114,18 @@ PlasmoidItem {
             const item = root.fullRepresentationItem as FullRepresentation
             if (item)
                 item.commandFinished(request, ok, message)
+        }
+        // another applet's button for USB Guard (the service's Show()): the
+        // user asked for this popup, so it opens as theirs, like a tray
+        // click; one already showing takes the keyboard instead
+        onShowRequested: {
+            openTimer.stop()
+            root.userOpened = true
+            root.autoOpened = false
+            const item = root.fullRepresentationItem as FullRepresentation
+            if (item)
+                item.showRequested()
+            root.expanded = true
         }
     }
 

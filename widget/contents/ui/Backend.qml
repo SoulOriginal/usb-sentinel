@@ -5,7 +5,7 @@ import "../code/names.js" as Names
 
 // The usb-sentinel session service as the widget sees it, all through
 // org.kde.plasma.workspace.dbus: its Snapshot property (PropertiesChanged
-// keeps it current), whether it is on the bus, its two signals, and method
+// keeps it current), whether it is on the bus, its signals, and method
 // calls. Attach() on start and whenever the service comes back; Detach() when
 // this applet goes away (plasmashell keeps its connection, so the service
 // would otherwise see a view for good). No timers,
@@ -23,6 +23,8 @@ Item {
 
     signal attentionRequested(string key)
     signal commandFinished(int request, bool ok, string message)
+    // another applet called Show(): open the popup as the user's own
+    signal showRequested()
 
     // Values from the D-Bus module arrive wrapped (uint32 {value: 7}).
     function plain(v) {
@@ -116,6 +118,9 @@ Item {
         }
         function dbusCommandFinished(request, ok, message) {
             backend.commandFinished(Number(backend.plain(request)), Boolean(backend.plain(ok)), String(backend.plain(message)))
+        }
+        function dbusShowRequested() {
+            backend.showRequested()
         }
     }
 }

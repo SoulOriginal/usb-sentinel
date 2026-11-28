@@ -134,6 +134,14 @@ PlasmaExtras.Representation {
     function attentionRequested() {
         closeTimer.stop()
     }
+    // ShowRequested (main.qml): another applet asked for this popup on the
+    // user's behalf. main.qml has made it the user's own (userOpened, not
+    // autoOpened) and then expands it; a closed popup opens as from a tray
+    // click, one already showing gets no expandedChanged and asks for the
+    // keyboard here.
+    function showRequested() {
+        claimWindow()
+    }
     onPinnedChanged: touch()
     onClosesItselfChanged: {
         if (closesItself)

@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 // Package api is the session-bus service the widget talks to (design section
-// 8): it exports the command methods, the Snapshot property and the two
-// signals on BusName, hands every call to the shell as a Request and reports
+// 8): it exports the command methods, the Snapshot property and the signals
+// on BusName, hands every command to the shell as a Request and reports
 // widget views coming and going as core events. It holds no state of its own
-// beyond the last snapshot and the set of attached views.
+// beyond the last snapshot and the set of attached views, which also answers
+// Show.
 package api
 
 import (
@@ -20,7 +21,8 @@ import (
 
 // Request is one method call for the shell to submit to the core. The shell
 // answers it exactly once on Reply (buffered, so answering never blocks).
-// Attach and Detach do not come here; it goes through Attachments.
+// Attach and Detach do not come here; that goes through Attachments. Neither
+// does Show, which only asks the attached views to open.
 type Request struct {
 	Cmd    core.Command
 	Sender string // unique bus name of the caller
@@ -56,11 +58,14 @@ type Service struct {
 // no caller is listening any more.
 const callBound = 25 * time.Second
 
-// viewOp tells the view loop that name attached, detached once, or is gone.
+// viewOp tells the view loop that name attached, detached once, or is gone;
+// or, with attached set, asks whether any view is attached (answered on it,
+// buffered, and nothing else changes).
 type viewOp struct {
-	name   string
-	gone   bool
-	detach bool
+	name     string
+	gone     bool
+	detach   bool
+	attached chan<- bool
 }
 
 // Export exports the service on conn and takes BusName without queueing.
@@ -126,8 +131,8 @@ func exportWith(conn *dbus.Conn, bound time.Duration) (*Service, error) {
 	return s, nil
 }
 
-// Requests delivers every method call except Attach and Detach. It is never closed;
-// after the connection closes no more requests arrive.
+// Requests delivers every method call except Attach, Detach and Show. It is
+// never closed; after the connection closes no more requests arrive.
 func (s *Service) Requests() <-chan Request { return s.requests }
 
 // Attachments delivers ViewAttached when a bus name first calls Attach and
@@ -252,7 +257,9 @@ func (s *Service) loop(sigs <-chan *dbus.Signal) {
 			continue
 		}
 
-		if ev := count(attached, op); ev != nil {
+		if op.attached != nil {
+			op.attached <- len(attached) > 0
+		} else if ev := count(attached, op); ev != nil {
 			queue = append(queue, ev)
 		}
 	}
@@ -469,6 +476,28 @@ func (m methods) Detach(sender dbus.Sender) *dbus.Error {
 	if !m.s.view(viewOp{name: string(sender), detach: true}) {
 		return dbusError(errStopped)
 	}
+
+	return nil
+}
+
+// Show asks the attached views to open their popup as if the user had opened
+// it (another applet's button for USB Guard, say): with at least one view
+// attached it emits ShowRequested and returns, otherwise the caller gets
+// NoView and nothing is emitted. A view that predates ShowRequested ignores
+// it. With the connection closed there is nobody to tell, so the signal's
+// error is dropped as SetSnapshot drops it.
+func (m methods) Show(sender dbus.Sender) *dbus.Error {
+	attached := make(chan bool, 1)
+	if !m.s.view(viewOp{name: string(sender), attached: attached}) {
+		return dbusError(errStopped)
+	}
+
+	// the loop answers as it takes the op, so this never waits on a closed loop
+	if !<-attached {
+		return dbusError(core.ErrNoView)
+	}
+
+	_ = m.s.emit("ShowRequested")
 
 	return nil
 }

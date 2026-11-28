@@ -65,8 +65,10 @@ const introspection = `<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object I
   <method name="StartUsbGuard"><arg name="request" type="u" direction="out"/></method>
   <method name="Refresh"/>
   <method name="SetPreferences"><arg name="preferences" type="a{sv}" direction="in"/></method>
+  <method name="Show"/>
   <signal name="AttentionRequested"><arg name="key" type="s"/></signal>
   <signal name="CommandFinished"><arg name="request" type="u"/><arg name="ok" type="b"/><arg name="message" type="s"/></signal>
+  <signal name="ShowRequested"/>
  </interface>
 </node>
 `

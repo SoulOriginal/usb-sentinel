@@ -501,8 +501,10 @@ interface `io.github.usbsentinel.Sentinel1`.
 | `StartUsbGuard` | `→ u` | request id |
 | `Refresh()` | `→` | |
 | `SetPreferences` | `a{sv} →` | the widget's settings, sent on attach and on every change: `defaultAnswer` (`"allow-once"` default, or `"allow-mode"`), `connectedNotices` (`"kde"` default, `"unknown"`, `"never"`); unknown keys are skipped, an omitted key keeps its value, and a value of another type, an empty string or an unknown value is refused (`BadPreference`). Not persisted: until a widget sends them the defaults apply (so without a widget the daemon posts no connected notices) |
+| `Show()` | `→` | for other applets (a "USB Guard" button elsewhere): asks the attached views to open their popup as the user's own. With at least one view attached it emits `ShowRequested` and returns; with none it is refused (`NoView`) and nothing is emitted. Handled in the session API from its set of attached views, not by the core: it changes no state, makes no request and needs no ordering against commands. A view older than `ShowRequested` ignores it |
 | signal `AttentionRequested` | `s` | physical key; widget auto-opens |
 | signal `CommandFinished` | `ubs` | request id, ok, message |
+| signal `ShowRequested` | | `Show()` was called; the widget opens as from a tray click |
 
 Snapshot schema v1 — device-centric, so the widget only renders (field names
 may be refined during implementation if this doc is updated alongside):
@@ -618,9 +620,16 @@ Data and plumbing
 - `Properties { busType: Session; service: "io.github.usbsentinel.Sentinel"; … }` →
   `JSON.parse(properties.Snapshot)` → pure JS view-model
   (`contents/code/model.js`) → views. `DBusServiceWatcher` drives the
-  "service not running" state. `SignalWatcher` handles `AttentionRequested`
-  and `CommandFinished`. Calls via `SessionBus.asyncCall`. No data timers, no
-  shell, no processes. `Attach()` on start and whenever the service reappears.
+  "service not running" state. `SignalWatcher` handles `AttentionRequested`,
+  `CommandFinished` and `ShowRequested`. Calls via `SessionBus.asyncCall`. No
+  data timers, no shell, no processes. `Attach()` on start and whenever the
+  service reappears.
+- Opened by another applet: on `ShowRequested` (some applet called `Show()`)
+  the popup opens as the user's own, as from a tray click (`userOpened`, not
+  `autoOpened`, so it asks for the keyboard and never closes itself; a
+  pending auto-open is dropped). One already showing gets no
+  `expandedChanged`, so it asks for the keyboard there and then
+  (`FullRepresentation.showRequested`).
 - Auto-open: on `AttentionRequested`, `Plasmoid.status = NeedsAttention` and
   `expanded = true` after ~400 ms (lands on top of "Disks & Devices", which
   opens for the same phone). A popup the widget opened that way and that

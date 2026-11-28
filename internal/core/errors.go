@@ -51,6 +51,9 @@ var (
 	ErrUnknownCommand = errors.New("unknown command")
 	// ErrBadPreference: SetPreferences with a value the core does not know.
 	ErrBadPreference = errors.New("bad preference")
+	// ErrNoView: Show while no widget view is attached (the session API
+	// answers it; there is no popup to open).
+	ErrNoView = errors.New("no view")
 
 	// ErrCancelled is wrapped by the shell's error when the user cancelled the
 	// password dialog or authentication failed: the call changed nothing.
@@ -92,6 +95,7 @@ var errorCopy = []struct { //nolint:gochecknoglobals // read-only table
 	{ErrBadTarget, "BadTarget", "Target must be allow or block"},
 	{ErrUnknownCommand, "UnknownCommand", "Unknown command"},
 	{ErrBadPreference, "BadPreference", "Unknown preference value"},
+	{ErrNoView, "NoView", "The USB Guard widget is not running"},
 }
 
 // ErrorName is the D-Bus error name suffix for err ("DeviceGone",

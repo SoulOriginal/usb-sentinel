@@ -560,6 +560,114 @@ func TestSignals(t *testing.T) {
 	}
 }
 
+// TestShow: Show emits ShowRequested once while a view is attached, from any
+// caller, and answers NoView without a signal once no view is left.
+func TestShow(t *testing.T) {
+	call := func(t *testing.T, c *dbus.Conn, member string) {
+		t.Helper()
+
+		if r := finished(t, callAsync(c, member)); r.Err != nil {
+			t.Fatalf("%s: %v", member, r.Err)
+		}
+	}
+
+	// listen subscribes a client to the service's signals.
+	listen := func(t *testing.T, addr string) <-chan *dbus.Signal {
+		t.Helper()
+
+		c := testbus.Connect(t, addr)
+		sigs := make(chan *dbus.Signal, 8)
+		c.Signal(sigs)
+
+		if err := c.AddMatchSignal(dbus.WithMatchSender(BusName), dbus.WithMatchInterface(Interface)); err != nil {
+			t.Fatalf("AddMatchSignal: %v", err)
+		}
+
+		return sigs
+	}
+
+	quiet := func(t *testing.T, sigs <-chan *dbus.Signal) {
+		t.Helper()
+
+		select {
+		case s := <-sigs:
+			if s.Path == ObjectPath {
+				t.Errorf("extra signal %s %v", s.Name, s.Body)
+			}
+		case <-time.After(50 * time.Millisecond):
+		}
+	}
+
+	noView := func(t *testing.T, c *dbus.Conn, sigs <-chan *dbus.Signal) {
+		t.Helper()
+
+		r := finished(t, callAsync(c, "Show"))
+
+		var got dbus.Error
+		if !errors.As(r.Err, &got) || got.Name != Interface+".Error.NoView" ||
+			!reflect.DeepEqual(got.Body, []any{"The USB Guard widget is not running"}) {
+			t.Errorf("Show = %v; want %s.Error.NoView", r.Err, Interface)
+		}
+
+		quiet(t, sigs)
+	}
+
+	t.Run("no view", func(t *testing.T) {
+		addr, _, _ := export(t)
+		sigs := listen(t, addr)
+		noView(t, testbus.Connect(t, addr), sigs)
+	})
+
+	t.Run("view attached", func(t *testing.T) {
+		addr, _, svc := export(t)
+		sigs := listen(t, addr)
+		view := testbus.Connect(t, addr)
+		other := testbus.Connect(t, addr) // another applet, never attached
+
+		call(t, view, "Attach")
+		nextEvent(t, svc.Attachments())
+		call(t, other, "Show")
+
+		sig := nextSignal(t, sigs)
+		if sig.Name != Interface+".ShowRequested" || len(sig.Body) != 0 {
+			t.Errorf("signal = %s %v; want ShowRequested with no body", sig.Name, sig.Body)
+		}
+
+		quiet(t, sigs)
+	})
+
+	t.Run("view detached", func(t *testing.T) {
+		addr, _, svc := export(t)
+		sigs := listen(t, addr)
+		view := testbus.Connect(t, addr)
+
+		call(t, view, "Attach")
+		call(t, view, "Detach")
+		nextEvent(t, svc.Attachments())
+		nextEvent(t, svc.Attachments())
+		noView(t, view, sigs)
+	})
+
+	t.Run("view vanished", func(t *testing.T) {
+		addr, _, svc := export(t)
+		sigs := listen(t, addr)
+		view := testbus.Connect(t, addr)
+
+		name := view.Names()[0]
+
+		call(t, view, "Attach")
+		nextEvent(t, svc.Attachments())
+
+		_ = view.Close()
+
+		if ev := nextEvent(t, svc.Attachments()); ev != (core.ViewDetached{Name: name}) {
+			t.Fatalf("event = %#v; want ViewDetached", ev)
+		}
+
+		noView(t, testbus.Connect(t, addr), sigs)
+	})
+}
+
 func TestIntrospectOverBus(t *testing.T) {
 	addr, _, _ := export(t)
 	client := testbus.Connect(t, addr)
@@ -619,6 +727,7 @@ func TestStopped(t *testing.T) {
 		{name: "new call fails", ok: func() bool { _, err := (methods{svc}).Undo(":1.4041", 3); return isStopped(err) }},
 		{name: "attach fails", ok: func() bool { return isStopped((methods{svc}).Attach(":1.4041")) }},
 		{name: "detach fails", ok: func() bool { return isStopped((methods{svc}).Detach(":1.4041")) }},
+		{name: "show fails", ok: func() bool { return isStopped((methods{svc}).Show(":1.4041")) }},
 		{name: "attention fails", ok: func() bool { return errors.Is(svc.EmitAttention("1a2b\x00X"), dbus.ErrClosed) }},
 		{name: "finished fails", ok: func() bool { return errors.Is(svc.EmitCommandFinished(3, true, ""), dbus.ErrClosed) }},
 		{name: "snapshot is kept", ok: func() bool {

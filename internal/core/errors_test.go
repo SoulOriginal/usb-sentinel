@@ -40,6 +40,7 @@ func TestErrorNamesAndMessages(t *testing.T) {
 		{"controller rule", ErrControllerRule, "ControllerRule", "USB controller rules can't be removed"},
 		{"bad target", ErrBadTarget, "BadTarget", "Target must be allow or block"},
 		{"unknown command", ErrUnknownCommand, "UnknownCommand", "Unknown command"},
+		{"no view", ErrNoView, "NoView", "The USB Guard widget is not running"},
 		{"adapter error", errors.New("org.usbguard1: timed out"), "Failed", "org.usbguard1: timed out"},
 		{"no error", nil, "", ""},
 	} {

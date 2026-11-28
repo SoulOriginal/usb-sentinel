@@ -319,6 +319,42 @@ Item {
             verify(hintOn(a0))
             verify(findChild(a0, "focusRing").visible)
         }
+        // Another applet asked for the popup (Show, main.qml's ShowRequested):
+        // main.qml makes it the user's own (userOpened, not autoOpened), then
+        // expands it. One a device opened is already showing and gets no
+        // expandedChanged: it asks for the keyboard itself.
+        function test_show_request_on_a_showing_popup_takes_the_keyboard() {
+            const f = make(fx("a"))
+            f.autoOpened = true
+            deactivate()
+            const a0 = child(f, "answer-0")
+            wait(100)
+            verify(!root.Window.active, "a device's popup leaves the keyboard where it is")
+            f.userOpened = true
+            f.autoOpened = false
+            f.showRequested()
+            tryVerify(function () { return root.Window.active }, 2000)
+            tryVerify(function () { return a0.activeFocus })
+            verify(hintOn(a0))
+            verify(!f.closing, "the user's own popup does not close itself")
+        }
+        // a closed popup opens as from a tray click: the request itself
+        // activates nothing, the expand that follows does
+        function test_show_request_on_a_closed_popup_opens_as_the_users() {
+            const f = make(fx("a"))
+            f.expanded = false
+            deactivate()
+            f.userOpened = true
+            f.autoOpened = false
+            f.showRequested()
+            wait(100)
+            verify(!root.Window.active, "nothing is activated while closed")
+            f.expanded = true
+            const a0 = child(f, "answer-0")
+            tryVerify(function () { return root.Window.active }, 2000)
+            tryVerify(function () { return a0.activeFocus })
+            verify(hintOn(a0))
+        }
         // ---------------------------------------------------------------- default answer setting
         function test_default_answer_setting_data() {
             return [

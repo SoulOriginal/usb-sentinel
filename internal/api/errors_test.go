@@ -20,6 +20,7 @@ func TestDBusError(t *testing.T) {
 		wantMsg  string
 	}{
 		{name: "core error", err: core.ErrQueueFull, wantName: "QueueFull", wantMsg: "Too many pending requests"},
+		{name: "no view", err: core.ErrNoView, wantName: "NoView", wantMsg: "The USB Guard widget is not running"},
 		{
 			name:     "wrapped core error",
 			err:      fmt.Errorf("usbguard: applyDevicePolicy: %w", core.ErrCancelled),

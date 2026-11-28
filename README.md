@@ -515,6 +515,19 @@ When USBGuard blocks a new device, the tray popup opens with the question. If no
 showing, a desktop notification asks instead. Pick an answer with the mouse, or press Enter for the
 one in focus.
 
+### Opening the popup from another applet
+
+Another applet, a launcher or a script can open the USB Guard popup through the daemon, as a
+click on the tray icon would; the question shows if one waits, otherwise the device list:
+
+```sh
+busctl --user call io.github.usbsentinel.Sentinel /io/github/usbsentinel/Sentinel \
+    io.github.usbsentinel.Sentinel1 Show
+```
+
+It fails with `io.github.usbsentinel.Sentinel1.Error.NoView` when no USB Guard widget is running.
+A widget installed before this call existed ignores it until Plasma restarts with the new one.
+
 ### Taking an answer back
 
 Within 60 seconds, use Undo in the popup. Later, open the device list with *Show all devices*. On a

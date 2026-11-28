@@ -483,6 +483,7 @@ TestCase {
         compare(Names.argTypes("a{sv}").join("|"), "a{sv}")
         compare(Names.argTypes("sa{sv}b").join("|"), "s|a{sv}|b")
         compare(Names.SIGNATURES.SetPreferences, "a{sv}")
+        compare(Names.SIGNATURES.Show, "")
         compare(Names.PREF_DEFAULT_ANSWER, "defaultAnswer")
     }
     function test_question_caution() {
