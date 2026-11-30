@@ -164,6 +164,7 @@ var COPY = {
     emptyBody: "Anything you plug in shows up here, blocked until you decide.",
     showBuiltin: "Show built-in devices ({n})",
     showBuiltinMenu: "Show built-in devices",
+    hideIdleMenu: "Hide while no device is connected",
     downHeading: "USBGuard isn’t running",
     downBody: "New USB devices aren’t being checked, and nothing here can be changed until the service starts.",
     downStart: "Start USBGuard",

@@ -375,6 +375,7 @@ TestCase {
         compare(entryDefault("connectedNotices"), Model.CONNECTED_NOTICES)
         compare(entryDefault("attentionSeconds"), String(Model.PULSE_SECONDS))
         compare(entryDefault("showBuiltin"), "false")
+        compare(entryDefault("hideInPanelWhenIdle"), "false")
     }
     // ---- KDE's notice: what the widget shows and sends ----
     // kdeShown: kded's autoload setting for devicenotifications, null while unknown

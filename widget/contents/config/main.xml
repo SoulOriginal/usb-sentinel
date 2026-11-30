@@ -33,5 +33,12 @@
       <min>0</min>
       <max>60</max>
     </entry>
+    <!-- in a panel of its own (not the system tray): leave the panel while
+         the tray would only keep the icon among its hidden ones (main.qml
+         hiddenInPanel); off keeps the icon on the panel -->
+    <entry name="hideInPanelWhenIdle" type="Bool">
+      <label>In a panel, hide the icon while no device is connected</label>
+      <default>false</default>
+    </entry>
   </group>
 </kcfg>

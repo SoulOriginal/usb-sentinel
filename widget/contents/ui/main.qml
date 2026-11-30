@@ -31,9 +31,19 @@ PlasmoidItem {
 
     // NeedsAttention (Plasma's tray pulses the icon) only for the first
     // seconds of a new question; Active after that, the badge stays
-    Plasmoid.status: tray.status === "attention" && pulse.pulsing ? PlasmaCore.Types.NeedsAttentionStatus
+    Plasmoid.status: hiddenInPanel ? PlasmaCore.Types.HiddenStatus
+                   : tray.status === "attention" && pulse.pulsing ? PlasmaCore.Types.NeedsAttentionStatus
                    : tray.status === "attention" || tray.status === "active" ? PlasmaCore.Types.ActiveStatus
                    : PlasmaCore.Types.PassiveStatus
+    // In a panel of its own Plasma shows no applet whose status is Hidden
+    // (plasma-desktop's panel containment; its edit mode still shows it). With
+    // hideInPanelWhenIdle the icon leaves the panel while the tray would keep
+    // it only among its hidden icons: no service, no device, no question.
+    // Another applet can still open the popup (Show() expands it, and an
+    // expanded applet is not hidden). In the system tray Hidden would drop the
+    // icon from the tray's hidden list as well, so there it stays Passive.
+    readonly property bool hiddenInPanel: systemTray === null && Plasmoid.configuration.hideInPanelWhenIdle
+        && tray.status === "passive" && !expanded
     // the package's own file (no icon is installed into the icon theme)
     Plasmoid.icon: String(Qt.resolvedUrl("../icons/usbguard-" + tray.icon + ".svg")).replace(/^file:\/\//, "")
     toolTipMainText: Model.COPY.trayTitle
@@ -62,12 +72,18 @@ PlasmoidItem {
             autoOpened = false
     }
 
-    Plasmoid.contextualActions: [
-        BuiltinAction {
-            checked: Plasmoid.configuration.showBuiltin
-            onTriggered: Plasmoid.configuration.showBuiltin = checked
-        }
-    ]
+    // In the system tray a single action shows as a button in the popup's
+    // header (BuiltinAction.qml), so the panel-only action joins it only in a
+    // panel of its own.
+    Plasmoid.contextualActions: systemTray === null ? [builtinAction, idleAction] : [builtinAction]
+    readonly property BuiltinAction builtinAction: BuiltinAction {
+        checked: Plasmoid.configuration.showBuiltin
+        onTriggered: Plasmoid.configuration.showBuiltin = checked
+    }
+    readonly property PanelHideAction idleAction: PanelHideAction {
+        checked: Plasmoid.configuration.hideInPanelWhenIdle
+        onTriggered: Plasmoid.configuration.hideInPanelWhenIdle = checked
+    }
 
     AttentionPulse {
         id: pulse

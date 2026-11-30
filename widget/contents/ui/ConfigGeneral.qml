@@ -29,6 +29,8 @@ KCM.SimpleKCM {
     // the settings of config/main.xml that have no control on this page
     property bool cfg_showBuiltin: false
     property bool cfg_showBuiltinDefault: false
+    property bool cfg_hideInPanelWhenIdle: false
+    property bool cfg_hideInPanelWhenIdleDefault: false
 
     // kded on the session bus; the tests put a stand-in here
     property var kdedSend: message => DBus.SessionBus.asyncCall(message)
